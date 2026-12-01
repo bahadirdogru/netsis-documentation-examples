@@ -1,7 +1,4 @@
----
-title: TBLBUTCEPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceparam/
----
+<!-- TBLBUTCEPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceparam/ -->
 
 # TBLBUTCEPARAM
 

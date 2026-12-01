@@ -1,7 +1,4 @@
----
-title: TBLKAMBBSEN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkambbsen/
----
+<!-- TBLKAMBBSEN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkambbsen/ -->
 
 # TBLKAMBBSEN
 

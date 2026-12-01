@@ -1,7 +1,4 @@
----
-title: TBLSTOKASORTITRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokasortitra/
----
+<!-- TBLSTOKASORTITRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokasortitra/ -->
 
 # TBLSTOKASORTITRA
 

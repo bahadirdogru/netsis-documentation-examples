@@ -1,7 +1,4 @@
----
-title: TBLITHKONSIMENTO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblithkonsimento/
----
+<!-- TBLITHKONSIMENTO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblithkonsimento/ -->
 
 # TBLITHKONSIMENTO
 

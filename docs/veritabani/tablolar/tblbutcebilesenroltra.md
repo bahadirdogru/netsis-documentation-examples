@@ -1,7 +1,4 @@
----
-title: TBLBUTCEBILESENROLTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilesenroltra/
----
+<!-- TBLBUTCEBILESENROLTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilesenroltra/ -->
 
 # TBLBUTCEBILESENROLTRA
 

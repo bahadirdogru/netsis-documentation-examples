@@ -1,7 +1,4 @@
----
-title: TBLDAGFUNCHISTXML
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunchistxml/
----
+<!-- TBLDAGFUNCHISTXML · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunchistxml/ -->
 
 # TBLDAGFUNCHISTXML
 

@@ -1,7 +1,4 @@
----
-title: TBLUAKAKTIVITESABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluakaktivitesabit/
----
+<!-- TBLUAKAKTIVITESABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluakaktivitesabit/ -->
 
 # TBLUAKAKTIVITESABIT
 

@@ -1,7 +1,4 @@
----
-title: TBLILETISIMIZINKAYITLARI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbliletisimizinkayitlari/
----
+<!-- TBLILETISIMIZINKAYITLARI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbliletisimizinkayitlari/ -->
 
 # TBLILETISIMIZINKAYITLARI
 

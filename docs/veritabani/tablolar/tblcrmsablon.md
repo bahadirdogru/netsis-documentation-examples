@@ -1,7 +1,4 @@
----
-title: TBLCRMSABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsablon/
----
+<!-- TBLCRMSABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsablon/ -->
 
 # TBLCRMSABLON
 

@@ -1,7 +1,4 @@
----
-title: TBLBUTCEROLTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceroltra/
----
+<!-- TBLBUTCEROLTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceroltra/ -->
 
 # TBLBUTCEROLTRA
 

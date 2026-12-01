@@ -1,7 +1,4 @@
----
-title: TBLEFATNOTES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatnotes/
----
+<!-- TBLEFATNOTES · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatnotes/ -->
 
 # TBLEFATNOTES
 

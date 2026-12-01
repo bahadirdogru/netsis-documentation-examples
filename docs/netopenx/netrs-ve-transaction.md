@@ -1,7 +1,4 @@
----
-title: NetRS ve transaction
-url: https://netsis.bahadirdogru.com/netopenx/netrs-ve-transaction/
----
+<!-- NetRS ve transaction · https://netsis.bahadirdogru.com/netopenx/netrs-ve-transaction/ -->
 
 # NetRS ve transaction
 

@@ -1,7 +1,4 @@
----
-title: STOK modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/stok/
----
+<!-- STOK modülü · https://netsis.bahadirdogru.com/veritabani/moduller/stok/ -->
 
 # STOK modülü tabloları
 

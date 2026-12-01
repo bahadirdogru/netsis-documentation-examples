@@ -1,7 +1,4 @@
----
-title: TBLMUPLANEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuplanek/
----
+<!-- TBLMUPLANEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuplanek/ -->
 
 # TBLMUPLANEK
 

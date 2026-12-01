@@ -1,7 +1,4 @@
----
-title: DAĞITIM modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/dagitim/
----
+<!-- DAĞITIM modülü · https://netsis.bahadirdogru.com/veritabani/moduller/dagitim/ -->
 
 # DAĞITIM modülü tabloları
 

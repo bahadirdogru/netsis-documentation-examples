@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYTEMSILCI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskytemsilci/
----
+<!-- TBLCRMSKYTEMSILCI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskytemsilci/ -->
 
 # TBLCRMSKYTEMSILCI
 

@@ -1,7 +1,4 @@
----
-title: TBLNPMKULLAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmkullan/
----
+<!-- TBLNPMKULLAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmkullan/ -->
 
 # TBLNPMKULLAN
 

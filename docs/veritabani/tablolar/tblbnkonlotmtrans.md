@@ -1,7 +1,4 @@
----
-title: TBLBNKONLOTMTRANS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlotmtrans/
----
+<!-- TBLBNKONLOTMTRANS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlotmtrans/ -->
 
 # TBLBNKONLOTMTRANS
 

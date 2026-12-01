@@ -1,7 +1,4 @@
----
-title: TBLDEPHACİMGRP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephacimgrp/
----
+<!-- TBLDEPHACİMGRP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephacimgrp/ -->
 
 # TBLDEPHACİMGRP
 

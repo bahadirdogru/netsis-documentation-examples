@@ -1,7 +1,4 @@
----
-title: Diğer işlemler
-url: https://netsis.bahadirdogru.com/netopenx/diger-islemler/
----
+<!-- Diğer işlemler · https://netsis.bahadirdogru.com/netopenx/diger-islemler/ -->
 
 # Diğer işlemler
 

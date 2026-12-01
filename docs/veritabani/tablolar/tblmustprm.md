@@ -1,7 +1,4 @@
----
-title: TBLMUSTPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustprm/
----
+<!-- TBLMUSTPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustprm/ -->
 
 # TBLMUSTPRM
 

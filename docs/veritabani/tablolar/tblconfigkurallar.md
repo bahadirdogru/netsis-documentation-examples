@@ -1,7 +1,4 @@
----
-title: TBLCONFIGKURALLAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigkurallar/
----
+<!-- TBLCONFIGKURALLAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigkurallar/ -->
 
 # TBLCONFIGKURALLAR
 

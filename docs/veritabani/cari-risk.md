@@ -1,7 +1,4 @@
----
-title: Cari risk
-url: https://netsis.bahadirdogru.com/veritabani/cari-risk/
----
+<!-- Cari risk · https://netsis.bahadirdogru.com/veritabani/cari-risk/ -->
 
 # Cari risk
 

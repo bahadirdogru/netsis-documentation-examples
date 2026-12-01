@@ -1,7 +1,4 @@
----
-title: TBLKONSIMENTODETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkonsimentodetay/
----
+<!-- TBLKONSIMENTODETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkonsimentodetay/ -->
 
 # TBLKONSIMENTODETAY
 

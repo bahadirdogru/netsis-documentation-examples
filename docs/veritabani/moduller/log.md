@@ -1,7 +1,4 @@
----
-title: LOG modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/log/
----
+<!-- LOG modülü · https://netsis.bahadirdogru.com/veritabani/moduller/log/ -->
 
 # LOG modülü tabloları
 

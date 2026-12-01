@@ -1,7 +1,4 @@
----
-title: TBLDAGVASITABILGI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagvasitabilgi/
----
+<!-- TBLDAGVASITABILGI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagvasitabilgi/ -->
 
 # TBLDAGVASITABILGI
 

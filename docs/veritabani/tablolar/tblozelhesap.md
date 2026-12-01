@@ -1,7 +1,4 @@
----
-title: TBLOZELHESAP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblozelhesap/
----
+<!-- TBLOZELHESAP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblozelhesap/ -->
 
 # TBLOZELHESAP
 

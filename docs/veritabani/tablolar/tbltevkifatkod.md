@@ -1,7 +1,4 @@
----
-title: TBLTEVKIFATKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltevkifatkod/
----
+<!-- TBLTEVKIFATKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltevkifatkod/ -->
 
 # TBLTEVKIFATKOD
 

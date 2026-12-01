@@ -1,7 +1,4 @@
----
-title: TBLPLANLAMA_RAPORU_ICMAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblplanlama-raporu-icmal/
----
+<!-- TBLPLANLAMA_RAPORU_ICMAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblplanlama-raporu-icmal/ -->
 
 # TBLPLANLAMA_RAPORU_ICMAL
 

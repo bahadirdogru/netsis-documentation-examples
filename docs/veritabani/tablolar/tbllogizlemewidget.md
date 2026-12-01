@@ -1,7 +1,4 @@
----
-title: TBLLOGIZLEMEWIDGET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogizlemewidget/
----
+<!-- TBLLOGIZLEMEWIDGET · https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogizlemewidget/ -->
 
 # TBLLOGIZLEMEWIDGET
 

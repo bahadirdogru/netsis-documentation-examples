@@ -1,7 +1,4 @@
----
-title: TBLBNKODEEMIR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkodeemir/
----
+<!-- TBLBNKODEEMIR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkodeemir/ -->
 
 # TBLBNKODEEMIR
 

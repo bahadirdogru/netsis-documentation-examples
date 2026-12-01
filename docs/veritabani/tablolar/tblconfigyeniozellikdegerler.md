@@ -1,7 +1,4 @@
----
-title: TBLCONFIGYENIOZELLIKDEGERLER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigyeniozellikdegerler/
----
+<!-- TBLCONFIGYENIOZELLIKDEGERLER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigyeniozellikdegerler/ -->
 
 # TBLCONFIGYENIOZELLIKDEGERLER
 

@@ -1,7 +1,4 @@
----
-title: Belge dönüşümleri
-url: https://netsis.bahadirdogru.com/netopenx/belge-donusumleri/
----
+<!-- Belge dönüşümleri · https://netsis.bahadirdogru.com/netopenx/belge-donusumleri/ -->
 
 # Belge dönüşümleri
 

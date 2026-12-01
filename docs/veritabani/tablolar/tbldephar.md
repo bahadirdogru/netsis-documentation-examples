@@ -1,7 +1,4 @@
----
-title: TBLDEPHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephar/
----
+<!-- TBLDEPHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephar/ -->
 
 # TBLDEPHAR
 

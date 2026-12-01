@@ -1,7 +1,4 @@
----
-title: TBLKASAEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasaek/
----
+<!-- TBLKASAEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasaek/ -->
 
 # TBLKASAEK
 

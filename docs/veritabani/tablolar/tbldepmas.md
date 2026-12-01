@@ -1,7 +1,4 @@
----
-title: TBLDEPMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepmas/
----
+<!-- TBLDEPMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepmas/ -->
 
 # TBLDEPMAS
 

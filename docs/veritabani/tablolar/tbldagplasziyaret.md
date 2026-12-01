@@ -1,7 +1,4 @@
----
-title: TBLDAGPLASZIYARET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagplasziyaret/
----
+<!-- TBLDAGPLASZIYARET · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagplasziyaret/ -->
 
 # TBLDAGPLASZIYARET
 

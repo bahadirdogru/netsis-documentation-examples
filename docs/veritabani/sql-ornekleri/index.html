@@ -1,37 +1,13 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SQL örnekleri · Netsis Dokümantasyonu</title>
-<meta name="description" content="Netsis veritabanı için sık kullanılan okuma sorguları.">
-<link rel="canonical" href="https://netsis.bahadirdogru.com/veritabani/sql-ornekleri/">
-<link rel="alternate" type="text/markdown" href="/veritabani/sql-ornekleri.md" title="Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M9%2023V9h3l7%209V9h3v14h-3l-7-9v9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="SQL örnekleri">
-<meta property="og:description" content="Netsis veritabanı için sık kullanılan okuma sorguları.">
-<meta property="og:url" content="https://netsis.bahadirdogru.com/veritabani/sql-ornekleri/">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg><span>Netsis Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç</summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/genel-bakis/">Genel bakış</a></li><li><a href="/entegrasyon-deseni/">Okuma SQL, yazma REST</a></li><li><a href="/llm/">LLM'ler için</a></li></ul></details><details class="nav-sec" open><summary>Veritabanı</summary><ul><li><a href="/veritabani/">Veritabanı</a></li><li><a href="/veritabani/temel-tablolar/">Temel tablolar</a></li><li><a href="/veritabani/sql-ornekleri/" aria-current="page">SQL örnekleri</a></li><li><a href="/veritabani/finans-tablolari/">Finans tabloları</a></li><li><a href="/veritabani/cari-risk/">Cari risk</a></li><li><a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a></li><li><a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a></li><li><a href="/veritabani/ortak-kolonlar/">Ortak kolonlar</a></li><li><a href="/veritabani/veri-tipleri/">Veri tipleri</a></li><li><a href="/veritabani/tum-tablolar/">Tüm tablolar</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX (COM)</summary><ul><li><a href="/netopenx/">NetOpenX (COM)</a></li><li><a href="/netopenx/nesne-katalogu/">Nesne kataloğu</a></li><li><a href="/netopenx/baglanti/">Bağlantı ve kaynak yönetimi</a></li><li><a href="/netopenx/fatura-ve-irsaliye/">Fatura ve irsaliye</a></li><li><a href="/netopenx/belge-donusumleri/">Belge dönüşümleri</a></li><li><a href="/netopenx/depo-ve-ambar/">Depo ve ambar fişleri</a></li><li><a href="/netopenx/cari-ve-stok/">Cari ve stok</a></li><li><a href="/netopenx/e-belge/">E-belge</a></li><li><a href="/netopenx/netrs-ve-transaction/">NetRS ve transaction</a></li><li><a href="/netopenx/diger-islemler/">Diğer işlemler</a></li><li><a href="/netopenx/enumlar/">Enum'lar</a></li><li><a href="/netopenx/hatalar/">Hatalar ve sorun giderme</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX REST</summary><ul><li><a href="/rest/">NetOpenX REST</a></li><li><a href="/rest/kurulum/">Kurulum</a></li><li><a href="/rest/kimlik-dogrulama/">Kimlik doğrulama</a></li><li><a href="/rest/sorgulama/">Sorgulama</a></li><li><a href="/rest/uclar/">Uçlar</a></li><li><a href="/rest/istemci-kutuphanesi/">İstemci kütüphanesi</a></li><li><a href="/rest/json-ornekleri/">JSON örnekleri</a></li><li><a href="/rest/canli-denemeler/">Canlı denemeler</a></li><li><a href="/rest/siparis-islemleri/">Sipariş hesaplama ve değiştirme</a></li><li><a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum'lar</a></li><li><a href="/rest/transaction-ve-hatalar/">Transaction ve hatalar</a></li><li><a href="/rest/guvenlik/">Güvenlik</a></li><li><a href="/rest/bilinen-sorunlar/">Bilinen sorunlar ve açık sorular</a></li></ul></details><details class="nav-sec" open><summary>Sürümler</summary><ul><li><a href="/surumler/">Sürümler ve indirme</a></li><li><a href="/surumler/tum-surumler/">Tüm sürümler</a></li><li><a href="/surumler/yama-icerikleri/">Yama içerikleri</a></li></ul></details><details class="nav-sec" open><summary>Logo araçları</summary><ul><li><a href="/logo-araclari/">Logo e-devlet araçları</a></li><li><a href="/logo-araclari/e-belge-kodlari/">E-belge kod listeleri</a></li></ul></details><details class="nav-sec" open><summary>Ek</summary><ul><li><a href="/kaynaklar/">Kaynaklar</a></li></ul></details><details class="nav-sec"><summary>Veritabanı modülleri</summary><ul><li><a href="/veritabani/moduller/genel/">GENEL modülü</a></li><li><a href="/veritabani/moduller/cari/">CARİ modülü</a></li><li><a href="/veritabani/moduller/stok/">STOK modülü</a></li><li><a href="/veritabani/moduller/fatura/">FATURA modülü</a></li><li><a href="/veritabani/moduller/banka/">BANKA modülü</a></li><li><a href="/veritabani/moduller/kasa/">KASA modülü</a></li><li><a href="/veritabani/moduller/muhasebe/">MUHASEBE modülü</a></li><li><a href="/veritabani/moduller/senet-cek/">SENET-ÇEK modülü</a></li><li><a href="/veritabani/moduller/entegrasyon/">ENTEGRASYON modülü</a></li><li><a href="/veritabani/moduller/uretim/">ÜRETİM modülü</a></li><li><a href="/veritabani/moduller/talep-teklif/">TALEP-TEKLİF modülü</a></li><li><a href="/veritabani/moduller/dizayn/">DİZAYN modülü</a></li><li><a href="/veritabani/moduller/dekont/">DEKONT modülü</a></li><li><a href="/veritabani/moduller/rapor/">RAPOR modülü</a></li><li><a href="/veritabani/moduller/yardimci-programlar/">YARDIMCI PROGRAMLAR modülü</a></li><li><a href="/veritabani/moduller/pos/">POS modülü</a></li><li><a href="/veritabani/moduller/log/">LOG modülü</a></li><li><a href="/veritabani/moduller/kullanici-islemleri/">KULLANICI İŞLEMLERİ modülü</a></li><li><a href="/veritabani/moduller/crm/">CRM modülü</a></li><li><a href="/veritabani/moduller/mrp/">MRP modülü</a></li><li><a href="/veritabani/moduller/kalite-kontrol/">KALİTE KONTROL modülü</a></li><li><a href="/veritabani/moduller/mustahsil/">MÜSTAHSİL modülü</a></li><li><a href="/veritabani/moduller/kantar/">KANTAR modülü</a></li><li><a href="/veritabani/moduller/uretim-akis-kontrol/">ÜRETİM AKIŞ KONTROL modülü</a></li><li><a href="/veritabani/moduller/is-akis-yonetimi/">İŞ AKIŞ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dinamik-depo/">DİNAMİK DEPO modülü</a></li><li><a href="/veritabani/moduller/dagitim/">DAĞITIM modülü</a></li><li><a href="/veritabani/moduller/makina-bakim/">MAKİNA BAKIM modülü</a></li><li><a href="/veritabani/moduller/maliyet-muhasebesi/">MALİYET MUHASEBESİ modülü</a></li><li><a href="/veritabani/moduller/doviz/">DÖVİZ modülü</a></li><li><a href="/veritabani/moduller/netsis-surec-yonetimi/">NETSİS SÜREÇ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dis-ticaret/">DIŞ TİCARET modülü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "SQL örnekleri"
+description: "Netsis veritabanı için sık kullanılan okuma sorguları."
+markdown_url: "/veritabani/sql-ornekleri.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/veritabani/sql-ornekleri.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/veritabani/">Veritabanı</a></nav>
-<article>
+<article class="prose">
 <h1 id="sql-ornekleri"><a class="anchor" href="#sql-ornekleri" aria-hidden="true">#</a>SQL örnekleri</h1>
 <p>Aşağıdaki sorgular <strong>salt okunur</strong> raporlama içindir. Hepsi bir şirket veritabanında çalışır (ör. <code>USE ACME2024;</code>). Şube ve işletme kodlarını kendi kurulumunuza göre değiştirin.</p>
 <blockquote>
@@ -42,240 +18,216 @@
 </blockquote>
 <h2 id="cari"><a class="anchor" href="#cari" aria-hidden="true">#</a>Cari</h2>
 <h3 id="cari-listesi"><a class="anchor" href="#cari-listesi" aria-hidden="true">#</a>Cari listesi</h3>
-<pre><code class="language-sql">SELECT CARI_KOD, dbo.TRK(CARI_ISIM) AS CARI_ISIM, CARI_TIP, CARI_IL, VERGI_DAIRESI, VERGI_NUMARASI,
-       M_KOD AS MUHASEBE_KODU, PLASIYER_KODU, EMAIL
-FROM TBLCASABIT WITH (NOLOCK)
-WHERE ISLETME_KODU = 1 AND SUBE_KODU = 0
-ORDER BY CARI_KOD;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> CARI_KOD, dbo.TRK(CARI_ISIM) <span class="hljs-keyword">AS</span> CARI_ISIM, CARI_TIP, CARI_IL, VERGI_DAIRESI, VERGI_NUMARASI,
+       M_KOD <span class="hljs-keyword">AS</span> MUHASEBE_KODU, PLASIYER_KODU, EMAIL
+<span class="hljs-keyword">FROM</span> TBLCASABIT <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> ISLETME_KODU <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> CARI_KOD;</code></pre>
 <h3 id="cari-bakiyesi"><a class="anchor" href="#cari-bakiyesi" aria-hidden="true">#</a>Cari bakiyesi</h3>
-<pre><code class="language-sql">SELECT h.CARI_KOD, dbo.TRK(c.CARI_ISIM) AS CARI_ISIM,
-       SUM(h.BORC) AS BORC, SUM(h.ALACAK) AS ALACAK,
-       SUM(h.BORC) - SUM(h.ALACAK) AS BAKIYE
-FROM TBLCAHAR h WITH (NOLOCK)
-JOIN TBLCASABIT c WITH (NOLOCK) ON c.CARI_KOD = h.CARI_KOD
-GROUP BY h.CARI_KOD, c.CARI_ISIM
-HAVING ABS(SUM(h.BORC) - SUM(h.ALACAK)) &gt; 0.009
-ORDER BY BAKIYE DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> h.CARI_KOD, dbo.TRK(c.CARI_ISIM) <span class="hljs-keyword">AS</span> CARI_ISIM,
+       <span class="hljs-built_in">SUM</span>(h.BORC) <span class="hljs-keyword">AS</span> BORC, <span class="hljs-built_in">SUM</span>(h.ALACAK) <span class="hljs-keyword">AS</span> ALACAK,
+       <span class="hljs-built_in">SUM</span>(h.BORC) <span class="hljs-operator">-</span> <span class="hljs-built_in">SUM</span>(h.ALACAK) <span class="hljs-keyword">AS</span> BAKIYE
+<span class="hljs-keyword">FROM</span> TBLCAHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">JOIN</span> TBLCASABIT c <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> c.CARI_KOD <span class="hljs-operator">=</span> h.CARI_KOD
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> h.CARI_KOD, c.CARI_ISIM
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">ABS</span>(<span class="hljs-built_in">SUM</span>(h.BORC) <span class="hljs-operator">-</span> <span class="hljs-built_in">SUM</span>(h.ALACAK)) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0.009</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> BAKIYE <span class="hljs-keyword">DESC</span>;</code></pre>
 <h3 id="cari-ekstresi"><a class="anchor" href="#cari-ekstresi" aria-hidden="true">#</a>Cari ekstresi</h3>
-<pre><code class="language-sql">SELECT TARIH, VADE_TARIHI, BELGE_NO, ACIKLAMA, BORC, ALACAK,
-       SUM(BORC - ALACAK) OVER (ORDER BY TARIH, INC_KEY_NUMBER) AS YURUYEN_BAKIYE
-FROM TBLCAHAR WITH (NOLOCK)
-WHERE CARI_KOD = &#39;120-01-001&#39;
-ORDER BY TARIH, INC_KEY_NUMBER;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TARIH, VADE_TARIHI, BELGE_NO, ACIKLAMA, BORC, ALACAK,
+       <span class="hljs-built_in">SUM</span>(BORC <span class="hljs-operator">-</span> ALACAK) <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TARIH, INC_KEY_NUMBER) <span class="hljs-keyword">AS</span> YURUYEN_BAKIYE
+<span class="hljs-keyword">FROM</span> TBLCAHAR <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> CARI_KOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TARIH, INC_KEY_NUMBER;</code></pre>
 <p><code>SUM() OVER (ORDER BY …)</code> SQL Server 2012 ve sonrasında çalışır; eski sürüm için ilişkili alt sorgu:</p>
-<pre><code class="language-sql">SELECT TOP 100 h.TARIH, h.BELGE_NO, h.BORC, h.ALACAK,
-       (SELECT SUM(ISNULL(x.BORC, 0) - ISNULL(x.ALACAK, 0))
-        FROM TBLCAHAR x WITH (NOLOCK)
-        WHERE x.CARI_KOD = h.CARI_KOD
-          AND (x.TARIH &lt; h.TARIH OR (x.TARIH = h.TARIH AND x.INC_KEY_NUMBER &lt;= h.INC_KEY_NUMBER))) AS YURUYEN_BAKIYE
-FROM TBLCAHAR h WITH (NOLOCK)
-WHERE h.CARI_KOD = &#39;120-01-001&#39;
-ORDER BY h.TARIH DESC, h.INC_KEY_NUMBER DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">100</span> h.TARIH, h.BELGE_NO, h.BORC, h.ALACAK,
+       (<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(ISNULL(x.BORC, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(x.ALACAK, <span class="hljs-number">0</span>))
+        <span class="hljs-keyword">FROM</span> TBLCAHAR x <span class="hljs-keyword">WITH</span> (NOLOCK)
+        <span class="hljs-keyword">WHERE</span> x.CARI_KOD <span class="hljs-operator">=</span> h.CARI_KOD
+          <span class="hljs-keyword">AND</span> (x.TARIH <span class="hljs-operator">&lt;</span> h.TARIH <span class="hljs-keyword">OR</span> (x.TARIH <span class="hljs-operator">=</span> h.TARIH <span class="hljs-keyword">AND</span> x.INC_KEY_NUMBER <span class="hljs-operator">&lt;=</span> h.INC_KEY_NUMBER))) <span class="hljs-keyword">AS</span> YURUYEN_BAKIYE
+<span class="hljs-keyword">FROM</span> TBLCAHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> h.CARI_KOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> h.TARIH <span class="hljs-keyword">DESC</span>, h.INC_KEY_NUMBER <span class="hljs-keyword">DESC</span>;</code></pre>
 <h3 id="cari-yaslandirma"><a class="anchor" href="#cari-yaslandirma" aria-hidden="true">#</a>Cari yaşlandırma</h3>
 <p>Vade tarihine göre 30 günlük dilimler; vade boşsa belge tarihi alınır. Net = borç − alacak; bakiyesi sıfır olan cariler elenir.</p>
-<pre><code class="language-sql">SELECT x.CARI_KOD,
-       SUM(CASE WHEN x.GUN &lt;= 30 THEN x.NET ELSE 0 END)             AS VADE_0_30,
-       SUM(CASE WHEN x.GUN BETWEEN 31 AND 60 THEN x.NET ELSE 0 END) AS VADE_31_60,
-       SUM(CASE WHEN x.GUN BETWEEN 61 AND 90 THEN x.NET ELSE 0 END) AS VADE_61_90,
-       SUM(CASE WHEN x.GUN &gt; 90 THEN x.NET ELSE 0 END)              AS VADE_90_USTU,
-       SUM(x.NET) AS TOPLAM
-FROM (SELECT CARI_KOD, ISNULL(BORC, 0) - ISNULL(ALACAK, 0) AS NET,
-             DATEDIFF(day, ISNULL(VADE_TARIHI, TARIH), GETDATE()) AS GUN
-      FROM TBLCAHAR WITH (NOLOCK)) x
-GROUP BY x.CARI_KOD
-HAVING SUM(x.NET) &lt;&gt; 0
-ORDER BY TOPLAM DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> x.CARI_KOD,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> x.GUN <span class="hljs-operator">&lt;=</span> <span class="hljs-number">30</span> <span class="hljs-keyword">THEN</span> x.NET <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>)             <span class="hljs-keyword">AS</span> VADE_0_30,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> x.GUN <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">31</span> <span class="hljs-keyword">AND</span> <span class="hljs-number">60</span> <span class="hljs-keyword">THEN</span> x.NET <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> VADE_31_60,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> x.GUN <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">61</span> <span class="hljs-keyword">AND</span> <span class="hljs-number">90</span> <span class="hljs-keyword">THEN</span> x.NET <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> VADE_61_90,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> x.GUN <span class="hljs-operator">&gt;</span> <span class="hljs-number">90</span> <span class="hljs-keyword">THEN</span> x.NET <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>)              <span class="hljs-keyword">AS</span> VADE_90_USTU,
+       <span class="hljs-built_in">SUM</span>(x.NET) <span class="hljs-keyword">AS</span> TOPLAM
+<span class="hljs-keyword">FROM</span> (<span class="hljs-keyword">SELECT</span> CARI_KOD, ISNULL(BORC, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(ALACAK, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> NET,
+             DATEDIFF(<span class="hljs-keyword">day</span>, ISNULL(VADE_TARIHI, TARIH), GETDATE()) <span class="hljs-keyword">AS</span> GUN
+      <span class="hljs-keyword">FROM</span> TBLCAHAR <span class="hljs-keyword">WITH</span> (NOLOCK)) x
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> x.CARI_KOD
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">SUM</span>(x.NET) <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TOPLAM <span class="hljs-keyword">DESC</span>;</code></pre>
 <blockquote>
 <p><code>TBLCASABIT.CM_BORCT</code> ve <code>CM_ALACT</code> özet alanlarına güvenmeyin: REST ile eklenen cari hareket bunları artırmadı, silmek düşürdü. Bakiyeyi her zaman <a class="tbl" href="/veritabani/tablolar/tblcahar/"><code>TBLCAHAR</code></a> toplamından alın.</p>
 </blockquote>
 <h3 id="carinin-acik-siparisleri"><a class="anchor" href="#carinin-acik-siparisleri" aria-hidden="true">#</a>Carinin açık siparişleri</h3>
-<pre><code class="language-sql">SELECT TOP 100 FATIRS_NO, TARIH, SIPARIS_TEST AS TESLIM, TIPI, GENELTOPLAM
-FROM TBLSIPAMAS WITH (NOLOCK)
-WHERE CARI_KODU = &#39;120-01-001&#39;
-  AND FTIRSIP IN (&#39;6&#39;, &#39;7&#39;)
-  AND TIPI &lt;&gt; 1                                    -- kapalı değil
-  AND (KAPATILMIS IS NULL OR KAPATILMIS &lt;&gt; &#39;K&#39;)
-ORDER BY TARIH DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">100</span> FATIRS_NO, TARIH, SIPARIS_TEST <span class="hljs-keyword">AS</span> TESLIM, TIPI, GENELTOPLAM
+<span class="hljs-keyword">FROM</span> TBLSIPAMAS <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> CARI_KODU <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>
+  <span class="hljs-keyword">AND</span> FTIRSIP <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;6&#x27;</span>, <span class="hljs-string">&#x27;7&#x27;</span>)
+  <span class="hljs-keyword">AND</span> TIPI <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">1</span>                                    <span class="hljs-comment">-- kapalı değil</span>
+  <span class="hljs-keyword">AND</span> (KAPATILMIS <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">OR</span> KAPATILMIS <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;K&#x27;</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TARIH <span class="hljs-keyword">DESC</span>;</code></pre>
 <h3 id="carinin-plasiyeri"><a class="anchor" href="#carinin-plasiyeri" aria-hidden="true">#</a>Carinin plasiyeri</h3>
-<pre><code class="language-sql">SELECT PLASIYER_KODU FROM TBLCASABIT WHERE CARI_KOD = &#39;120-01-001&#39;;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> PLASIYER_KODU <span class="hljs-keyword">FROM</span> TBLCASABIT <span class="hljs-keyword">WHERE</span> CARI_KOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>;</code></pre>
 <h2 id="stok"><a class="anchor" href="#stok" aria-hidden="true">#</a>Stok</h2>
 <h3 id="barkoddan-stok-kodu"><a class="anchor" href="#barkoddan-stok-kodu" aria-hidden="true">#</a>Barkoddan stok kodu</h3>
-<pre><code class="language-sql">SELECT STOK_KODU FROM TBLSTSABIT WITH (NOLOCK)
-WHERE BARKOD1 = &#39;8690000000001&#39; OR BARKOD2 = &#39;8690000000001&#39; OR BARKOD3 = &#39;8690000000001&#39;;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> STOK_KODU <span class="hljs-keyword">FROM</span> TBLSTSABIT <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> BARKOD1 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;8690000000001&#x27;</span> <span class="hljs-keyword">OR</span> BARKOD2 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;8690000000001&#x27;</span> <span class="hljs-keyword">OR</span> BARKOD3 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;8690000000001&#x27;</span>;</code></pre>
 <h3 id="depo-bazinda-stok-miktari-hareketten"><a class="anchor" href="#depo-bazinda-stok-miktari-hareketten" aria-hidden="true">#</a>Depo bazında stok miktarı (hareketten)</h3>
-<pre><code class="language-sql">SELECT h.STOK_KODU, dbo.TRK(s.STOK_ADI) AS STOK_ADI, h.DEPO_KODU,
-       SUM(CASE WHEN h.STHAR_GCKOD = &#39;G&#39; THEN h.STHAR_GCMIK ELSE -h.STHAR_GCMIK END) AS MIKTAR
-FROM TBLSTHAR h WITH (NOLOCK)
-JOIN TBLSTSABIT s WITH (NOLOCK) ON s.STOK_KODU = h.STOK_KODU
-GROUP BY h.STOK_KODU, s.STOK_ADI, h.DEPO_KODU
-HAVING SUM(CASE WHEN h.STHAR_GCKOD = &#39;G&#39; THEN h.STHAR_GCMIK ELSE -h.STHAR_GCMIK END) &lt;&gt; 0;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> h.STOK_KODU, dbo.TRK(s.STOK_ADI) <span class="hljs-keyword">AS</span> STOK_ADI, h.DEPO_KODU,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> h.STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;G&#x27;</span> <span class="hljs-keyword">THEN</span> h.STHAR_GCMIK <span class="hljs-keyword">ELSE</span> <span class="hljs-operator">-</span>h.STHAR_GCMIK <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> MIKTAR
+<span class="hljs-keyword">FROM</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">JOIN</span> TBLSTSABIT s <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> s.STOK_KODU <span class="hljs-operator">=</span> h.STOK_KODU
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> h.STOK_KODU, s.STOK_ADI, h.DEPO_KODU
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> h.STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;G&#x27;</span> <span class="hljs-keyword">THEN</span> h.STHAR_GCMIK <span class="hljs-keyword">ELSE</span> <span class="hljs-operator">-</span>h.STHAR_GCMIK <span class="hljs-keyword">END</span>) <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">0</span>;</code></pre>
 <blockquote>
 <p>Siparişler <a class="tbl" href="/veritabani/tablolar/tblsipatra/"><code>TBLSIPATRA</code></a>&#39;dadır, <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a>&#39;a girmez; bu yüzden yukarıdaki sorgu fiili stoğu verir. Faturalanmış irsaliyelerin hem irsaliye hem fatura satırı oluşup oluşmadığı kurulum parametrelerine bağlıdır; kendi verinizde <code>STHAR_HTUR</code> dağılımını kontrol edin.</p>
 </blockquote>
 <h3 id="depo-bazinda-bakiye-ozet-tablodan"><a class="anchor" href="#depo-bazinda-bakiye-ozet-tablodan" aria-hidden="true">#</a>Depo bazında bakiye (özet tablodan)</h3>
 <p><a class="tbl" href="/veritabani/tablolar/tblstokph/"><code>TBLSTOKPH</code></a> Netsis&#39;in tetikleyiciyle güncellediği depo bazında toplamları tutar; büyük <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a> taramasından çok daha hızlıdır. Promosyon ve yapılandırma kodu satırları ayrı olduğu için stok + depo bazında toplanır. <code>DEPO_KODU = 0</code> satırı stokun bütün depolar toplamıdır: Netsis&#39;in stok bakiyesi görünümleri toplam bakiyeyi bu satırdan okur, depo bazlı listeler <code>DEPO_KODU &lt;&gt; 0</code> ile süzer. Bütün satırları <code>GROUP BY STOK_KODU</code> ile toplamak stoku iki kez sayar. Toplam için <code>WHERE DEPO_KODU = 0</code>, depo kırılımı için <code>WHERE DEPO_KODU &lt;&gt; 0</code> kullanılır.</p>
-<pre><code class="language-sql">SELECT p.STOK_KODU, MAX(s.STOK_ADI) AS STOK_ADI, p.DEPO_KODU, MAX(d.DEPO_ISMI) AS DEPO_ISMI,
-       SUM(ISNULL(p.TOP_GIRIS_MIK, 0)) AS GIRIS,
-       SUM(ISNULL(p.TOP_CIKIS_MIK, 0)) AS CIKIS,
-       SUM(ISNULL(p.TOP_GIRIS_MIK, 0) - ISNULL(p.TOP_CIKIS_MIK, 0)) AS BAKIYE
-FROM TBLSTOKPH p WITH (NOLOCK)
-LEFT JOIN TBLSTSABIT s WITH (NOLOCK) ON s.STOK_KODU = p.STOK_KODU
-LEFT JOIN TBLSTOKDP  d WITH (NOLOCK) ON d.DEPO_KODU = p.DEPO_KODU
-WHERE p.DEPO_KODU &lt;&gt; 0
-GROUP BY p.STOK_KODU, p.DEPO_KODU
-ORDER BY p.STOK_KODU, p.DEPO_KODU;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> p.STOK_KODU, <span class="hljs-built_in">MAX</span>(s.STOK_ADI) <span class="hljs-keyword">AS</span> STOK_ADI, p.DEPO_KODU, <span class="hljs-built_in">MAX</span>(d.DEPO_ISMI) <span class="hljs-keyword">AS</span> DEPO_ISMI,
+       <span class="hljs-built_in">SUM</span>(ISNULL(p.TOP_GIRIS_MIK, <span class="hljs-number">0</span>)) <span class="hljs-keyword">AS</span> GIRIS,
+       <span class="hljs-built_in">SUM</span>(ISNULL(p.TOP_CIKIS_MIK, <span class="hljs-number">0</span>)) <span class="hljs-keyword">AS</span> CIKIS,
+       <span class="hljs-built_in">SUM</span>(ISNULL(p.TOP_GIRIS_MIK, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(p.TOP_CIKIS_MIK, <span class="hljs-number">0</span>)) <span class="hljs-keyword">AS</span> BAKIYE
+<span class="hljs-keyword">FROM</span> TBLSTOKPH p <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLSTSABIT s <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> s.STOK_KODU <span class="hljs-operator">=</span> p.STOK_KODU
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLSTOKDP  d <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> d.DEPO_KODU <span class="hljs-operator">=</span> p.DEPO_KODU
+<span class="hljs-keyword">WHERE</span> p.DEPO_KODU <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> p.STOK_KODU, p.DEPO_KODU
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> p.STOK_KODU, p.DEPO_KODU;</code></pre>
 <p>Hareketten hesaplanan miktarla (üstteki sorgu) karşılaştırıp kendi verinizde tutarlı olduğunu bir kez doğrulayın.</p>
 <h3 id="devir-hizi-son-90-gun"><a class="anchor" href="#devir-hizi-son-90-gun" aria-hidden="true">#</a>Devir hızı (son 90 gün)</h3>
 <p>Satış kaynaklı çıkışlar bakiyeye oranlanır. <code>J</code> fatura kalemidir, <code>H</code> faturalanmamış irsaliye kalemidir, <code>N</code> faturalanmış irsaliye kalemidir. İrsaliye faturalanınca stok miktarını faturanın <code>J</code> kalemi taşır (irsaliye kalemine <code>IRSALIYE_NO</code> ve <code>STRA_IRSKONT</code> ile bağlıdır); irsaliye kalemi <code>N</code> olur; bir test kurulumunda bütün <code>N</code> kalemlerinin miktarı (<code>STHAR_GCMIK</code>) 0&#39;dı (kurulum parametresine bağlı olabilir). Bu durumda miktar toplamında <code>J</code> ile <code>N</code> birlikte alınsa da mal iki kez sayılmaz; satır sayarken ise faturalanmış irsaliye iki kez görünür (bir <code>N</code>, bir <code>J</code> kalemi). Aşağıdaki sorgu <code>J</code> ve <code>H</code> kalemlerini alır, çünkü <code>N</code> miktara bir şey eklemez. Kendi verinizde <code>N</code> kalemlerinin miktarını bir kez kontrol edin (<code>SELECT SUM(STHAR_GCMIK) FROM TBLSTHAR WHERE STHAR_HTUR = &#39;N&#39;</code>). Ambar çıkışı <code>STHAR_FTIRSIP</code> 8/9 ile ayrılır.</p>
-<pre><code class="language-sql">SELECT t.STOK_KODU, s.STOK_ADI, t.CIKIS_90, ISNULL(b.BAKIYE, 0) AS BAKIYE,
-       CASE WHEN ISNULL(b.BAKIYE, 0) &gt; 0 THEN t.CIKIS_90 / b.BAKIYE END AS DEVIR_ORANI
-FROM (SELECT STOK_KODU, SUM(STHAR_GCMIK) AS CIKIS_90
-      FROM TBLSTHAR WITH (NOLOCK)
-      WHERE STHAR_GCKOD = &#39;C&#39; AND STHAR_HTUR IN (&#39;J&#39;, &#39;H&#39;)
-        AND STHAR_TARIH &gt;= DATEADD(day, -90, GETDATE())
-      GROUP BY STOK_KODU) t
-LEFT JOIN (SELECT STOK_KODU, SUM(ISNULL(TOP_GIRIS_MIK, 0) - ISNULL(TOP_CIKIS_MIK, 0)) AS BAKIYE
-           FROM TBLSTOKPH WITH (NOLOCK) WHERE DEPO_KODU = 0 GROUP BY STOK_KODU) b ON b.STOK_KODU = t.STOK_KODU
-LEFT JOIN TBLSTSABIT s WITH (NOLOCK) ON s.STOK_KODU = t.STOK_KODU
-ORDER BY t.CIKIS_90 DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> t.STOK_KODU, s.STOK_ADI, t.CIKIS_90, ISNULL(b.BAKIYE, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> BAKIYE,
+       <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> ISNULL(b.BAKIYE, <span class="hljs-number">0</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span> t.CIKIS_90 <span class="hljs-operator">/</span> b.BAKIYE <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> DEVIR_ORANI
+<span class="hljs-keyword">FROM</span> (<span class="hljs-keyword">SELECT</span> STOK_KODU, <span class="hljs-built_in">SUM</span>(STHAR_GCMIK) <span class="hljs-keyword">AS</span> CIKIS_90
+      <span class="hljs-keyword">FROM</span> TBLSTHAR <span class="hljs-keyword">WITH</span> (NOLOCK)
+      <span class="hljs-keyword">WHERE</span> STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">AND</span> STHAR_HTUR <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;J&#x27;</span>, <span class="hljs-string">&#x27;H&#x27;</span>)
+        <span class="hljs-keyword">AND</span> STHAR_TARIH <span class="hljs-operator">&gt;=</span> DATEADD(<span class="hljs-keyword">day</span>, <span class="hljs-number">-90</span>, GETDATE())
+      <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> STOK_KODU) t
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> (<span class="hljs-keyword">SELECT</span> STOK_KODU, <span class="hljs-built_in">SUM</span>(ISNULL(TOP_GIRIS_MIK, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(TOP_CIKIS_MIK, <span class="hljs-number">0</span>)) <span class="hljs-keyword">AS</span> BAKIYE
+           <span class="hljs-keyword">FROM</span> TBLSTOKPH <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">WHERE</span> DEPO_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> STOK_KODU) b <span class="hljs-keyword">ON</span> b.STOK_KODU <span class="hljs-operator">=</span> t.STOK_KODU
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLSTSABIT s <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> s.STOK_KODU <span class="hljs-operator">=</span> t.STOK_KODU
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> t.CIKIS_90 <span class="hljs-keyword">DESC</span>;</code></pre>
 <p><code>STHAR_HTUR</code> değerleri kurulumdan kuruluma değişebilir; kendi verinizde dağılımına bakın: <code>SELECT STHAR_HTUR, STHAR_GCKOD, COUNT(*) FROM TBLSTHAR GROUP BY STHAR_HTUR, STHAR_GCKOD</code>.</p>
 <h3 id="depo-listesi"><a class="anchor" href="#depo-listesi" aria-hidden="true">#</a>Depo listesi</h3>
-<pre><code class="language-sql">SELECT DEPO_KODU, dbo.TRK(DEPO_ISMI) AS DEPO_ISMI
-FROM TBLSTOKDP WHERE SUBE_KODU = 0;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> DEPO_KODU, dbo.TRK(DEPO_ISMI) <span class="hljs-keyword">AS</span> DEPO_ISMI
+<span class="hljs-keyword">FROM</span> TBLSTOKDP <span class="hljs-keyword">WHERE</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;</code></pre>
 <h2 id="fatura-ve-irsaliye"><a class="anchor" href="#fatura-ve-irsaliye" aria-hidden="true">#</a>Fatura ve irsaliye</h2>
 <h3 id="belge-basligi-ve-kalemleri"><a class="anchor" href="#belge-basligi-ve-kalemleri" aria-hidden="true">#</a>Belge başlığı ve kalemleri</h3>
-<pre><code class="language-sql">SELECT f.FTIRSIP, f.FATIRS_NO, f.CARI_KODU, f.TARIH, f.GENELTOPLAM, f.GIB_FATIRS_NO,
-       h.STOK_KODU, h.STHAR_GCMIK AS MIKTAR, h.STHAR_NF AS NET_FIYAT, h.STHAR_KDV AS KDV_ORANI, h.DEPO_KODU
-FROM TBLFATUIRS f WITH (NOLOCK)
-JOIN TBLSTHAR h WITH (NOLOCK)
-  ON  h.FISNO          = f.FATIRS_NO
-  AND h.STHAR_FTIRSIP  = f.FTIRSIP
-  AND h.STHAR_ACIKLAMA = f.CARI_KODU      -- kalemde cari kodu STHAR_ACIKLAMA&#39;dadır
-WHERE f.FTIRSIP = &#39;1&#39;                       -- satış faturası
-  AND f.FATIRS_NO = &#39;ABC2024000000123&#39;;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> f.FTIRSIP, f.FATIRS_NO, f.CARI_KODU, f.TARIH, f.GENELTOPLAM, f.GIB_FATIRS_NO,
+       h.STOK_KODU, h.STHAR_GCMIK <span class="hljs-keyword">AS</span> MIKTAR, h.STHAR_NF <span class="hljs-keyword">AS</span> NET_FIYAT, h.STHAR_KDV <span class="hljs-keyword">AS</span> KDV_ORANI, h.DEPO_KODU
+<span class="hljs-keyword">FROM</span> TBLFATUIRS f <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">JOIN</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">ON</span>  h.FISNO          <span class="hljs-operator">=</span> f.FATIRS_NO
+  <span class="hljs-keyword">AND</span> h.STHAR_FTIRSIP  <span class="hljs-operator">=</span> f.FTIRSIP
+  <span class="hljs-keyword">AND</span> h.STHAR_ACIKLAMA <span class="hljs-operator">=</span> f.CARI_KODU      <span class="hljs-comment">-- kalemde cari kodu STHAR_ACIKLAMA&#x27;dadır</span>
+<span class="hljs-keyword">WHERE</span> f.FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span>                       <span class="hljs-comment">-- satış faturası</span>
+  <span class="hljs-keyword">AND</span> f.FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2024000000123&#x27;</span>;</code></pre>
 <h3 id="ek-aciklamalar-ekack1-16"><a class="anchor" href="#ek-aciklamalar-ekack1-16" aria-hidden="true">#</a>Ek açıklamalar (EKACK1..16)</h3>
-<pre><code class="language-sql">SELECT f.FATIRS_NO, e.ACIK1, e.ACIK2, e.ACIK3
-FROM TBLFATUIRS f
-JOIN TBLFATUEK e ON e.FKOD = f.FTIRSIP AND e.FATIRSNO = f.FATIRS_NO AND e.CKOD = f.CARI_KODU AND e.SUBE_KODU = f.SUBE_KODU
-WHERE f.FTIRSIP = &#39;1&#39; AND f.FATIRS_NO = &#39;ABC2024000000123&#39;;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> f.FATIRS_NO, e.ACIK1, e.ACIK2, e.ACIK3
+<span class="hljs-keyword">FROM</span> TBLFATUIRS f
+<span class="hljs-keyword">JOIN</span> TBLFATUEK e <span class="hljs-keyword">ON</span> e.FKOD <span class="hljs-operator">=</span> f.FTIRSIP <span class="hljs-keyword">AND</span> e.FATIRSNO <span class="hljs-operator">=</span> f.FATIRS_NO <span class="hljs-keyword">AND</span> e.CKOD <span class="hljs-operator">=</span> f.CARI_KODU <span class="hljs-keyword">AND</span> e.SUBE_KODU <span class="hljs-operator">=</span> f.SUBE_KODU
+<span class="hljs-keyword">WHERE</span> f.FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> f.FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2024000000123&#x27;</span>;</code></pre>
 <h3 id="faturanin-gib-numarasi"><a class="anchor" href="#faturanin-gib-numarasi" aria-hidden="true">#</a>Faturanın GİB numarası</h3>
-<pre><code class="language-sql">SELECT GIB_FATIRS_NO FROM TBLFATUIRS
-WHERE FATIRS_NO = &#39;ABC2024000000123&#39; AND CARI_KODU = &#39;120-01-001&#39;;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> GIB_FATIRS_NO <span class="hljs-keyword">FROM</span> TBLFATUIRS
+<span class="hljs-keyword">WHERE</span> FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2024000000123&#x27;</span> <span class="hljs-keyword">AND</span> CARI_KODU <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>;</code></pre>
 <h3 id="gunluk-satis-ozeti"><a class="anchor" href="#gunluk-satis-ozeti" aria-hidden="true">#</a>Günlük satış özeti</h3>
-<pre><code class="language-sql">SELECT CAST(TARIH AS date) AS GUN, COUNT(*) AS FATURA, SUM(GENELTOPLAM) AS TOPLAM
-FROM TBLFATUIRS WITH (NOLOCK)
-WHERE FTIRSIP = &#39;1&#39; AND TARIH &gt;= DATEADD(day, -30, CAST(GETDATE() AS date))
-GROUP BY CAST(TARIH AS date)
-ORDER BY GUN;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">CAST</span>(TARIH <span class="hljs-keyword">AS</span> <span class="hljs-type">date</span>) <span class="hljs-keyword">AS</span> GUN, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> FATURA, <span class="hljs-built_in">SUM</span>(GENELTOPLAM) <span class="hljs-keyword">AS</span> TOPLAM
+<span class="hljs-keyword">FROM</span> TBLFATUIRS <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> TARIH <span class="hljs-operator">&gt;=</span> DATEADD(<span class="hljs-keyword">day</span>, <span class="hljs-number">-30</span>, <span class="hljs-built_in">CAST</span>(GETDATE() <span class="hljs-keyword">AS</span> <span class="hljs-type">date</span>))
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> <span class="hljs-built_in">CAST</span>(TARIH <span class="hljs-keyword">AS</span> <span class="hljs-type">date</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> GUN;</code></pre>
 <h2 id="siparis"><a class="anchor" href="#siparis" aria-hidden="true">#</a>Sipariş</h2>
 <h3 id="acik-siparis-kalemleri"><a class="anchor" href="#acik-siparis-kalemleri" aria-hidden="true">#</a>Açık sipariş kalemleri</h3>
-<pre><code class="language-sql">SELECT m.FATIRS_NO AS SIPARIS_NO, m.CARI_KODU, m.TARIH, t.STOK_KODU,
-       t.STHAR_GCMIK AS MIKTAR, t.STHAR_NF AS FIYAT, t.DEPO_KODU
-FROM TBLSIPAMAS m WITH (NOLOCK)
-JOIN TBLSIPATRA t WITH (NOLOCK)
-  ON t.FISNO = m.FATIRS_NO AND t.STHAR_FTIRSIP = m.FTIRSIP AND t.STHAR_ACIKLAMA = m.CARI_KODU
-WHERE m.FTIRSIP = &#39;6&#39;          -- müşteri siparişi
-  AND m.TIPI &lt;&gt; 1;             -- kapalı olmayanlar
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> m.FATIRS_NO <span class="hljs-keyword">AS</span> SIPARIS_NO, m.CARI_KODU, m.TARIH, t.STOK_KODU,
+       t.STHAR_GCMIK <span class="hljs-keyword">AS</span> MIKTAR, t.STHAR_NF <span class="hljs-keyword">AS</span> FIYAT, t.DEPO_KODU
+<span class="hljs-keyword">FROM</span> TBLSIPAMAS m <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">JOIN</span> TBLSIPATRA t <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">ON</span> t.FISNO <span class="hljs-operator">=</span> m.FATIRS_NO <span class="hljs-keyword">AND</span> t.STHAR_FTIRSIP <span class="hljs-operator">=</span> m.FTIRSIP <span class="hljs-keyword">AND</span> t.STHAR_ACIKLAMA <span class="hljs-operator">=</span> m.CARI_KODU
+<span class="hljs-keyword">WHERE</span> m.FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;6&#x27;</span>          <span class="hljs-comment">-- müşteri siparişi</span>
+  <span class="hljs-keyword">AND</span> m.TIPI <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">1</span>;             <span class="hljs-comment">-- kapalı olmayanlar</span></code></pre>
 <h2 id="finans"><a class="anchor" href="#finans" aria-hidden="true">#</a>Finans</h2>
 <p>Tablolar ve anahtarlar: <a href="/veritabani/finans-tablolari/">Finans tabloları</a>.</p>
 <h3 id="kasa-hareketleri"><a class="anchor" href="#kasa-hareketleri" aria-hidden="true">#</a>Kasa hareketleri</h3>
-<pre><code class="language-sql">SELECT SIRA, KSMAS_KOD, TARIH, FISNO, IO, TIP, CARI_MUH, KOD, ACIKLAMA, TUTAR, PLASIYER_KODU, PROJE_KODU
-FROM TBLKASA WITH (NOLOCK)
-WHERE KSMAS_KOD = &#39;01&#39;
-ORDER BY TARIH DESC, SIRA DESC;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> SIRA, KSMAS_KOD, TARIH, FISNO, IO, TIP, CARI_MUH, KOD, ACIKLAMA, TUTAR, PLASIYER_KODU, PROJE_KODU
+<span class="hljs-keyword">FROM</span> TBLKASA <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> KSMAS_KOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;01&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TARIH <span class="hljs-keyword">DESC</span>, SIRA <span class="hljs-keyword">DESC</span>;</code></pre>
 <p><code>SIRA</code> kaydın kimliğidir; REST <code>DELETE SafeDeposits/{SIRA}</code> de bunu ister. Kasa bakiyesi:</p>
-<pre><code class="language-sql">SELECT KSMAS_KOD,
-       SUM(CASE WHEN IO = &#39;G&#39; THEN TUTAR ELSE 0 END) AS GELIR,
-       SUM(CASE WHEN IO = &#39;C&#39; THEN TUTAR ELSE 0 END) AS GIDER,
-       SUM(CASE WHEN IO = &#39;G&#39; THEN TUTAR ELSE -TUTAR END) AS BAKIYE
-FROM TBLKASA WITH (NOLOCK)
-GROUP BY KSMAS_KOD;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> KSMAS_KOD,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> IO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;G&#x27;</span> <span class="hljs-keyword">THEN</span> TUTAR <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> GELIR,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> IO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">THEN</span> TUTAR <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> GIDER,
+       <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> IO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;G&#x27;</span> <span class="hljs-keyword">THEN</span> TUTAR <span class="hljs-keyword">ELSE</span> <span class="hljs-operator">-</span>TUTAR <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> BAKIYE
+<span class="hljs-keyword">FROM</span> TBLKASA <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> KSMAS_KOD;</code></pre>
 <h3 id="banka-hesaplari-ve-hareketleri"><a class="anchor" href="#banka-hesaplari-ve-hareketleri" aria-hidden="true">#</a>Banka hesapları ve hareketleri</h3>
-<pre><code class="language-sql">SELECT h.NETHESKODU, h.ACIKLAMA, b.BANKAADI, h.BANKAHESNO, h.IBANNO, h.DOVIZTIPI
-FROM TBLBNKHESSABIT h WITH (NOLOCK)
-LEFT JOIN TBLBNKSABIT b WITH (NOLOCK) ON b.NETBANKAKODU = h.NETBANKAKODU
-ORDER BY h.NETHESKODU;
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> h.NETHESKODU, h.ACIKLAMA, b.BANKAADI, h.BANKAHESNO, h.IBANNO, h.DOVIZTIPI
+<span class="hljs-keyword">FROM</span> TBLBNKHESSABIT h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLBNKSABIT b <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> b.NETBANKAKODU <span class="hljs-operator">=</span> h.NETBANKAKODU
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> h.NETHESKODU;
 
-SELECT TOP 100 TARIH, VADETARIH, BA, TUTAR, ACIKLAMA, BELGENO, PROJEKODU
-FROM TBLBNKHESTRA WITH (NOLOCK)
-WHERE NETHESKODU = &#39;BNK-001&#39;
-ORDER BY TARIH DESC, INCKEYNO DESC;
-</code></pre>
+<span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">100</span> TARIH, VADETARIH, BA, TUTAR, ACIKLAMA, BELGENO, PROJEKODU
+<span class="hljs-keyword">FROM</span> TBLBNKHESTRA <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> NETHESKODU <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;BNK-001&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> TARIH <span class="hljs-keyword">DESC</span>, INCKEYNO <span class="hljs-keyword">DESC</span>;</code></pre>
 <h3 id="cek-ve-senet-listesi"><a class="anchor" href="#cek-ve-senet-listesi" aria-hidden="true">#</a>Çek ve senet listesi</h3>
 <p>Dört tablo aynı yapıdadır; müşteri evrakında cari <code>SC_VERENK</code>, borç evrakında <code>SC_VERILENK</code> kolonundadır.</p>
-<pre><code class="language-sql">SELECT TUR, SC_NO, CARI_KOD, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO
-FROM (
-  SELECT &#39;Musteri ceki&#39;   AS TUR, SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERENK   AS CARI_KOD FROM TBLMCEK WITH (NOLOCK)
-  UNION ALL
-  SELECT &#39;Musteri senedi&#39;,        SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERENK              FROM TBLMSEN WITH (NOLOCK)
-  UNION ALL
-  SELECT &#39;Borc ceki&#39;,             SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERILENK            FROM TBLBCEK WITH (NOLOCK)
-  UNION ALL
-  SELECT &#39;Borc senedi&#39;,           SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERILENK            FROM TBLBSEN WITH (NOLOCK)
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TUR, SC_NO, CARI_KOD, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO
+<span class="hljs-keyword">FROM</span> (
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;Musteri ceki&#x27;</span>   <span class="hljs-keyword">AS</span> TUR, SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERENK   <span class="hljs-keyword">AS</span> CARI_KOD <span class="hljs-keyword">FROM</span> TBLMCEK <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;Musteri senedi&#x27;</span>,        SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERENK              <span class="hljs-keyword">FROM</span> TBLMSEN <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;Borc ceki&#x27;</span>,             SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERILENK            <span class="hljs-keyword">FROM</span> TBLBCEK <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+  <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;Borc senedi&#x27;</span>,           SC_NO, SC_GIRTRH, VADETRH, TUTAR, SC_SONDUR, SC_BANKNO, SC_VERILENK            <span class="hljs-keyword">FROM</span> TBLBSEN <span class="hljs-keyword">WITH</span> (NOLOCK)
 ) u
-ORDER BY VADETRH DESC;
-</code></pre>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> VADETRH <span class="hljs-keyword">DESC</span>;</code></pre>
 <p>Tür etiketleri bilerek ASCII yazıldı; bağlantının kod sayfasına bağlı kalmaz. <code>SC_SONDUR</code>: <code>B</code> bekliyor (gözlem; risk hesabı yalnız bunu sayar). <code>P</code> değerinin anlamı (ödendi / tahsil edildi) <strong>doğrulanmadı</strong>; yer bilgisi ayrı kolondadır: <code>SC_YERI</code> <code>P</code> portföy, <code>T</code> tahsilde, <code>C</code> ciro (<a href="/veritabani/finans-tablolari/#cek-ve-senet">Finans tabloları</a>).</p>
 <h3 id="vadesi-yaklasan-cek-ve-senetler"><a class="anchor" href="#vadesi-yaklasan-cek-ve-senetler" aria-hidden="true">#</a>Vadesi yaklaşan çek ve senetler</h3>
 <p>Aynı birleşim üzerinde; 30 gün içinde vadesi gelen, henüz ödenmemiş evraklar:</p>
-<pre><code class="language-sql">SELECT TUR, SC_NO, CARI_KOD, VADETRH, TUTAR, SC_SONDUR,
-       DATEDIFF(day, GETDATE(), VADETRH) AS KALAN_GUN
-FROM ( /* üstteki UNION ALL */ ) u
-WHERE SC_SONDUR IN (&#39;P&#39;, &#39;B&#39;)   -- &#39;P&#39; anlamı doğrulanmadı; yalnız &#39;B&#39; bekleyen evraktır
-  AND VADETRH &lt;= DATEADD(day, 30, GETDATE())
-ORDER BY VADETRH;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TUR, SC_NO, CARI_KOD, VADETRH, TUTAR, SC_SONDUR,
+       DATEDIFF(<span class="hljs-keyword">day</span>, GETDATE(), VADETRH) <span class="hljs-keyword">AS</span> KALAN_GUN
+<span class="hljs-keyword">FROM</span> ( <span class="hljs-comment">/* üstteki UNION ALL */</span> ) u
+<span class="hljs-keyword">WHERE</span> SC_SONDUR <span class="hljs-keyword">IN</span> (<span class="hljs-string">&#x27;P&#x27;</span>, <span class="hljs-string">&#x27;B&#x27;</span>)   <span class="hljs-comment">-- &#x27;P&#x27; anlamı doğrulanmadı; yalnız &#x27;B&#x27; bekleyen evraktır</span>
+  <span class="hljs-keyword">AND</span> VADETRH <span class="hljs-operator">&lt;=</span> DATEADD(<span class="hljs-keyword">day</span>, <span class="hljs-number">30</span>, GETDATE())
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> VADETRH;</code></pre>
 <h3 id="dekont-basligi-ve-satir-toplamlari"><a class="anchor" href="#dekont-basligi-ve-satir-toplamlari" aria-hidden="true">#</a>Dekont başlığı ve satır toplamları</h3>
 <p>Başlık ve satırlar <code>SERI_NO + DEKONT_NO</code> ile bağlanır; iki tablodaki <code>INCKEYNO</code> ayrı sayaçlardır, bağ <strong>değildir</strong>.</p>
-<pre><code class="language-sql">SELECT m.SERI_NO, m.DEKONT_NO, t.TARIH, t.SATIR, t.BORC, t.ALACAK
-FROM TBLDEKOMAS m WITH (NOLOCK)
-LEFT JOIN (SELECT SERI_NO, DEKONT_NO, MIN(TARIH) AS TARIH, COUNT(*) AS SATIR,
-                  SUM(CASE WHEN B_A = &#39;B&#39; THEN ISNULL(TUTAR, 0) ELSE 0 END) AS BORC,
-                  SUM(CASE WHEN B_A = &#39;A&#39; THEN ISNULL(TUTAR, 0) ELSE 0 END) AS ALACAK
-           FROM TBLDEKOTRA WITH (NOLOCK)
-           GROUP BY SERI_NO, DEKONT_NO) t
-  ON t.SERI_NO = m.SERI_NO AND t.DEKONT_NO = m.DEKONT_NO
-ORDER BY t.TARIH DESC;
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> m.SERI_NO, m.DEKONT_NO, t.TARIH, t.SATIR, t.BORC, t.ALACAK
+<span class="hljs-keyword">FROM</span> TBLDEKOMAS m <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> (<span class="hljs-keyword">SELECT</span> SERI_NO, DEKONT_NO, <span class="hljs-built_in">MIN</span>(TARIH) <span class="hljs-keyword">AS</span> TARIH, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> SATIR,
+                  <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> B_A <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;B&#x27;</span> <span class="hljs-keyword">THEN</span> ISNULL(TUTAR, <span class="hljs-number">0</span>) <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> BORC,
+                  <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> B_A <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">THEN</span> ISNULL(TUTAR, <span class="hljs-number">0</span>) <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> ALACAK
+           <span class="hljs-keyword">FROM</span> TBLDEKOTRA <span class="hljs-keyword">WITH</span> (NOLOCK)
+           <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> SERI_NO, DEKONT_NO) t
+  <span class="hljs-keyword">ON</span> t.SERI_NO <span class="hljs-operator">=</span> m.SERI_NO <span class="hljs-keyword">AND</span> t.DEKONT_NO <span class="hljs-operator">=</span> m.DEKONT_NO
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> t.TARIH <span class="hljs-keyword">DESC</span>;
 
--- Bir dekontun satırları
-SELECT SIRA_NO, TARIH, FISNO, C_M, KOD, B_A, TUTAR, ACIKLAMA1
-FROM TBLDEKOTRA WITH (NOLOCK)
-WHERE SERI_NO = &#39;A&#39; AND DEKONT_NO = 12
-ORDER BY SIRA_NO;
-</code></pre>
+<span class="hljs-comment">-- Bir dekontun satırları</span>
+<span class="hljs-keyword">SELECT</span> SIRA_NO, TARIH, FISNO, C_M, KOD, B_A, TUTAR, ACIKLAMA1
+<span class="hljs-keyword">FROM</span> TBLDEKOTRA <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> SERI_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">AND</span> DEKONT_NO <span class="hljs-operator">=</span> <span class="hljs-number">12</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> SIRA_NO;</code></pre>
 <h2 id="sayfalama-ve-eski-surumler"><a class="anchor" href="#sayfalama-ve-eski-surumler" aria-hidden="true">#</a>Sayfalama ve eski sürümler</h2>
 <p>SQL Server 2008 R2&#39;de <code>OFFSET … FETCH</code> yoktur. Sayfalama <code>ROW_NUMBER()</code> ile yazılır; sıralama anahtarı tekil olmalıdır, yoksa sayfalar arasında satır kayar (tarihe eşitlik bozucu olarak kimlik ekleyin):</p>
-<pre><code class="language-sql">SELECT CARI_KOD, CARI_ISIM, CARI_IL
-FROM (
-  SELECT c.*, ROW_NUMBER() OVER (ORDER BY CARI_KOD ASC) AS RN
-  FROM TBLCASABIT c WITH (NOLOCK)
-  WHERE CARI_TIP = &#39;A&#39;
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> CARI_KOD, CARI_ISIM, CARI_IL
+<span class="hljs-keyword">FROM</span> (
+  <span class="hljs-keyword">SELECT</span> c.<span class="hljs-operator">*</span>, <span class="hljs-built_in">ROW_NUMBER</span>() <span class="hljs-keyword">OVER</span> (<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> CARI_KOD <span class="hljs-keyword">ASC</span>) <span class="hljs-keyword">AS</span> RN
+  <span class="hljs-keyword">FROM</span> TBLCASABIT c <span class="hljs-keyword">WITH</span> (NOLOCK)
+  <span class="hljs-keyword">WHERE</span> CARI_TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>
 ) x
-WHERE RN BETWEEN 201 AND 250      -- 5. sayfa, sayfa boyu 50
-ORDER BY RN;
+<span class="hljs-keyword">WHERE</span> RN <span class="hljs-keyword">BETWEEN</span> <span class="hljs-number">201</span> <span class="hljs-keyword">AND</span> <span class="hljs-number">250</span>      <span class="hljs-comment">-- 5. sayfa, sayfa boyu 50</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> RN;
 
--- Toplam satır sayısı ayrı sorguyla
-SELECT COUNT(*) FROM TBLCASABIT WITH (NOLOCK) WHERE CARI_TIP = &#39;A&#39;;
-</code></pre>
+<span class="hljs-comment">-- Toplam satır sayısı ayrı sorguyla</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> TBLCASABIT <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">WHERE</span> CARI_TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span>;</code></pre>
 <p>Diğer 2008 uyumlu karşılıklar:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -298,48 +250,35 @@ SELECT COUNT(*) FROM TBLCASABIT WITH (NOLOCK) WHERE CARI_TIP = &#39;A&#39;;
 </tr>
 </tbody></table></div>
 <h2 id="e-belge-ve-dizayn"><a class="anchor" href="#e-belge-ve-dizayn" aria-hidden="true">#</a>E-belge ve dizayn</h2>
-<pre><code class="language-sql">-- E-fatura / e-arşiv serileri (şube 0)
-SELECT BIRIMKOD FROM TBLEFATPRM   WHERE SUBE_KODU = 0;
-SELECT BIRIMKOD FROM TBLEARSIVPRM WHERE SUBE_KODU = 0;
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- E-fatura / e-arşiv serileri (şube 0)</span>
+<span class="hljs-keyword">SELECT</span> BIRIMKOD <span class="hljs-keyword">FROM</span> TBLEFATPRM   <span class="hljs-keyword">WHERE</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+<span class="hljs-keyword">SELECT</span> BIRIMKOD <span class="hljs-keyword">FROM</span> TBLEARSIVPRM <span class="hljs-keyword">WHERE</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
 
--- E-irsaliye serileri
-SELECT SERI FROM TBLEIRSSERI WHERE C_YEDEK1 IS NULL AND SUBE_KODU = 0;
+<span class="hljs-comment">-- E-irsaliye serileri</span>
+<span class="hljs-keyword">SELECT</span> SERI <span class="hljs-keyword">FROM</span> TBLEIRSSERI <span class="hljs-keyword">WHERE</span> C_YEDEK1 <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">AND</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
 
--- Dizaynlar: 99 e-fatura, 100 e-arşiv, 104 e-irsaliye
-SELECT DIZAYNNO, dbo.TRK(DZNADI + &#39; [&#39; + DZNACIK + &#39;]&#39;) AS ADI
-FROM TBLDIZAYNSABIT
-WHERE DIZAYNTIPI = 99 AND ISLETME_KODU = 1 AND SUBE_KODU = 0;
-</code></pre>
+<span class="hljs-comment">-- Dizaynlar: 99 e-fatura, 100 e-arşiv, 104 e-irsaliye</span>
+<span class="hljs-keyword">SELECT</span> DIZAYNNO, dbo.TRK(DZNADI <span class="hljs-operator">+</span> <span class="hljs-string">&#x27; [&#x27;</span> <span class="hljs-operator">+</span> DZNACIK <span class="hljs-operator">+</span> <span class="hljs-string">&#x27;]&#x27;</span>) <span class="hljs-keyword">AS</span> ADI
+<span class="hljs-keyword">FROM</span> TBLDIZAYNSABIT
+<span class="hljs-keyword">WHERE</span> DIZAYNTIPI <span class="hljs-operator">=</span> <span class="hljs-number">99</span> <span class="hljs-keyword">AND</span> ISLETME_KODU <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;</code></pre>
 <h2 id="tanimlar"><a class="anchor" href="#tanimlar" aria-hidden="true">#</a>Tanımlar</h2>
-<pre><code class="language-sql">-- Aktif işletme
-SELECT ISLETME_KODU FROM TBLISLETMELER WITH (NOLOCK) WHERE AKTIF = &#39;E&#39; AND ISLETME_KODU &gt; 0;
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Aktif işletme</span>
+<span class="hljs-keyword">SELECT</span> ISLETME_KODU <span class="hljs-keyword">FROM</span> TBLISLETMELER <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">WHERE</span> AKTIF <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;E&#x27;</span> <span class="hljs-keyword">AND</span> ISLETME_KODU <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>;
 
--- Masraf merkezleri
-SELECT MKOD, dbo.TRK(ISNULL(ACIKLAMA, &#39;&#39;)) AS ACIKLAMA, MUHKOD, SATMUHKOD
-FROM TBLMASRAF WHERE ISLETME_KODU = 1 AND SUBE_KODU = 0 AND MKOD IS NOT NULL;
+<span class="hljs-comment">-- Masraf merkezleri</span>
+<span class="hljs-keyword">SELECT</span> MKOD, dbo.TRK(ISNULL(ACIKLAMA, <span class="hljs-string">&#x27;&#x27;</span>)) <span class="hljs-keyword">AS</span> ACIKLAMA, MUHKOD, SATMUHKOD
+<span class="hljs-keyword">FROM</span> TBLMASRAF <span class="hljs-keyword">WHERE</span> ISLETME_KODU <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> MKOD <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>;
 
--- Sunucudaki şirketler
-SELECT DISTINCT SIRKET, SIRKETYILI FROM NETSIS.dbo.SIRKETLER30;
-</code></pre>
+<span class="hljs-comment">-- Sunucudaki şirketler</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> SIRKET, SIRKETYILI <span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30;</code></pre>
 <h2 id="dikkatli-guncellemeler"><a class="anchor" href="#dikkatli-guncellemeler" aria-hidden="true">#</a>Dikkatli güncellemeler</h2>
 <p>Netsis&#39;in kendisinin de yalnızca tek alan değiştirdiği bilinen birkaç işlem SQL ile yapılabilir. Yine de <strong>test şirketinde deneyin</strong>, işlemi bir transaction içinde yapın ve etkilenen satır sayısını kontrol edin.</p>
-<pre><code class="language-sql">-- Onaysız (TIPI=3) müşteri siparişini onayla (TIPI=2)
-BEGIN TRAN;
-UPDATE TBLSIPAMAS SET TIPI = 2
-WHERE FTIRSIP = &#39;6&#39; AND FATIRS_NO = @SiparisNo AND CARI_KODU = @CariKod AND TIPI = 3;
--- @@ROWCOUNT = 1 değilse ROLLBACK
-COMMIT;
-</code></pre>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Onaysız (TIPI=3) müşteri siparişini onayla (TIPI=2)</span>
+<span class="hljs-keyword">BEGIN</span> TRAN;
+<span class="hljs-keyword">UPDATE</span> TBLSIPAMAS <span class="hljs-keyword">SET</span> TIPI <span class="hljs-operator">=</span> <span class="hljs-number">2</span>
+<span class="hljs-keyword">WHERE</span> FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;6&#x27;</span> <span class="hljs-keyword">AND</span> FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-variable">@SiparisNo</span> <span class="hljs-keyword">AND</span> CARI_KODU <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span> <span class="hljs-keyword">AND</span> TIPI <span class="hljs-operator">=</span> <span class="hljs-number">3</span>;
+<span class="hljs-comment">-- @@ROWCOUNT = 1 değilse ROLLBACK</span>
+<span class="hljs-keyword">COMMIT</span>;</code></pre>
 <p>REST ile yazılan sipariş <code>TIPI = 3</code> kalır; gövdedeki <code>TIPI</code> / <code>OnayTipi</code> onaylamaz (<a href="/rest/siparis-islemleri/#onay">Onay</a>). Aynı mantıkla kayıt kullanıcısı da SQL ile düzeltilebilir: <a href="/veritabani/kayit-kullanicisi/#gercek-kullaniciyi-yazmak">Kayıt kullanıcısı</a>.</p>
 <p>Belge, kart ve hareket <strong>oluşturma, silme ve tutar değiştirme</strong> işleri için <a href="/netopenx/">NetOpenX</a> kullanın.</p>
-
 </article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/veritabani/sql-ornekleri.md">GitHub'da düzenle</a> · <a href="/veritabani/sql-ornekleri.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#cari">Cari</a></li><li class="l3"><a href="#cari-listesi">Cari listesi</a></li><li class="l3"><a href="#cari-bakiyesi">Cari bakiyesi</a></li><li class="l3"><a href="#cari-ekstresi">Cari ekstresi</a></li><li class="l3"><a href="#cari-yaslandirma">Cari yaşlandırma</a></li><li class="l3"><a href="#carinin-acik-siparisleri">Carinin açık siparişleri</a></li><li class="l3"><a href="#carinin-plasiyeri">Carinin plasiyeri</a></li><li class="l2"><a href="#stok">Stok</a></li><li class="l3"><a href="#barkoddan-stok-kodu">Barkoddan stok kodu</a></li><li class="l3"><a href="#depo-bazinda-stok-miktari-hareketten">Depo bazında stok miktarı (hareketten)</a></li><li class="l3"><a href="#depo-bazinda-bakiye-ozet-tablodan">Depo bazında bakiye (özet tablodan)</a></li><li class="l3"><a href="#devir-hizi-son-90-gun">Devir hızı (son 90 gün)</a></li><li class="l3"><a href="#depo-listesi">Depo listesi</a></li><li class="l2"><a href="#fatura-ve-irsaliye">Fatura ve irsaliye</a></li><li class="l3"><a href="#belge-basligi-ve-kalemleri">Belge başlığı ve kalemleri</a></li><li class="l3"><a href="#ek-aciklamalar-ekack1-16">Ek açıklamalar (EKACK1..16)</a></li><li class="l3"><a href="#faturanin-gib-numarasi">Faturanın GİB numarası</a></li><li class="l3"><a href="#gunluk-satis-ozeti">Günlük satış özeti</a></li><li class="l2"><a href="#siparis">Sipariş</a></li><li class="l3"><a href="#acik-siparis-kalemleri">Açık sipariş kalemleri</a></li><li class="l2"><a href="#finans">Finans</a></li><li class="l3"><a href="#kasa-hareketleri">Kasa hareketleri</a></li><li class="l3"><a href="#banka-hesaplari-ve-hareketleri">Banka hesapları ve hareketleri</a></li><li class="l3"><a href="#cek-ve-senet-listesi">Çek ve senet listesi</a></li><li class="l3"><a href="#vadesi-yaklasan-cek-ve-senetler">Vadesi yaklaşan çek ve senetler</a></li><li class="l3"><a href="#dekont-basligi-ve-satir-toplamlari">Dekont başlığı ve satır toplamları</a></li><li class="l2"><a href="#sayfalama-ve-eski-surumler">Sayfalama ve eski sürümler</a></li><li class="l2"><a href="#e-belge-ve-dizayn">E-belge ve dizayn</a></li><li class="l2"><a href="#tanimlar">Tanımlar</a></li><li class="l2"><a href="#dikkatli-guncellemeler">Dikkatli güncellemeler</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

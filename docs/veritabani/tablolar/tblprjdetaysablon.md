@@ -1,7 +1,4 @@
----
-title: TBLPRJDETAYSABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprjdetaysablon/
----
+<!-- TBLPRJDETAYSABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprjdetaysablon/ -->
 
 # TBLPRJDETAYSABLON
 

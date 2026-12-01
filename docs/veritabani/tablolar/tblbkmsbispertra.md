@@ -1,7 +1,4 @@
----
-title: TBLBKMSBISPERTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbispertra/
----
+<!-- TBLBKMSBISPERTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbispertra/ -->
 
 # TBLBKMSBISPERTRA
 

@@ -1,7 +1,4 @@
----
-title: TBLBCEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcek/
----
+<!-- TBLBCEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcek/ -->
 
 # TBLBCEK
 

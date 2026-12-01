@@ -1,7 +1,4 @@
----
-title: Ana sayfa
-url: https://netsis.bahadirdogru.com/
----
+<!-- Ana sayfa · https://netsis.bahadirdogru.com/ -->
 
 # Netsis Dokümantasyonu
 

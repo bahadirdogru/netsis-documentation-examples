@@ -1,7 +1,4 @@
----
-title: TBLURMSUBEDEPO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmsubedepo/
----
+<!-- TBLURMSUBEDEPO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmsubedepo/ -->
 
 # TBLURMSUBEDEPO
 

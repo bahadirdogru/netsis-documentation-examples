@@ -1,7 +1,4 @@
----
-title: TBLDEKOMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekomas/
----
+<!-- TBLDEKOMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekomas/ -->
 
 # TBLDEKOMAS
 

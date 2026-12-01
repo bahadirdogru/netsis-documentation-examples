@@ -1,7 +1,4 @@
----
-title: TBLSTOKKOD5
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkod5/
----
+<!-- TBLSTOKKOD5 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkod5/ -->
 
 # TBLSTOKKOD5
 

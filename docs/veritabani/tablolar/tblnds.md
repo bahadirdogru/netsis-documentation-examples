@@ -1,7 +1,4 @@
----
-title: TBLNDS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnds/
----
+<!-- TBLNDS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnds/ -->
 
 # TBLNDS
 

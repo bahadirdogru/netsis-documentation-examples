@@ -1,7 +1,4 @@
----
-title: TBLTEKLIFTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltekliftra/
----
+<!-- TBLTEKLIFTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltekliftra/ -->
 
 # TBLTEKLIFTRA
 

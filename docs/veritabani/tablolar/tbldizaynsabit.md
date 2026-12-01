@@ -1,7 +1,4 @@
----
-title: TBLDIZAYNSABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynsabit/
----
+<!-- TBLDIZAYNSABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynsabit/ -->
 
 # TBLDIZAYNSABIT
 

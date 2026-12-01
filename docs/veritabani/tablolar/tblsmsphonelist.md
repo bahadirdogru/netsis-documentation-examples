@@ -1,7 +1,4 @@
----
-title: TBLSMSPHONELIST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsmsphonelist/
----
+<!-- TBLSMSPHONELIST · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsmsphonelist/ -->
 
 # TBLSMSPHONELIST
 

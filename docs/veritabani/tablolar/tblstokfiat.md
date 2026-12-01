@@ -1,7 +1,4 @@
----
-title: TBLSTOKFIAT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokfiat/
----
+<!-- TBLSTOKFIAT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokfiat/ -->
 
 # TBLSTOKFIAT
 

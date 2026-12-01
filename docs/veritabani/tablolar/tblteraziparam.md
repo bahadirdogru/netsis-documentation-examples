@@ -1,7 +1,4 @@
----
-title: TBLTERAZIPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblteraziparam/
----
+<!-- TBLTERAZIPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblteraziparam/ -->
 
 # TBLTERAZIPARAM
 

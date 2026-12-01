@@ -1,7 +1,4 @@
----
-title: TBLKALEMDETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkalemdetay/
----
+<!-- TBLKALEMDETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkalemdetay/ -->
 
 # TBLKALEMDETAY
 

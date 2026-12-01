@@ -1,7 +1,4 @@
----
-title: TBLCONFIGDEGER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigdeger/
----
+<!-- TBLCONFIGDEGER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigdeger/ -->
 
 # TBLCONFIGDEGER
 

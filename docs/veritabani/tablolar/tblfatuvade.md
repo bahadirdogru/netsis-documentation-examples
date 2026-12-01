@@ -1,7 +1,4 @@
----
-title: TBLFATUVADE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuvade/
----
+<!-- TBLFATUVADE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuvade/ -->
 
 # TBLFATUVADE
 

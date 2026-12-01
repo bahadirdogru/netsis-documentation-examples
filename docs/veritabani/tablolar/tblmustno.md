@@ -1,7 +1,4 @@
----
-title: TBLMUSTNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustno/
----
+<!-- TBLMUSTNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustno/ -->
 
 # TBLMUSTNO
 

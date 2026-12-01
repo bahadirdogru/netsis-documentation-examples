@@ -1,7 +1,4 @@
----
-title: Uçlar
-url: https://netsis.bahadirdogru.com/rest/uclar/
----
+<!-- Uçlar · https://netsis.bahadirdogru.com/rest/uclar/ -->
 
 # Uç kataloğu
 

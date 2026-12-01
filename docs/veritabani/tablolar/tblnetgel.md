@@ -1,7 +1,4 @@
----
-title: TBLNETGEL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnetgel/
----
+<!-- TBLNETGEL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnetgel/ -->
 
 # TBLNETGEL
 

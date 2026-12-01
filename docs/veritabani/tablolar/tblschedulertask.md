@@ -1,7 +1,4 @@
----
-title: TBLSCHEDULERTASK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblschedulertask/
----
+<!-- TBLSCHEDULERTASK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblschedulertask/ -->
 
 # TBLSCHEDULERTASK
 

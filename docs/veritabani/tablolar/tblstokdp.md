@@ -1,7 +1,4 @@
----
-title: TBLSTOKDP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokdp/
----
+<!-- TBLSTOKDP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokdp/ -->
 
 # TBLSTOKDP
 

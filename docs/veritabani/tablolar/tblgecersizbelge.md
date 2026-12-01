@@ -1,7 +1,4 @@
----
-title: TBLGECERSIZBELGE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblgecersizbelge/
----
+<!-- TBLGECERSIZBELGE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblgecersizbelge/ -->
 
 # TBLGECERSIZBELGE
 

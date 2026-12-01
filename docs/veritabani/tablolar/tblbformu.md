@@ -1,7 +1,4 @@
----
-title: TBLBFORMU
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformu/
----
+<!-- TBLBFORMU · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformu/ -->
 
 # TBLBFORMU
 

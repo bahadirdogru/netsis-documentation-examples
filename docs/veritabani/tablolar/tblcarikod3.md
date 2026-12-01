@@ -1,7 +1,4 @@
----
-title: TBLCARIKOD3
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikod3/
----
+<!-- TBLCARIKOD3 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikod3/ -->
 
 # TBLCARIKOD3
 

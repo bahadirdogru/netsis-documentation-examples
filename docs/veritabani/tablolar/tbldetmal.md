@@ -1,7 +1,4 @@
----
-title: TBLDETMAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetmal/
----
+<!-- TBLDETMAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetmal/ -->
 
 # TBLDETMAL
 

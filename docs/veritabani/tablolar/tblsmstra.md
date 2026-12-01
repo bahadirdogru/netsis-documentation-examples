@@ -1,7 +1,4 @@
----
-title: TBLSMSTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsmstra/
----
+<!-- TBLSMSTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsmstra/ -->
 
 # TBLSMSTRA
 

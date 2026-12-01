@@ -1,7 +1,4 @@
----
-title: TBLSAT12 (Satıcı 12 Aylık Alış)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsat12-satici-12-aylik-alis/
----
+<!-- TBLSAT12 (Satıcı 12 Aylık Alış) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsat12-satici-12-aylik-alis/ -->
 
 # TBLSAT12 (Satıcı 12 Aylık Alış)
 

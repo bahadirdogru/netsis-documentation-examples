@@ -1,7 +1,4 @@
----
-title: TBLBKMSBISDETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbisdetay/
----
+<!-- TBLBKMSBISDETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbisdetay/ -->
 
 # TBLBKMSBISDETAY
 

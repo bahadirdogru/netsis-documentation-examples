@@ -1,43 +1,18 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İstemci kütüphanesi · Netsis Dokümantasyonu</title>
-<meta name="description" content="NetOpenX.Rest.Client.dll yönetici sınıfları, yöntemleri ve parametre modelleri.">
-<link rel="canonical" href="https://netsis.bahadirdogru.com/rest/istemci-kutuphanesi/">
-<link rel="alternate" type="text/markdown" href="/rest/istemci-kutuphanesi.md" title="Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M9%2023V9h3l7%209V9h3v14h-3l-7-9v9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="İstemci kütüphanesi">
-<meta property="og:description" content="NetOpenX.Rest.Client.dll yönetici sınıfları, yöntemleri ve parametre modelleri.">
-<meta property="og:url" content="https://netsis.bahadirdogru.com/rest/istemci-kutuphanesi/">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg><span>Netsis Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç</summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/genel-bakis/">Genel bakış</a></li><li><a href="/entegrasyon-deseni/">Okuma SQL, yazma REST</a></li><li><a href="/llm/">LLM'ler için</a></li></ul></details><details class="nav-sec" open><summary>Veritabanı</summary><ul><li><a href="/veritabani/">Veritabanı</a></li><li><a href="/veritabani/temel-tablolar/">Temel tablolar</a></li><li><a href="/veritabani/sql-ornekleri/">SQL örnekleri</a></li><li><a href="/veritabani/finans-tablolari/">Finans tabloları</a></li><li><a href="/veritabani/cari-risk/">Cari risk</a></li><li><a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a></li><li><a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a></li><li><a href="/veritabani/ortak-kolonlar/">Ortak kolonlar</a></li><li><a href="/veritabani/veri-tipleri/">Veri tipleri</a></li><li><a href="/veritabani/tum-tablolar/">Tüm tablolar</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX (COM)</summary><ul><li><a href="/netopenx/">NetOpenX (COM)</a></li><li><a href="/netopenx/nesne-katalogu/">Nesne kataloğu</a></li><li><a href="/netopenx/baglanti/">Bağlantı ve kaynak yönetimi</a></li><li><a href="/netopenx/fatura-ve-irsaliye/">Fatura ve irsaliye</a></li><li><a href="/netopenx/belge-donusumleri/">Belge dönüşümleri</a></li><li><a href="/netopenx/depo-ve-ambar/">Depo ve ambar fişleri</a></li><li><a href="/netopenx/cari-ve-stok/">Cari ve stok</a></li><li><a href="/netopenx/e-belge/">E-belge</a></li><li><a href="/netopenx/netrs-ve-transaction/">NetRS ve transaction</a></li><li><a href="/netopenx/diger-islemler/">Diğer işlemler</a></li><li><a href="/netopenx/enumlar/">Enum'lar</a></li><li><a href="/netopenx/hatalar/">Hatalar ve sorun giderme</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX REST</summary><ul><li><a href="/rest/">NetOpenX REST</a></li><li><a href="/rest/kurulum/">Kurulum</a></li><li><a href="/rest/kimlik-dogrulama/">Kimlik doğrulama</a></li><li><a href="/rest/sorgulama/">Sorgulama</a></li><li><a href="/rest/uclar/">Uçlar</a></li><li><a href="/rest/istemci-kutuphanesi/" aria-current="page">İstemci kütüphanesi</a></li><li><a href="/rest/json-ornekleri/">JSON örnekleri</a></li><li><a href="/rest/canli-denemeler/">Canlı denemeler</a></li><li><a href="/rest/siparis-islemleri/">Sipariş hesaplama ve değiştirme</a></li><li><a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum'lar</a></li><li><a href="/rest/transaction-ve-hatalar/">Transaction ve hatalar</a></li><li><a href="/rest/guvenlik/">Güvenlik</a></li><li><a href="/rest/bilinen-sorunlar/">Bilinen sorunlar ve açık sorular</a></li></ul></details><details class="nav-sec" open><summary>Sürümler</summary><ul><li><a href="/surumler/">Sürümler ve indirme</a></li><li><a href="/surumler/tum-surumler/">Tüm sürümler</a></li><li><a href="/surumler/yama-icerikleri/">Yama içerikleri</a></li></ul></details><details class="nav-sec" open><summary>Logo araçları</summary><ul><li><a href="/logo-araclari/">Logo e-devlet araçları</a></li><li><a href="/logo-araclari/e-belge-kodlari/">E-belge kod listeleri</a></li></ul></details><details class="nav-sec" open><summary>Ek</summary><ul><li><a href="/kaynaklar/">Kaynaklar</a></li></ul></details><details class="nav-sec"><summary>Veritabanı modülleri</summary><ul><li><a href="/veritabani/moduller/genel/">GENEL modülü</a></li><li><a href="/veritabani/moduller/cari/">CARİ modülü</a></li><li><a href="/veritabani/moduller/stok/">STOK modülü</a></li><li><a href="/veritabani/moduller/fatura/">FATURA modülü</a></li><li><a href="/veritabani/moduller/banka/">BANKA modülü</a></li><li><a href="/veritabani/moduller/kasa/">KASA modülü</a></li><li><a href="/veritabani/moduller/muhasebe/">MUHASEBE modülü</a></li><li><a href="/veritabani/moduller/senet-cek/">SENET-ÇEK modülü</a></li><li><a href="/veritabani/moduller/entegrasyon/">ENTEGRASYON modülü</a></li><li><a href="/veritabani/moduller/uretim/">ÜRETİM modülü</a></li><li><a href="/veritabani/moduller/talep-teklif/">TALEP-TEKLİF modülü</a></li><li><a href="/veritabani/moduller/dizayn/">DİZAYN modülü</a></li><li><a href="/veritabani/moduller/dekont/">DEKONT modülü</a></li><li><a href="/veritabani/moduller/rapor/">RAPOR modülü</a></li><li><a href="/veritabani/moduller/yardimci-programlar/">YARDIMCI PROGRAMLAR modülü</a></li><li><a href="/veritabani/moduller/pos/">POS modülü</a></li><li><a href="/veritabani/moduller/log/">LOG modülü</a></li><li><a href="/veritabani/moduller/kullanici-islemleri/">KULLANICI İŞLEMLERİ modülü</a></li><li><a href="/veritabani/moduller/crm/">CRM modülü</a></li><li><a href="/veritabani/moduller/mrp/">MRP modülü</a></li><li><a href="/veritabani/moduller/kalite-kontrol/">KALİTE KONTROL modülü</a></li><li><a href="/veritabani/moduller/mustahsil/">MÜSTAHSİL modülü</a></li><li><a href="/veritabani/moduller/kantar/">KANTAR modülü</a></li><li><a href="/veritabani/moduller/uretim-akis-kontrol/">ÜRETİM AKIŞ KONTROL modülü</a></li><li><a href="/veritabani/moduller/is-akis-yonetimi/">İŞ AKIŞ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dinamik-depo/">DİNAMİK DEPO modülü</a></li><li><a href="/veritabani/moduller/dagitim/">DAĞITIM modülü</a></li><li><a href="/veritabani/moduller/makina-bakim/">MAKİNA BAKIM modülü</a></li><li><a href="/veritabani/moduller/maliyet-muhasebesi/">MALİYET MUHASEBESİ modülü</a></li><li><a href="/veritabani/moduller/doviz/">DÖVİZ modülü</a></li><li><a href="/veritabani/moduller/netsis-surec-yonetimi/">NETSİS SÜREÇ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dis-ticaret/">DIŞ TİCARET modülü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "İstemci kütüphanesi"
+description: "NetOpenX.Rest.Client.dll yönetici sınıfları, yöntemleri ve parametre modelleri."
+markdown_url: "/rest/istemci-kutuphanesi.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/istemci-kutuphanesi.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/rest/">NetOpenX REST</a></nav>
-<article>
+<article class="prose">
 <h1 id="istemci-kutuphanesi-netopenx-rest-client"><a class="anchor" href="#istemci-kutuphanesi-netopenx-rest-client" aria-hidden="true">#</a>İstemci kütüphanesi (NetOpenX.Rest.Client)</h1>
 <p>Logo&#39;nun .NET istemcisi <code>NetOpenX.Rest.Client.dll</code>, her kaynak için bir <strong>yönetici</strong> (<code>...Manager</code>) sınıfı sunar. Yöneticiler <code>oAuth2</code> nesnesiyle oluşturulur ve <code>TResult&lt;T&gt;</code> döndürür. Her yöntemin bir <code>Async</code> karşılığı da vardır.</p>
-<pre><code class="language-csharp">var m = new ItemSlipsManager(oAuth2);          // ya da token.CreateManager&lt;ItemSlipsManager&gt;()
-TResult&lt;ItemSlips&gt; r = m.GetInternalById(&quot;ftSFat;ABC2024000000123;120-01-001&quot;);
-if (r.IsSuccessful) Kullan(r.Data); else Log(r.ErrorDesc + &quot; &quot; + r.ErrorCode);
-</code></pre>
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> m = <span class="hljs-keyword">new</span> ItemSlipsManager(oAuth2);          <span class="hljs-comment">// ya da token.CreateManager&lt;ItemSlipsManager&gt;()</span>
+TResult&lt;ItemSlips&gt; r = m.GetInternalById(<span class="hljs-string">&quot;ftSFat;ABC2024000000123;120-01-001&quot;</span>);
+<span class="hljs-keyword">if</span> (r.IsSuccessful) Kullan(r.Data); <span class="hljs-keyword">else</span> Log(r.ErrorDesc + <span class="hljs-string">&quot; &quot;</span> + r.ErrorCode);</code></pre>
 <h2 id="tresultt"><a class="anchor" href="#tresultt" aria-hidden="true">#</a>TResult&lt;T&gt;</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -447,15 +422,14 @@ if (r.IsSuccessful) Kullan(r.Data); else Log(r.ErrorDesc + &quot; &quot; + r.Err
 <li><strong>Kalem çeşitlendirme:</strong> <code>ItemSlipLinesAssortment</code>.</li>
 </ul>
 <h3 id="talep-teklif-siparis"><a class="anchor" href="#talep-teklif-siparis" aria-hidden="true">#</a>Talep → teklif → sipariş</h3>
-<pre><code class="language-csharp">var d = new DemandOfferManager(oAuth2);
-var no = d.NewNumber(new ItemSlipsCodeParam { DocumentType = JTFaturaTip.ftSatTeklif, Code = &quot;T&quot; });
-d.ConvertToOffer(new ConvertToOfferParam {
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> d = <span class="hljs-keyword">new</span> DemandOfferManager(oAuth2);
+<span class="hljs-keyword">var</span> no = d.NewNumber(<span class="hljs-keyword">new</span> ItemSlipsCodeParam { DocumentType = JTFaturaTip.ftSatTeklif, Code = <span class="hljs-string">&quot;T&quot;</span> });
+d.ConvertToOffer(<span class="hljs-keyword">new</span> ConvertToOfferParam {
     KaynakBelgeTipi = JTFaturaTip.ftSatTalep,
-    Parametreler = new DemandOffer { BelgeTipi = JTFaturaTip.ftSatTeklif, BelgeNo = no.Data },
-    Belgeler = new List&lt;DemandOfferConversionDocument&gt; {
-        new DemandOfferConversionDocument { DocumentNumber = &quot;000000000000025&quot;, CurrentCode = &quot;120-01-001&quot;, ItemOrderNo = 1 } }
-});
-</code></pre>
+    Parametreler = <span class="hljs-keyword">new</span> DemandOffer { BelgeTipi = JTFaturaTip.ftSatTeklif, BelgeNo = no.Data },
+    Belgeler = <span class="hljs-keyword">new</span> List&lt;DemandOfferConversionDocument&gt; {
+        <span class="hljs-keyword">new</span> DemandOfferConversionDocument { DocumentNumber = <span class="hljs-string">&quot;000000000000025&quot;</span>, CurrentCode = <span class="hljs-string">&quot;120-01-001&quot;</span>, ItemOrderNo = <span class="hljs-number">1</span> } }
+});</code></pre>
 <h3 id="uretim"><a class="anchor" href="#uretim" aria-hidden="true">#</a>Üretim</h3>
 <ul>
 <li><strong>Reçete</strong> <code>BOM</code>: <code>PrmMamulKodu</code>, <code>ReceteToplami</code>, <code>BOMItemList</code> (<code>OpNo</code>, <code>Opr_Bil</code> = <code>B</code> bileşen / <code>O</code> operasyon, <code>Ham_Kodu</code>, <code>Miktar</code>, <code>SonOperasyon</code>).</li>
@@ -482,14 +456,4 @@ d.ConvertToOffer(new ConvertToOfferParam {
 <li>Dış etki: <code>SendEmail</code>, <code>SendEDocument</code>, <code>EDocumentResponse</code>, <code>EArchiveCancellationInvoice</code>.</li>
 <li>Ham SQL: <code>QueryManager.PostInternal</code>.</li>
 </ul>
-
 </article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/istemci-kutuphanesi.md">GitHub'da düzenle</a> · <a href="/rest/istemci-kutuphanesi.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#tresultt">TResult&lt;T&gt;</a></li><li class="l2"><a href="#ortak-crud-yontemleri">Ortak CRUD yöntemleri</a></li><li class="l2"><a href="#yoneticiler">Yöneticiler</a></li><li class="l3"><a href="#kartlar-ve-hareketler">Kartlar ve hareketler</a></li><li class="l3"><a href="#belgeler">Belgeler</a></li><li class="l3"><a href="#uretim-ve-planlama">Üretim ve planlama</a></li><li class="l3"><a href="#sirket-ve-sistem">Şirket ve sistem</a></li><li class="l2"><a href="#parametre-modelleri">Parametre modelleri</a></li><li class="l3"><a href="#companymanager">CompanyManager</a></li><li class="l3"><a href="#edocumentmanager">EDocumentManager</a></li><li class="l3"><a href="#itemslips-ek-modelleri">ItemSlips ek modelleri</a></li><li class="l3"><a href="#talep-teklif-siparis">Talep → teklif → sipariş</a></li><li class="l3"><a href="#uretim">Üretim</a></li><li class="l3"><a href="#banka-ve-cek-senet-odemesi">Banka ve çek/senet ödemesi</a></li><li class="l2"><a href="#yikici-yontemler">Yıkıcı yöntemler</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

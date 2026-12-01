@@ -1,7 +1,4 @@
----
-title: TBLCRMHEDEF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmhedef/
----
+<!-- TBLCRMHEDEF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmhedef/ -->
 
 # TBLCRMHEDEF
 

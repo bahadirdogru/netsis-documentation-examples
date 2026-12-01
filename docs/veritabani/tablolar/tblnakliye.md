@@ -1,7 +1,4 @@
----
-title: TBLNAKLIYE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakliye/
----
+<!-- TBLNAKLIYE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakliye/ -->
 
 # TBLNAKLIYE
 

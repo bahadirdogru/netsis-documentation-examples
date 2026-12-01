@@ -1,7 +1,4 @@
----
-title: TBLIHRDIIBMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrdiibmas/
----
+<!-- TBLIHRDIIBMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrdiibmas/ -->
 
 # TBLIHRDIIBMAS
 

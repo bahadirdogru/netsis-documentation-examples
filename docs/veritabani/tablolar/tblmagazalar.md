@@ -1,7 +1,4 @@
----
-title: TBLMAGAZALAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmagazalar/
----
+<!-- TBLMAGAZALAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmagazalar/ -->
 
 # TBLMAGAZALAR
 

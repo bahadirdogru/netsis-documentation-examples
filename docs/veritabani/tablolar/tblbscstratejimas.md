@@ -1,7 +1,4 @@
----
-title: TBLBSCSTRATEJIMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscstratejimas/
----
+<!-- TBLBSCSTRATEJIMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscstratejimas/ -->
 
 # TBLBSCSTRATEJIMAS
 

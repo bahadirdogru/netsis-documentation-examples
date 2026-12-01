@@ -1,7 +1,4 @@
----
-title: TBLSTOKBAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokbar/
----
+<!-- TBLSTOKBAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokbar/ -->
 
 # TBLSTOKBAR
 

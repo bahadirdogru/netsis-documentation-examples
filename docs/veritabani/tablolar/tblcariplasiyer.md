@@ -1,7 +1,4 @@
----
-title: TBLCARIPLASIYER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariplasiyer/
----
+<!-- TBLCARIPLASIYER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariplasiyer/ -->
 
 # TBLCARIPLASIYER
 

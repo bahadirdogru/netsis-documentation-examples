@@ -1,7 +1,4 @@
----
-title: TBLIHRGUMRUKMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrgumrukmas/
----
+<!-- TBLIHRGUMRUKMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrgumrukmas/ -->
 
 # TBLIHRGUMRUKMAS
 

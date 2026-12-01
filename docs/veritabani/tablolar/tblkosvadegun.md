@@ -1,7 +1,4 @@
----
-title: TBLKOSVADEGUN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosvadegun/
----
+<!-- TBLKOSVADEGUN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosvadegun/ -->
 
 # TBLKOSVADEGUN
 

@@ -1,7 +1,4 @@
----
-title: TBLBSCAMACMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscamacmas/
----
+<!-- TBLBSCAMACMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscamacmas/ -->
 
 # TBLBSCAMACMAS
 

@@ -1,7 +1,4 @@
----
-title: TBLBCK_MPSTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mpstra/
----
+<!-- TBLBCK_MPSTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mpstra/ -->
 
 # TBLBCK_MPSTRA
 

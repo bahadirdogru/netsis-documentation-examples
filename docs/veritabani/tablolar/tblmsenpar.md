@@ -1,7 +1,4 @@
----
-title: TBLMSENPAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsenpar/
----
+<!-- TBLMSENPAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsenpar/ -->
 
 # TBLMSENPAR
 

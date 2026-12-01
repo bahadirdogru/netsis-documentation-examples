@@ -1,7 +1,4 @@
----
-title: TBLFINANSTEMP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfinanstemp/
----
+<!-- TBLFINANSTEMP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfinanstemp/ -->
 
 # TBLFINANSTEMP
 

@@ -1,7 +1,4 @@
----
-title: İŞ AKIŞ YÖNETİMİ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/is-akis-yonetimi/
----
+<!-- İŞ AKIŞ YÖNETİMİ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/is-akis-yonetimi/ -->
 
 # İŞ AKIŞ YÖNETİMİ modülü tabloları
 

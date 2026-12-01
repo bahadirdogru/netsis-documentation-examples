@@ -1,7 +1,4 @@
----
-title: TBLSWIFTDOCMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftdocmas/
----
+<!-- TBLSWIFTDOCMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftdocmas/ -->
 
 # TBLSWIFTDOCMAS
 

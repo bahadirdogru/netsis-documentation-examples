@@ -1,7 +1,4 @@
----
-title: TBLKKOLCUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkolcum/
----
+<!-- TBLKKOLCUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkolcum/ -->
 
 # TBLKKOLCUM
 

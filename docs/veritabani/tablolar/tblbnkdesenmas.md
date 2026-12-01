@@ -1,7 +1,4 @@
----
-title: TBLBNKDESENMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkdesenmas/
----
+<!-- TBLBNKDESENMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkdesenmas/ -->
 
 # TBLBNKDESENMAS
 

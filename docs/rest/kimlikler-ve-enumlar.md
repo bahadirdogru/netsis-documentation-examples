@@ -1,7 +1,4 @@
----
-title: Kimlikler ve enum'lar
-url: https://netsis.bahadirdogru.com/rest/kimlikler-ve-enumlar/
----
+<!-- Kimlikler ve enum'lar · https://netsis.bahadirdogru.com/rest/kimlikler-ve-enumlar/ -->
 
 # Kimlikler ve enum'lar
 

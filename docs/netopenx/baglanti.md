@@ -1,7 +1,4 @@
----
-title: Bağlantı ve kaynak yönetimi
-url: https://netsis.bahadirdogru.com/netopenx/baglanti/
----
+<!-- Bağlantı ve kaynak yönetimi · https://netsis.bahadirdogru.com/netopenx/baglanti/ -->
 
 # Bağlantı ve kaynak yönetimi
 

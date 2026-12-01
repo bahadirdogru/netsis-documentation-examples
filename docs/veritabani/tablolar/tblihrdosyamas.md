@@ -1,7 +1,4 @@
----
-title: TBLIHRDOSYAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrdosyamas/
----
+<!-- TBLIHRDOSYAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrdosyamas/ -->
 
 # TBLIHRDOSYAMAS
 

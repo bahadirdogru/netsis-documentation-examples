@@ -1,7 +1,4 @@
----
-title: TBLKKSEVIYE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkseviye/
----
+<!-- TBLKKSEVIYE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkseviye/ -->
 
 # TBLKKSEVIYE
 

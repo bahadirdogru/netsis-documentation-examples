@@ -1,7 +1,4 @@
----
-title: TBLKDV1ISLEMTUR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdv1islemtur/
----
+<!-- TBLKDV1ISLEMTUR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdv1islemtur/ -->
 
 # TBLKDV1ISLEMTUR
 

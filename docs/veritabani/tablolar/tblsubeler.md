@@ -1,7 +1,4 @@
----
-title: TBLSUBELER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsubeler/
----
+<!-- TBLSUBELER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsubeler/ -->
 
 # TBLSUBELER
 

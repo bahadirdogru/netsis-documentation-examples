@@ -1,7 +1,4 @@
----
-title: TBLCRMANK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmank/
----
+<!-- TBLCRMANK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmank/ -->
 
 # TBLCRMANK
 

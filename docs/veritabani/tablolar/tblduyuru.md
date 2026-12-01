@@ -1,7 +1,4 @@
----
-title: TBLDUYURU
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblduyuru/
----
+<!-- TBLDUYURU · https://netsis.bahadirdogru.com/veritabani/tablolar/tblduyuru/ -->
 
 # TBLDUYURU
 

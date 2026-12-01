@@ -1,7 +1,4 @@
----
-title: TBLMALDUMY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaldumy/
----
+<!-- TBLMALDUMY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaldumy/ -->
 
 # TBLMALDUMY
 

@@ -1,7 +1,4 @@
----
-title: TBLMUHASEBEKODLAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhasebekodlar/
----
+<!-- TBLMUHASEBEKODLAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhasebekodlar/ -->
 
 # TBLMUHASEBEKODLAR
 

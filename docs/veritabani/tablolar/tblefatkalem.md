@@ -1,7 +1,4 @@
----
-title: TBLEFATKALEM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalem/
----
+<!-- TBLEFATKALEM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalem/ -->
 
 # TBLEFATKALEM
 

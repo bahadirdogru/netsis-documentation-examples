@@ -1,7 +1,4 @@
----
-title: TBLIHRMASRAFTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrmasraftip/
----
+<!-- TBLIHRMASRAFTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrmasraftip/ -->
 
 # TBLIHRMASRAFTIP
 

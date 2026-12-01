@@ -1,7 +1,4 @@
----
-title: TBLSETNOTAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsetnotar/
----
+<!-- TBLSETNOTAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsetnotar/ -->
 
 # TBLSETNOTAR
 

@@ -1,7 +1,4 @@
----
-title: TBLKARALISTE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkaraliste/
----
+<!-- TBLKARALISTE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkaraliste/ -->
 
 # TBLKARALISTE
 

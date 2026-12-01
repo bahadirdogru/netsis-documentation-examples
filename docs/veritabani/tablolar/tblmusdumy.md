@@ -1,7 +1,4 @@
----
-title: TBLMUSDUMY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusdumy/
----
+<!-- TBLMUSDUMY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusdumy/ -->
 
 # TBLMUSDUMY
 

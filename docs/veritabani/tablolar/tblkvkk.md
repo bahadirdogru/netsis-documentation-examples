@@ -1,7 +1,4 @@
----
-title: TBLKVKK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkvkk/
----
+<!-- TBLKVKK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkvkk/ -->
 
 # TBLKVKK
 

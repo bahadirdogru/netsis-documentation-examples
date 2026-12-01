@@ -1,7 +1,4 @@
----
-title: TBLSTHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsthar/
----
+<!-- TBLSTHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsthar/ -->
 
 # TBLSTHAR
 

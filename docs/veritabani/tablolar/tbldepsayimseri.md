@@ -1,7 +1,4 @@
----
-title: TBLDEPSAYIMSERI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepsayimseri/
----
+<!-- TBLDEPSAYIMSERI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepsayimseri/ -->
 
 # TBLDEPSAYIMSERI
 

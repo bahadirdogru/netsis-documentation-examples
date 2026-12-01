@@ -1,7 +1,4 @@
----
-title: TBLPAKETDBPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpaketdbparam/
----
+<!-- TBLPAKETDBPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpaketdbparam/ -->
 
 # TBLPAKETDBPARAM
 

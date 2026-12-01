@@ -1,7 +1,4 @@
----
-title: TBLENETPORTLETTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetportlettra/
----
+<!-- TBLENETPORTLETTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetportlettra/ -->
 
 # TBLENETPORTLETTRA
 

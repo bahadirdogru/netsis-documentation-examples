@@ -1,7 +1,4 @@
----
-title: TBLDBSFATURATRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbsfaturatra/
----
+<!-- TBLDBSFATURATRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbsfaturatra/ -->
 
 # TBLDBSFATURATRA
 

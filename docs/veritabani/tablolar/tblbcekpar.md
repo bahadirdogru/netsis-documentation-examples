@@ -1,7 +1,4 @@
----
-title: TBLBCEKPAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcekpar/
----
+<!-- TBLBCEKPAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcekpar/ -->
 
 # TBLBCEKPAR
 

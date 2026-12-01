@@ -1,7 +1,4 @@
----
-title: TBLCARIEMAIL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariemail/
----
+<!-- TBLCARIEMAIL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariemail/ -->
 
 # TBLCARIEMAIL
 

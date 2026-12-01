@@ -1,7 +1,4 @@
----
-title: TBLBSCMISYONMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscmisyonmas/
----
+<!-- TBLBSCMISYONMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscmisyonmas/ -->
 
 # TBLBSCMISYONMAS
 

@@ -1,7 +1,4 @@
----
-title: E-belge
-url: https://netsis.bahadirdogru.com/netopenx/e-belge/
----
+<!-- E-belge · https://netsis.bahadirdogru.com/netopenx/e-belge/ -->
 
 # E-belge (e-fatura, e-arşiv, e-irsaliye)
 

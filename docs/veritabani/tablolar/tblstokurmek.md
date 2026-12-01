@@ -1,7 +1,4 @@
----
-title: TBLSTOKURMEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurmek/
----
+<!-- TBLSTOKURMEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurmek/ -->
 
 # TBLSTOKURMEK
 

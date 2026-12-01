@@ -1,7 +1,4 @@
----
-title: TBLSABLONMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsablonmas/
----
+<!-- TBLSABLONMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsablonmas/ -->
 
 # TBLSABLONMAS
 

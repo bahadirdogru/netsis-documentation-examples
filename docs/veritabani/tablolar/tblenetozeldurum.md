@@ -1,7 +1,4 @@
----
-title: TBLENETOZELDURUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetozeldurum/
----
+<!-- TBLENETOZELDURUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetozeldurum/ -->
 
 # TBLENETOZELDURUM
 

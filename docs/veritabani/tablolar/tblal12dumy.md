@@ -1,7 +1,4 @@
----
-title: TBLAL12DUMY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblal12dumy/
----
+<!-- TBLAL12DUMY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblal12dumy/ -->
 
 # TBLAL12DUMY
 

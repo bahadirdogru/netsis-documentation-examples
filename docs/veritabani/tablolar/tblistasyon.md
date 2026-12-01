@@ -1,7 +1,4 @@
----
-title: TBLISTASYON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblistasyon/
----
+<!-- TBLISTASYON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblistasyon/ -->
 
 # TBLISTASYON
 

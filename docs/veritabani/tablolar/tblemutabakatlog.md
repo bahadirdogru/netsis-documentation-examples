@@ -1,7 +1,4 @@
----
-title: TBLEMUTABAKATLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatlog/
----
+<!-- TBLEMUTABAKATLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatlog/ -->
 
 # TBLEMUTABAKATLOG
 

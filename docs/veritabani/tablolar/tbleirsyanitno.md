@@ -1,7 +1,4 @@
----
-title: TBLEIRSYANITNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsyanitno/
----
+<!-- TBLEIRSYANITNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsyanitno/ -->
 
 # TBLEIRSYANITNO
 

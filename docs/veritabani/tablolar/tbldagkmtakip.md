@@ -1,7 +1,4 @@
----
-title: TBLDAGKMTAKIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagkmtakip/
----
+<!-- TBLDAGKMTAKIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagkmtakip/ -->
 
 # TBLDAGKMTAKIP
 

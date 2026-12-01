@@ -1,7 +1,4 @@
----
-title: TBLEMUSSERI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemusseri/
----
+<!-- TBLEMUSSERI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemusseri/ -->
 
 # TBLEMUSSERI
 

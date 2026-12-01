@@ -1,7 +1,4 @@
----
-title: TBLBFORMMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformmas/
----
+<!-- TBLBFORMMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformmas/ -->
 
 # TBLBFORMMAS
 

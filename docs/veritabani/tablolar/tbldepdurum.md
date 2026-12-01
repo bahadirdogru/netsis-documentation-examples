@@ -1,7 +1,4 @@
----
-title: TBLDEPDURUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepdurum/
----
+<!-- TBLDEPDURUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepdurum/ -->
 
 # TBLDEPDURUM
 

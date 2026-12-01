@@ -1,7 +1,4 @@
----
-title: TBLKKCARISTOK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkcaristok/
----
+<!-- TBLKKCARISTOK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkcaristok/ -->
 
 # TBLKKCARISTOK
 

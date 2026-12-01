@@ -1,7 +1,4 @@
----
-title: TBLEFATOZELKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatozelkod/
----
+<!-- TBLEFATOZELKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatozelkod/ -->
 
 # TBLEFATOZELKOD
 

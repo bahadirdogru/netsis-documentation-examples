@@ -1,7 +1,4 @@
----
-title: Güvenlik
-url: https://netsis.bahadirdogru.com/rest/guvenlik/
----
+<!-- Güvenlik · https://netsis.bahadirdogru.com/rest/guvenlik/ -->
 
 # Güvenlik
 

@@ -1,7 +1,4 @@
----
-title: TBLTEKLIFMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblteklifmas/
----
+<!-- TBLTEKLIFMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblteklifmas/ -->
 
 # TBLTEKLIFMAS
 

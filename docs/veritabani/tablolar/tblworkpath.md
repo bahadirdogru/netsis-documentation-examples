@@ -1,7 +1,4 @@
----
-title: TBLWORKPATH
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpath/
----
+<!-- TBLWORKPATH · https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpath/ -->
 
 # TBLWORKPATH
 

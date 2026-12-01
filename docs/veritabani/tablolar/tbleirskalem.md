@@ -1,7 +1,4 @@
----
-title: TBLEIRSKALEM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirskalem/
----
+<!-- TBLEIRSKALEM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirskalem/ -->
 
 # TBLEIRSKALEM
 

@@ -1,7 +1,4 @@
----
-title: TBLCONFIGOZELLIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigozellik/
----
+<!-- TBLCONFIGOZELLIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigozellik/ -->
 
 # TBLCONFIGOZELLIK
 

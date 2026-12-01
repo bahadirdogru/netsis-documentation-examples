@@ -1,7 +1,4 @@
----
-title: TBLCRMSATASAMASI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatasamasi/
----
+<!-- TBLCRMSATASAMASI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatasamasi/ -->
 
 # TBLCRMSATASAMASI
 

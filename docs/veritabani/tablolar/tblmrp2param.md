@@ -1,7 +1,4 @@
----
-title: TBLMRP2PARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrp2param/
----
+<!-- TBLMRP2PARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrp2param/ -->
 
 # TBLMRP2PARAM
 

@@ -1,7 +1,4 @@
----
-title: TBLKRTMASFIRMA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtmasfirma/
----
+<!-- TBLKRTMASFIRMA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtmasfirma/ -->
 
 # TBLKRTMASFIRMA
 

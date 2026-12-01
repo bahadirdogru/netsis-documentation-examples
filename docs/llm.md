@@ -1,7 +1,4 @@
----
-title: LLM'ler için
-url: https://netsis.bahadirdogru.com/llm/
----
+<!-- LLM'ler için · https://netsis.bahadirdogru.com/llm/ -->
 
 # LLM'ler için
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGFUNCLIST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunclist/
----
+<!-- TBLDAGFUNCLIST · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunclist/ -->
 
 # TBLDAGFUNCLIST
 

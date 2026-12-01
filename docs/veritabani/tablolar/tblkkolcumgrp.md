@@ -1,7 +1,4 @@
----
-title: TBLKKOLCUMGRP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkolcumgrp/
----
+<!-- TBLKKOLCUMGRP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkolcumgrp/ -->
 
 # TBLKKOLCUMGRP
 

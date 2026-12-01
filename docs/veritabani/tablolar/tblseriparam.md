@@ -1,7 +1,4 @@
----
-title: TBLSERIPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblseriparam/
----
+<!-- TBLSERIPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblseriparam/ -->
 
 # TBLSERIPARAM
 

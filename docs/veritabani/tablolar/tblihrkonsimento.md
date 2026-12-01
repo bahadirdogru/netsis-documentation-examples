@@ -1,7 +1,4 @@
----
-title: TBLIHRKONSIMENTO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkonsimento/
----
+<!-- TBLIHRKONSIMENTO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkonsimento/ -->
 
 # TBLIHRKONSIMENTO
 

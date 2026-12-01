@@ -1,7 +1,4 @@
----
-title: TBLSTOKABC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokabc/
----
+<!-- TBLSTOKABC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokabc/ -->
 
 # TBLSTOKABC
 

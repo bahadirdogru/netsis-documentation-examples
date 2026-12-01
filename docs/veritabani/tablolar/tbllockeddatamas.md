@@ -1,7 +1,4 @@
----
-title: TBLLOCKEDDATAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbllockeddatamas/
----
+<!-- TBLLOCKEDDATAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbllockeddatamas/ -->
 
 # TBLLOCKEDDATAMAS
 

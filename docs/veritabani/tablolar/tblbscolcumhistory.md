@@ -1,7 +1,4 @@
----
-title: TBLBSCOLCUMHISTORY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcumhistory/
----
+<!-- TBLBSCOLCUMHISTORY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcumhistory/ -->
 
 # TBLBSCOLCUMHISTORY
 

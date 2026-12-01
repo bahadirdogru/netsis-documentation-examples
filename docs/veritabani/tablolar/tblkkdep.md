@@ -1,7 +1,4 @@
----
-title: TBLKKDEP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkdep/
----
+<!-- TBLKKDEP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkdep/ -->
 
 # TBLKKDEP
 

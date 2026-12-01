@@ -1,7 +1,4 @@
----
-title: TBLKRTSOZMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtsozmas/
----
+<!-- TBLKRTSOZMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtsozmas/ -->
 
 # TBLKRTSOZMAS
 

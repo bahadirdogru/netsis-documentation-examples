@@ -1,7 +1,4 @@
----
-title: TBLFONSABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfonsabit/
----
+<!-- TBLFONSABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfonsabit/ -->
 
 # TBLFONSABIT
 

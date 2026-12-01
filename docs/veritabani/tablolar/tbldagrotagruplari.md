@@ -1,7 +1,4 @@
----
-title: TBLDAGROTAGRUPLARI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotagruplari/
----
+<!-- TBLDAGROTAGRUPLARI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotagruplari/ -->
 
 # TBLDAGROTAGRUPLARI
 

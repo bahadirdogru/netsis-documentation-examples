@@ -1,7 +1,4 @@
----
-title: Depo ve ambar fişleri
-url: https://netsis.bahadirdogru.com/netopenx/depo-ve-ambar/
----
+<!-- Depo ve ambar fişleri · https://netsis.bahadirdogru.com/netopenx/depo-ve-ambar/ -->
 
 # Depo ve ambar fişleri
 

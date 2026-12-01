@@ -1,7 +1,4 @@
----
-title: TBLDEPTESAYRIBAKIYE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldeptesayribakiye/
----
+<!-- TBLDEPTESAYRIBAKIYE · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldeptesayribakiye/ -->
 
 # TBLDEPTESAYRIBAKIYE
 

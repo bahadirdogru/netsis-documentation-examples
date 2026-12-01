@@ -1,7 +1,4 @@
----
-title: TBLDAMGAVERGISI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldamgavergisi/
----
+<!-- TBLDAMGAVERGISI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldamgavergisi/ -->
 
 # TBLDAMGAVERGISI
 

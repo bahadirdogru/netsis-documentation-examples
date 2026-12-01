@@ -1,7 +1,4 @@
----
-title: TBLIHRGUMRUKBEYANNAME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrgumrukbeyanname/
----
+<!-- TBLIHRGUMRUKBEYANNAME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrgumrukbeyanname/ -->
 
 # TBLIHRGUMRUKBEYANNAME
 

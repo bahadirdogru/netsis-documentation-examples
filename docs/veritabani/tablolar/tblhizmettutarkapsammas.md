@@ -1,7 +1,4 @@
----
-title: TBLHIZMETTUTARKAPSAMMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmettutarkapsammas/
----
+<!-- TBLHIZMETTUTARKAPSAMMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmettutarkapsammas/ -->
 
 # TBLHIZMETTUTARKAPSAMMAS
 

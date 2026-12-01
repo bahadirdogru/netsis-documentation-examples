@@ -1,7 +1,4 @@
----
-title: TBLURETVARDIYAPLANITASLAK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaplanitaslak/
----
+<!-- TBLURETVARDIYAPLANITASLAK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaplanitaslak/ -->
 
 # TBLURETVARDIYAPLANITASLAK
 

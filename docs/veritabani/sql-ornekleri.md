@@ -1,7 +1,4 @@
----
-title: SQL örnekleri
-url: https://netsis.bahadirdogru.com/veritabani/sql-ornekleri/
----
+<!-- SQL örnekleri · https://netsis.bahadirdogru.com/veritabani/sql-ornekleri/ -->
 
 # SQL örnekleri
 

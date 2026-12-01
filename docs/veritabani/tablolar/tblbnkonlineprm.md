@@ -1,7 +1,4 @@
----
-title: TBLBNKONLINEPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlineprm/
----
+<!-- TBLBNKONLINEPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlineprm/ -->
 
 # TBLBNKONLINEPRM
 

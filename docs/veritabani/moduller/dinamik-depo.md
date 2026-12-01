@@ -1,7 +1,4 @@
----
-title: DİNAMİK DEPO modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/dinamik-depo/
----
+<!-- DİNAMİK DEPO modülü · https://netsis.bahadirdogru.com/veritabani/moduller/dinamik-depo/ -->
 
 # DİNAMİK DEPO modülü tabloları
 

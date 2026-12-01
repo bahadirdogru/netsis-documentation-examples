@@ -1,7 +1,4 @@
----
-title: TBLENETKULRAP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetkulrap/
----
+<!-- TBLENETKULRAP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetkulrap/ -->
 
 # TBLENETKULRAP
 

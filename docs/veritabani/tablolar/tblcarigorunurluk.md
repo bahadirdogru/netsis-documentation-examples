@@ -1,7 +1,4 @@
----
-title: TBLCARIGORUNURLUK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarigorunurluk/
----
+<!-- TBLCARIGORUNURLUK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarigorunurluk/ -->
 
 # TBLCARIGORUNURLUK
 

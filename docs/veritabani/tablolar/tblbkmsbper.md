@@ -1,7 +1,4 @@
----
-title: TBLBKMSBPER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbper/
----
+<!-- TBLBKMSBPER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbper/ -->
 
 # TBLBKMSBPER
 

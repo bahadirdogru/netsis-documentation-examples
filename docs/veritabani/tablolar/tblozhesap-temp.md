@@ -1,7 +1,4 @@
----
-title: TBLOZHESAP_TEMP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblozhesap-temp/
----
+<!-- TBLOZHESAP_TEMP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblozhesap-temp/ -->
 
 # TBLOZHESAP_TEMP
 

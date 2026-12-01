@@ -2,3 +2,5 @@ node_modules/
 *.xlsm
 *.xlsx
 .DS_Store
+_site/
+.jekyll-cache/

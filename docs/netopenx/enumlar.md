@@ -1,7 +1,4 @@
----
-title: Enum'lar
-url: https://netsis.bahadirdogru.com/netopenx/enumlar/
----
+<!-- Enum'lar · https://netsis.bahadirdogru.com/netopenx/enumlar/ -->
 
 # Enum'lar
 

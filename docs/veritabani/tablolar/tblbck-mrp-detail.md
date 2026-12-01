@@ -1,7 +1,4 @@
----
-title: TBLBCK_MRP_DETAIL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrp-detail/
----
+<!-- TBLBCK_MRP_DETAIL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrp-detail/ -->
 
 # TBLBCK_MRP_DETAIL
 

@@ -1,7 +1,4 @@
----
-title: TBLSIPMALMUS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipmalmus/
----
+<!-- TBLSIPMALMUS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipmalmus/ -->
 
 # TBLSIPMALMUS
 

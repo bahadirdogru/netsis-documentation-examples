@@ -1,7 +1,4 @@
----
-title: TBLDAMGASOZ
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldamgasoz/
----
+<!-- TBLDAMGASOZ · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldamgasoz/ -->
 
 # TBLDAMGASOZ
 

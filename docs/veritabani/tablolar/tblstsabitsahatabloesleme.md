@@ -1,7 +1,4 @@
----
-title: TBLSTSABITSAHATABLOESLEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstsabitsahatabloesleme/
----
+<!-- TBLSTSABITSAHATABLOESLEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstsabitsahatabloesleme/ -->
 
 # TBLSTSABITSAHATABLOESLEME
 

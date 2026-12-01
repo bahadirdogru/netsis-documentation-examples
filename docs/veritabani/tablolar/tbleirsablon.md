@@ -1,7 +1,4 @@
----
-title: TBLEIRSABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsablon/
----
+<!-- TBLEIRSABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsablon/ -->
 
 # TBLEIRSABLON
 

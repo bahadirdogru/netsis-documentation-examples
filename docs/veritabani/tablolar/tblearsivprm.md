@@ -1,7 +1,4 @@
----
-title: TBLEARSIVPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsivprm/
----
+<!-- TBLEARSIVPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsivprm/ -->
 
 # TBLEARSIVPRM
 

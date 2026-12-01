@@ -1,7 +1,4 @@
----
-title: TBLTMPPRJKUMULE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpprjkumule/
----
+<!-- TBLTMPPRJKUMULE · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpprjkumule/ -->
 
 # TBLTMPPRJKUMULE
 

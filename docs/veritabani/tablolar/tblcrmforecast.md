@@ -1,7 +1,4 @@
----
-title: TBLCRMFORECAST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmforecast/
----
+<!-- TBLCRMFORECAST · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmforecast/ -->
 
 # TBLCRMFORECAST
 

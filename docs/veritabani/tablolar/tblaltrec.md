@@ -1,7 +1,4 @@
----
-title: TBLALTREC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblaltrec/
----
+<!-- TBLALTREC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblaltrec/ -->
 
 # TBLALTREC
 

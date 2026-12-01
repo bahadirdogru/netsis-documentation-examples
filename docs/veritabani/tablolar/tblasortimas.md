@@ -1,7 +1,4 @@
----
-title: TBLASORTIMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblasortimas/
----
+<!-- TBLASORTIMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblasortimas/ -->
 
 # TBLASORTIMAS
 

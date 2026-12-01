@@ -1,7 +1,4 @@
----
-title: TALEP-TEKLİF modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/talep-teklif/
----
+<!-- TALEP-TEKLİF modülü · https://netsis.bahadirdogru.com/veritabani/moduller/talep-teklif/ -->
 
 # TALEP-TEKLİF modülü tabloları
 

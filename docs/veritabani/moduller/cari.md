@@ -1,7 +1,4 @@
----
-title: CARİ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/cari/
----
+<!-- CARİ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/cari/ -->
 
 # CARİ modülü tabloları
 

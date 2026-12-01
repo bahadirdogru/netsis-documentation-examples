@@ -1,7 +1,4 @@
----
-title: TBLKRTODEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtodeme/
----
+<!-- TBLKRTODEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtodeme/ -->
 
 # TBLKRTODEME
 

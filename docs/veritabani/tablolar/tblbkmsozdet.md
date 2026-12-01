@@ -1,7 +1,4 @@
----
-title: TBLBKMSOZDET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsozdet/
----
+<!-- TBLBKMSOZDET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsozdet/ -->
 
 # TBLBKMSOZDET
 

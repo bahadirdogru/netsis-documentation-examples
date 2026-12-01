@@ -1,7 +1,4 @@
----
-title: TBLEFATKALEMTAX
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalemtax/
----
+<!-- TBLEFATKALEMTAX · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalemtax/ -->
 
 # TBLEFATKALEMTAX
 

@@ -1,7 +1,4 @@
----
-title: TBLBEYANBASIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbeyanbasim/
----
+<!-- TBLBEYANBASIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbeyanbasim/ -->
 
 # TBLBEYANBASIM
 

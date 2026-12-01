@@ -1,7 +1,4 @@
----
-title: TBLBNKPARAMSUBE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkparamsube/
----
+<!-- TBLBNKPARAMSUBE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkparamsube/ -->
 
 # TBLBNKPARAMSUBE
 

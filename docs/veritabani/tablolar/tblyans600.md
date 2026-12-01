@@ -1,7 +1,4 @@
----
-title: TBLYANS600
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblyans600/
----
+<!-- TBLYANS600 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblyans600/ -->
 
 # TBLYANS600
 

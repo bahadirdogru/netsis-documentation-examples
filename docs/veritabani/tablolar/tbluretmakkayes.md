@@ -1,7 +1,4 @@
----
-title: TBLURETMAKKAYES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretmakkayes/
----
+<!-- TBLURETMAKKAYES · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretmakkayes/ -->
 
 # TBLURETMAKKAYES
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGYUKLEMEGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagyuklemegrup/
----
+<!-- TBLDAGYUKLEMEGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagyuklemegrup/ -->
 
 # TBLDAGYUKLEMEGRUP
 

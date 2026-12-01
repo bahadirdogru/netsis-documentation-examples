@@ -1,7 +1,4 @@
----
-title: TBLMUHFIS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhfis/
----
+<!-- TBLMUHFIS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhfis/ -->
 
 # TBLMUHFIS
 

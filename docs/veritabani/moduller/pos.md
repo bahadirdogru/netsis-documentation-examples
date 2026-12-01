@@ -1,7 +1,4 @@
----
-title: POS modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/pos/
----
+<!-- POS modülü · https://netsis.bahadirdogru.com/veritabani/moduller/pos/ -->
 
 # POS modülü tabloları
 

@@ -1,7 +1,4 @@
----
-title: TBLKOSTIPMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkostipmas/
----
+<!-- TBLKOSTIPMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkostipmas/ -->
 
 # TBLKOSTIPMAS
 

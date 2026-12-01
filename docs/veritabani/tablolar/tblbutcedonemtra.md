@@ -1,7 +1,4 @@
----
-title: TBLBUTCEDONEMTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcedonemtra/
----
+<!-- TBLBUTCEDONEMTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcedonemtra/ -->
 
 # TBLBUTCEDONEMTRA
 

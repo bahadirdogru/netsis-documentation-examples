@@ -1,37 +1,13 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cari risk · Netsis Dokümantasyonu</title>
-<meta name="description" content="Netsis'in cari risk hesabı; TBLCARISK kolonları, kalan kredi formülü ve standart tablolar üzerinde düz SQL ile yeniden kurulumu.">
-<link rel="canonical" href="https://netsis.bahadirdogru.com/veritabani/cari-risk/">
-<link rel="alternate" type="text/markdown" href="/veritabani/cari-risk.md" title="Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M9%2023V9h3l7%209V9h3v14h-3l-7-9v9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="Cari risk">
-<meta property="og:description" content="Netsis'in cari risk hesabı; TBLCARISK kolonları, kalan kredi formülü ve standart tablolar üzerinde düz SQL ile yeniden kurulumu.">
-<meta property="og:url" content="https://netsis.bahadirdogru.com/veritabani/cari-risk/">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg><span>Netsis Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç</summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/genel-bakis/">Genel bakış</a></li><li><a href="/entegrasyon-deseni/">Okuma SQL, yazma REST</a></li><li><a href="/llm/">LLM'ler için</a></li></ul></details><details class="nav-sec" open><summary>Veritabanı</summary><ul><li><a href="/veritabani/">Veritabanı</a></li><li><a href="/veritabani/temel-tablolar/">Temel tablolar</a></li><li><a href="/veritabani/sql-ornekleri/">SQL örnekleri</a></li><li><a href="/veritabani/finans-tablolari/">Finans tabloları</a></li><li><a href="/veritabani/cari-risk/" aria-current="page">Cari risk</a></li><li><a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a></li><li><a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a></li><li><a href="/veritabani/ortak-kolonlar/">Ortak kolonlar</a></li><li><a href="/veritabani/veri-tipleri/">Veri tipleri</a></li><li><a href="/veritabani/tum-tablolar/">Tüm tablolar</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX (COM)</summary><ul><li><a href="/netopenx/">NetOpenX (COM)</a></li><li><a href="/netopenx/nesne-katalogu/">Nesne kataloğu</a></li><li><a href="/netopenx/baglanti/">Bağlantı ve kaynak yönetimi</a></li><li><a href="/netopenx/fatura-ve-irsaliye/">Fatura ve irsaliye</a></li><li><a href="/netopenx/belge-donusumleri/">Belge dönüşümleri</a></li><li><a href="/netopenx/depo-ve-ambar/">Depo ve ambar fişleri</a></li><li><a href="/netopenx/cari-ve-stok/">Cari ve stok</a></li><li><a href="/netopenx/e-belge/">E-belge</a></li><li><a href="/netopenx/netrs-ve-transaction/">NetRS ve transaction</a></li><li><a href="/netopenx/diger-islemler/">Diğer işlemler</a></li><li><a href="/netopenx/enumlar/">Enum'lar</a></li><li><a href="/netopenx/hatalar/">Hatalar ve sorun giderme</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX REST</summary><ul><li><a href="/rest/">NetOpenX REST</a></li><li><a href="/rest/kurulum/">Kurulum</a></li><li><a href="/rest/kimlik-dogrulama/">Kimlik doğrulama</a></li><li><a href="/rest/sorgulama/">Sorgulama</a></li><li><a href="/rest/uclar/">Uçlar</a></li><li><a href="/rest/istemci-kutuphanesi/">İstemci kütüphanesi</a></li><li><a href="/rest/json-ornekleri/">JSON örnekleri</a></li><li><a href="/rest/canli-denemeler/">Canlı denemeler</a></li><li><a href="/rest/siparis-islemleri/">Sipariş hesaplama ve değiştirme</a></li><li><a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum'lar</a></li><li><a href="/rest/transaction-ve-hatalar/">Transaction ve hatalar</a></li><li><a href="/rest/guvenlik/">Güvenlik</a></li><li><a href="/rest/bilinen-sorunlar/">Bilinen sorunlar ve açık sorular</a></li></ul></details><details class="nav-sec" open><summary>Sürümler</summary><ul><li><a href="/surumler/">Sürümler ve indirme</a></li><li><a href="/surumler/tum-surumler/">Tüm sürümler</a></li><li><a href="/surumler/yama-icerikleri/">Yama içerikleri</a></li></ul></details><details class="nav-sec" open><summary>Logo araçları</summary><ul><li><a href="/logo-araclari/">Logo e-devlet araçları</a></li><li><a href="/logo-araclari/e-belge-kodlari/">E-belge kod listeleri</a></li></ul></details><details class="nav-sec" open><summary>Ek</summary><ul><li><a href="/kaynaklar/">Kaynaklar</a></li></ul></details><details class="nav-sec"><summary>Veritabanı modülleri</summary><ul><li><a href="/veritabani/moduller/genel/">GENEL modülü</a></li><li><a href="/veritabani/moduller/cari/">CARİ modülü</a></li><li><a href="/veritabani/moduller/stok/">STOK modülü</a></li><li><a href="/veritabani/moduller/fatura/">FATURA modülü</a></li><li><a href="/veritabani/moduller/banka/">BANKA modülü</a></li><li><a href="/veritabani/moduller/kasa/">KASA modülü</a></li><li><a href="/veritabani/moduller/muhasebe/">MUHASEBE modülü</a></li><li><a href="/veritabani/moduller/senet-cek/">SENET-ÇEK modülü</a></li><li><a href="/veritabani/moduller/entegrasyon/">ENTEGRASYON modülü</a></li><li><a href="/veritabani/moduller/uretim/">ÜRETİM modülü</a></li><li><a href="/veritabani/moduller/talep-teklif/">TALEP-TEKLİF modülü</a></li><li><a href="/veritabani/moduller/dizayn/">DİZAYN modülü</a></li><li><a href="/veritabani/moduller/dekont/">DEKONT modülü</a></li><li><a href="/veritabani/moduller/rapor/">RAPOR modülü</a></li><li><a href="/veritabani/moduller/yardimci-programlar/">YARDIMCI PROGRAMLAR modülü</a></li><li><a href="/veritabani/moduller/pos/">POS modülü</a></li><li><a href="/veritabani/moduller/log/">LOG modülü</a></li><li><a href="/veritabani/moduller/kullanici-islemleri/">KULLANICI İŞLEMLERİ modülü</a></li><li><a href="/veritabani/moduller/crm/">CRM modülü</a></li><li><a href="/veritabani/moduller/mrp/">MRP modülü</a></li><li><a href="/veritabani/moduller/kalite-kontrol/">KALİTE KONTROL modülü</a></li><li><a href="/veritabani/moduller/mustahsil/">MÜSTAHSİL modülü</a></li><li><a href="/veritabani/moduller/kantar/">KANTAR modülü</a></li><li><a href="/veritabani/moduller/uretim-akis-kontrol/">ÜRETİM AKIŞ KONTROL modülü</a></li><li><a href="/veritabani/moduller/is-akis-yonetimi/">İŞ AKIŞ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dinamik-depo/">DİNAMİK DEPO modülü</a></li><li><a href="/veritabani/moduller/dagitim/">DAĞITIM modülü</a></li><li><a href="/veritabani/moduller/makina-bakim/">MAKİNA BAKIM modülü</a></li><li><a href="/veritabani/moduller/maliyet-muhasebesi/">MALİYET MUHASEBESİ modülü</a></li><li><a href="/veritabani/moduller/doviz/">DÖVİZ modülü</a></li><li><a href="/veritabani/moduller/netsis-surec-yonetimi/">NETSİS SÜREÇ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dis-ticaret/">DIŞ TİCARET modülü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "Cari risk"
+description: "Netsis'in cari risk hesabı; TBLCARISK kolonları, kalan kredi formülü ve standart tablolar üzerinde düz SQL ile yeniden kurulumu."
+markdown_url: "/veritabani/cari-risk.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/veritabani/cari-risk.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/veritabani/">Veritabanı</a></nav>
-<article>
+<article class="prose">
 <h1 id="cari-risk"><a class="anchor" href="#cari-risk" aria-hidden="true">#</a>Cari risk</h1>
 <p>Netsis bir belgeyi kaydederken carinin riskini kontrol eder (<code>RiskKontrol</code>) ve aşılmışsa <code>MÜŞTERİ RİSKLİ</code> hatası verir (<a href="/rest/siparis-islemleri/#risk-reddi">Sipariş hesaplama ve değiştirme</a>). Aynı sayıyı önceden görmek için formül düz SQL ile yeniden kurulabilir. Bu sayfadaki bulgular tek bir test şirketinde, Netsis çekirdeği 9.0.72.5 ile yapılan canlı denemelerden gelir. Sorgunun önceki sürümü (bakiye kart özetinden, sevk ve yükleme <a class="tbl" href="/veritabani/tablolar/tblcarisk/"><code>TBLCARISK</code></a>&#39;teki saklanan sütunlardan, teminat limitten düşülerek) o şirketin bütün carilerinde Netsis&#39;in kendi risk raporuyla aynı sonucu verdi. Bakiye dalı, teminat işareti ve <code>TEMINATI</code> terimi, sevk ve yükleme blokları sonradan Netsis&#39;in risk fonksiyonunun metnine göre değiştirildi ve veriyle doğrulanmadı. Kendi şirketinizde de karşılaştırıp doğrulayın. «doğrulanmadı» işaretli parçalar test verisiyle sınanamadı.</p>
 <h2 id="tablolar-ve-kolonlar"><a class="anchor" href="#tablolar-ve-kolonlar" aria-hidden="true">#</a>Tablolar ve kolonlar</h2>
@@ -68,7 +44,7 @@
 <li><code>SEVKRISK</code>, <code>YUKRISK</code>, <code>*DAVRAN</code> ve bazı yüzde kolonları sitedeki şema dökümünde yoktur, test şirketinde vardı; <code>TBLCASABITEK.CARIRISK</code> ve aşağıdaki <code>KUMGENEL</code> için de aynısı geçerli. Kendi veritabanınızda kolonun varlığını <code>INFORMATION_SCHEMA.COLUMNS</code> ile kontrol edin.</li>
 </ul>
 <h2 id="formul"><a class="anchor" href="#formul" aria-hidden="true">#</a>Formül</h2>
-<pre><code class="language-text">Kalan kredi =
+<pre><code class="hljs language-plaintext">Kalan kredi =
      RISKLIMITI
   +  (banka teminatları + TEMINATI) × TEMINATIO / 100
   −  bakiye          (BORCRISKO &gt; 0 ise BORCRISKO / 100 × TBLCAHAR toplamı, değilse kart bakiyesinin tamamı)
@@ -78,8 +54,7 @@
   −  çek ciro        × CCRISKO   / 100
   −  açık siparişler × SIPRISKO  / 100
   −  sevk riski toplamı     × SEVKRISKO / 100
-  −  yükleme riski toplamı  × YUKRISKO  / 100
-</code></pre>
+  −  yükleme riski toplamı  × YUKRISKO  / 100</code></pre>
 <p>Netsis&#39;in red metnindeki «Risk değeri» = <code>RISKLIMITI</code> − kalan kredi.</p>
 <p>İrsaliye terimi formüle alınmadı. Netsis&#39;in risk fonksiyonu faturalanmamış satış irsaliyelerini (<code>FTIRSIP</code> 3, başlıkta <code>UPDATE_KODU</code> &#39;Y&#39; değil) <code>GENELTOPLAM × IRSRISKO / 100</code> olarak hesaplar, ama satış parametresi <code>IRS_CARI</code> = <code>&#39;E&#39;</code> iken bu terimi toplamdan geri çıkarır. Kendi şirketinizde parametreyi <code>TBLSFATUPRM.IRS_CARI</code>&#39;den okuyun (<code>SUBE_KODU</code> ile şubenizin satırı). <code>SFATUPRM</code> görünümü şubeyi Netsis oturumundan aldığı için oturum dışında, örneğin salt okunur bir SQL girişinde, satır döndürmez. <code>IRS_CARI</code> <code>&#39;E&#39;</code> değilse irsaliye terimini ekleyin.</p>
 <p>Risk grubu: Netsis uygulaması risk fonksiyonuna (<code>CARISKBUL</code>, <code>INTERNALCARISKBUL</code>) grup desteğini (<code>@GRPDESTEK</code> = <code>&#39;E&#39;</code>) geçirirse ve carinin <code>TBLCARISK.RISKGRUP</code>&#39;u doluysa, hesap grubun bütün carilerinin <a class="tbl" href="/veritabani/tablolar/tblcarisk/"><code>TBLCARISK</code></a> satırları üzerinden yapılır; limitler ve riskler toplanır. Grup desteği bir tabloda tutulmaz, uygulamanın verdiği parametredir ve SQL&#39;den okunamaz. Aşağıdaki sorgu tek cariyi hesaplar.</p>
@@ -123,146 +98,145 @@
 <p>Salt okunur bir SQL girişinde <code>NSF_*</code> fonksiyonlarında genellikle EXECUTE, tanımlarında VIEW DEFINITION yetkisi yoktur; bu yüzden fonksiyonu çağırmak yerine sorgusu satır içine alınır (aşağıda).</p>
 <h2 id="duz-sql"><a class="anchor" href="#duz-sql" aria-hidden="true">#</a>Düz SQL</h2>
 <p>SQL Server 2008 R2 ile uyumludur (<code>OFFSET</code>, <code>FORMAT</code>, pencere toplamı yok). <code>@CariKod</code> uygulamada parametre olarak verilir.</p>
-<pre><code class="language-sql">DECLARE @CariKod varchar(15);
-DECLARE @Bugun   datetime;
-SET @CariKod = &#39;CARI001&#39;;
-SET @Bugun   = DATEADD(day, DATEDIFF(day, 0, GETDATE()), 0);
+<pre><code class="hljs language-sql"><span class="hljs-keyword">DECLARE</span> <span class="hljs-variable">@CariKod</span> <span class="hljs-type">varchar</span>(<span class="hljs-number">15</span>);
+<span class="hljs-keyword">DECLARE</span> <span class="hljs-variable">@Bugun</span>   datetime;
+<span class="hljs-keyword">SET</span> <span class="hljs-variable">@CariKod</span> <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;CARI001&#x27;</span>;
+<span class="hljs-keyword">SET</span> <span class="hljs-variable">@Bugun</span>   <span class="hljs-operator">=</span> DATEADD(<span class="hljs-keyword">day</span>, DATEDIFF(<span class="hljs-keyword">day</span>, <span class="hljs-number">0</span>, GETDATE()), <span class="hljs-number">0</span>);
 
-SELECT y.CARIKOD, y.RISKLIMITI,
+<span class="hljs-keyword">SELECT</span> y.CARIKOD, y.RISKLIMITI,
        y.KALAN_KREDI,
-       y.RISKLIMITI - y.KALAN_KREDI AS RISK_DEGERI
-FROM (
-  SELECT x.CARIKOD, x.RISKLIMITI,
+       y.RISKLIMITI <span class="hljs-operator">-</span> y.KALAN_KREDI <span class="hljs-keyword">AS</span> RISK_DEGERI
+<span class="hljs-keyword">FROM</span> (
+  <span class="hljs-keyword">SELECT</span> x.CARIKOD, x.RISKLIMITI,
            x.RISKLIMITI
-         + (x.TEMINAT + x.TEMINATI) * x.TEMINATIO / 100.0
-         - x.BAKIYE_RISK
-         - x.SENET_ASIL  * x.SARISKO   / 100.0
-         - x.SENET_CIRO  * x.SCRISKO   / 100.0
-         - x.CEK_ASIL    * x.CARISKO   / 100.0
-         - x.CEK_CIRO    * x.CCRISKO   / 100.0
-         - x.ACIK_SIPARIS * x.SIPRISKO / 100.0
-         - x.SEVK_TOPLAM * x.SEVKRISKO / 100.0
-         - x.YUK_TOPLAM  * x.YUKRISKO  / 100.0 AS KALAN_KREDI
-  FROM (
-    SELECT r.CARIKOD,
-           ISNULL(r.RISKLIMITI, 0) AS RISKLIMITI,
-           ISNULL(r.TEMINATI, 0)   AS TEMINATI,
-           ISNULL(r.TEMINATIO, 0)  AS TEMINATIO,
-           ISNULL(r.SARISKO, 0)    AS SARISKO,
-           ISNULL(r.SCRISKO, 0)    AS SCRISKO,
-           ISNULL(r.CARISKO, 0)    AS CARISKO,
-           ISNULL(r.CCRISKO, 0)    AS CCRISKO,
-           ISNULL(r.SIPRISKO, 0)   AS SIPRISKO,
-           ISNULL(r.SEVKRISKO, 0)  AS SEVKRISKO,
-           ISNULL(r.YUKRISKO, 0)   AS YUKRISKO,
-           CASE WHEN r.BORCRISKO &gt; 0
-                THEN r.BORCRISKO / 100.0 * h.HAREKET_BAKIYE
-                ELSE b.BAKIYE END AS BAKIYE_RISK,
+         <span class="hljs-operator">+</span> (x.TEMINAT <span class="hljs-operator">+</span> x.TEMINATI) <span class="hljs-operator">*</span> x.TEMINATIO <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.BAKIYE_RISK
+         <span class="hljs-operator">-</span> x.SENET_ASIL  <span class="hljs-operator">*</span> x.SARISKO   <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.SENET_CIRO  <span class="hljs-operator">*</span> x.SCRISKO   <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.CEK_ASIL    <span class="hljs-operator">*</span> x.CARISKO   <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.CEK_CIRO    <span class="hljs-operator">*</span> x.CCRISKO   <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.ACIK_SIPARIS <span class="hljs-operator">*</span> x.SIPRISKO <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.SEVK_TOPLAM <span class="hljs-operator">*</span> x.SEVKRISKO <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>
+         <span class="hljs-operator">-</span> x.YUK_TOPLAM  <span class="hljs-operator">*</span> x.YUKRISKO  <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span> <span class="hljs-keyword">AS</span> KALAN_KREDI
+  <span class="hljs-keyword">FROM</span> (
+    <span class="hljs-keyword">SELECT</span> r.CARIKOD,
+           ISNULL(r.RISKLIMITI, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> RISKLIMITI,
+           ISNULL(r.TEMINATI, <span class="hljs-number">0</span>)   <span class="hljs-keyword">AS</span> TEMINATI,
+           ISNULL(r.TEMINATIO, <span class="hljs-number">0</span>)  <span class="hljs-keyword">AS</span> TEMINATIO,
+           ISNULL(r.SARISKO, <span class="hljs-number">0</span>)    <span class="hljs-keyword">AS</span> SARISKO,
+           ISNULL(r.SCRISKO, <span class="hljs-number">0</span>)    <span class="hljs-keyword">AS</span> SCRISKO,
+           ISNULL(r.CARISKO, <span class="hljs-number">0</span>)    <span class="hljs-keyword">AS</span> CARISKO,
+           ISNULL(r.CCRISKO, <span class="hljs-number">0</span>)    <span class="hljs-keyword">AS</span> CCRISKO,
+           ISNULL(r.SIPRISKO, <span class="hljs-number">0</span>)   <span class="hljs-keyword">AS</span> SIPRISKO,
+           ISNULL(r.SEVKRISKO, <span class="hljs-number">0</span>)  <span class="hljs-keyword">AS</span> SEVKRISKO,
+           ISNULL(r.YUKRISKO, <span class="hljs-number">0</span>)   <span class="hljs-keyword">AS</span> YUKRISKO,
+           <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> r.BORCRISKO <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+                <span class="hljs-keyword">THEN</span> r.BORCRISKO <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span> <span class="hljs-operator">*</span> h.HAREKET_BAKIYE
+                <span class="hljs-keyword">ELSE</span> b.BAKIYE <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> BAKIYE_RISK,
            t.TEMINAT,
            e.CEK_ASIL, e.CEK_CIRO, e.SENET_ASIL, e.SENET_CIRO,
            s.ACIK_SIPARIS, sv.SEVK_TOPLAM, yk.YUK_TOPLAM
-    FROM TBLCARISK r WITH (NOLOCK)
+    <span class="hljs-keyword">FROM</span> TBLCARISK r <span class="hljs-keyword">WITH</span> (NOLOCK)
 
-    -- bakiye: kart özeti (BORCRISKO 0, negatif ya da boşken)
-    CROSS JOIN (SELECT ISNULL(SUM(ISNULL(CM_BORCT, 0) - ISNULL(CM_ALACT, 0)), 0) AS BAKIYE
-                FROM TBLCASABIT WITH (NOLOCK)
-                WHERE CARI_KOD = @CariKod) b
+    <span class="hljs-comment">-- bakiye: kart özeti (BORCRISKO 0, negatif ya da boşken)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (<span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(ISNULL(CM_BORCT, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(CM_ALACT, <span class="hljs-number">0</span>)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> BAKIYE
+                <span class="hljs-keyword">FROM</span> TBLCASABIT <span class="hljs-keyword">WITH</span> (NOLOCK)
+                <span class="hljs-keyword">WHERE</span> CARI_KOD <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>) b
 
-    -- bakiye: hareket toplamı (BORCRISKO &gt; 0 iken)
-    CROSS JOIN (SELECT ISNULL(SUM(BORC - ALACAK), 0) AS HAREKET_BAKIYE
-                FROM TBLCAHAR WITH (NOLOCK)
-                WHERE CARI_KOD = @CariKod) h
+    <span class="hljs-comment">-- bakiye: hareket toplamı (BORCRISKO &gt; 0 iken)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (<span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(BORC <span class="hljs-operator">-</span> ALACAK), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> HAREKET_BAKIYE
+                <span class="hljs-keyword">FROM</span> TBLCAHAR <span class="hljs-keyword">WITH</span> (NOLOCK)
+                <span class="hljs-keyword">WHERE</span> CARI_KOD <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>) h
 
-    -- banka teminatları (doğrulanmadı)
-    CROSS JOIN (SELECT ISNULL(SUM(TUTAR), 0) AS TEMINAT
-                FROM TBLBNKTEMSABIT WITH (NOLOCK)
-                WHERE CARIKODU = @CariKod AND RISKEDAHIL = &#39;E&#39; AND DURUM = 0
-                  AND (VADETARIH IS NULL OR VADETARIH &gt;= @Bugun)) t
+    <span class="hljs-comment">-- banka teminatları (doğrulanmadı)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (<span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(TUTAR), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> TEMINAT
+                <span class="hljs-keyword">FROM</span> TBLBNKTEMSABIT <span class="hljs-keyword">WITH</span> (NOLOCK)
+                <span class="hljs-keyword">WHERE</span> CARIKODU <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span> <span class="hljs-keyword">AND</span> RISKEDAHIL <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;E&#x27;</span> <span class="hljs-keyword">AND</span> DURUM <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+                  <span class="hljs-keyword">AND</span> (VADETARIH <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">OR</span> VADETARIH <span class="hljs-operator">&gt;=</span> <span class="hljs-variable">@Bugun</span>)) t
 
-    -- bekleyen çek ve senetler (müşteri evrakı)
-    CROSS JOIN (
-      SELECT
-        ISNULL(SUM(CASE WHEN u.TIP = &#39;CEK&#39;  AND u.AS_C = &#39;A&#39; THEN u.TUTAR END), 0) AS CEK_ASIL,
-        ISNULL(SUM(CASE WHEN u.TIP = &#39;CEK&#39;  AND u.AS_C = &#39;C&#39; THEN u.TUTAR END), 0) AS CEK_CIRO,
-        ISNULL(SUM(CASE WHEN u.TIP = &#39;SEN&#39;  AND u.AS_C = &#39;A&#39; THEN u.TUTAR END), 0) AS SENET_ASIL,
-        ISNULL(SUM(CASE WHEN u.TIP = &#39;SEN&#39;  AND u.AS_C = &#39;C&#39; THEN u.TUTAR END), 0) AS SENET_CIRO
-      FROM (
-        SELECT &#39;CEK&#39; AS TIP, AS_C, TUTAR, SC_SONDUR, SC_YERI, SC_ODETRH
-        FROM TBLMCEK WITH (NOLOCK) WHERE SC_VERENK = @CariKod
-        UNION ALL
-        SELECT &#39;SEN&#39;, AS_C, TUTAR, SC_SONDUR, SC_YERI, SC_ODETRH
-        FROM TBLMSEN WITH (NOLOCK) WHERE SC_VERENK = @CariKod
+    <span class="hljs-comment">-- bekleyen çek ve senetler (müşteri evrakı)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (
+      <span class="hljs-keyword">SELECT</span>
+        ISNULL(<span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> u.TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;CEK&#x27;</span>  <span class="hljs-keyword">AND</span> u.AS_C <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">THEN</span> u.TUTAR <span class="hljs-keyword">END</span>), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> CEK_ASIL,
+        ISNULL(<span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> u.TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;CEK&#x27;</span>  <span class="hljs-keyword">AND</span> u.AS_C <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">THEN</span> u.TUTAR <span class="hljs-keyword">END</span>), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> CEK_CIRO,
+        ISNULL(<span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> u.TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;SEN&#x27;</span>  <span class="hljs-keyword">AND</span> u.AS_C <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;A&#x27;</span> <span class="hljs-keyword">THEN</span> u.TUTAR <span class="hljs-keyword">END</span>), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> SENET_ASIL,
+        ISNULL(<span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> u.TIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;SEN&#x27;</span>  <span class="hljs-keyword">AND</span> u.AS_C <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">THEN</span> u.TUTAR <span class="hljs-keyword">END</span>), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> SENET_CIRO
+      <span class="hljs-keyword">FROM</span> (
+        <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;CEK&#x27;</span> <span class="hljs-keyword">AS</span> TIP, AS_C, TUTAR, SC_SONDUR, SC_YERI, SC_ODETRH
+        <span class="hljs-keyword">FROM</span> TBLMCEK <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">WHERE</span> SC_VERENK <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
+        <span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+        <span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;SEN&#x27;</span>, AS_C, TUTAR, SC_SONDUR, SC_YERI, SC_ODETRH
+        <span class="hljs-keyword">FROM</span> TBLMSEN <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">WHERE</span> SC_VERENK <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
       ) u
-      WHERE u.SC_SONDUR = &#39;B&#39;
-        AND u.SC_YERI &lt;&gt; &#39;I&#39;
-        AND (u.SC_YERI &lt;&gt; &#39;C&#39; OR @Bugun &lt; DATEADD(day, 2, u.SC_ODETRH))
+      <span class="hljs-keyword">WHERE</span> u.SC_SONDUR <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;B&#x27;</span>
+        <span class="hljs-keyword">AND</span> u.SC_YERI <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;I&#x27;</span>
+        <span class="hljs-keyword">AND</span> (u.SC_YERI <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">OR</span> <span class="hljs-variable">@Bugun</span> <span class="hljs-operator">&lt;</span> DATEADD(<span class="hljs-keyword">day</span>, <span class="hljs-number">2</span>, u.SC_ODETRH))
     ) e
 
-    -- açık siparişler (NSF_SEVKKALMIKGETIR(..., 1) satır içine alındı; Netsis&#39;in yükleme düşümü yok)
-    CROSS JOIN (
-      SELECT ISNULL(SUM(a.ACIK * a.STHAR_NF * (1 + a.STHAR_KDV / 100.0)), 0) AS ACIK_SIPARIS
-      FROM (
-        SELECT tr.STHAR_NF, tr.STHAR_KDV,
-               tr.STHAR_GCMIK - ISNULL(tr.FIRMA_DOVTUT, 0)
-               - ISNULL((SELECT SUM(k.TOPLAM1)
-                         FROM KUMGENEL k WITH (NOLOCK)
-                         WHERE k.FUNCTIONID = 1
-                           AND k.ANAHTAR = tr.FISNO + &#39;-&#39; + CONVERT(varchar(10), tr.STRA_SIPKONT)), 0) AS ACIK
-        FROM TBLSIPATRA tr WITH (NOLOCK)
-        JOIN TBLSIPAMAS m WITH (NOLOCK)
-          ON  m.SUBE_KODU = tr.SUBE_KODU
-          AND m.FTIRSIP   = tr.STHAR_FTIRSIP
-          AND m.FATIRS_NO = tr.FISNO
-          AND m.CARI_KODU = tr.STHAR_ACIKLAMA
-        WHERE tr.STHAR_ACIKLAMA = @CariKod
-          AND tr.STHAR_GCKOD = &#39;C&#39;
-          AND ISNULL(m.UPDATE_KODU, &#39;&#39;) &lt;&gt; &#39;Y&#39;
+    <span class="hljs-comment">-- açık siparişler (NSF_SEVKKALMIKGETIR(..., 1) satır içine alındı; Netsis&#x27;in yükleme düşümü yok)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (
+      <span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(a.ACIK <span class="hljs-operator">*</span> a.STHAR_NF <span class="hljs-operator">*</span> (<span class="hljs-number">1</span> <span class="hljs-operator">+</span> a.STHAR_KDV <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> ACIK_SIPARIS
+      <span class="hljs-keyword">FROM</span> (
+        <span class="hljs-keyword">SELECT</span> tr.STHAR_NF, tr.STHAR_KDV,
+               tr.STHAR_GCMIK <span class="hljs-operator">-</span> ISNULL(tr.FIRMA_DOVTUT, <span class="hljs-number">0</span>)
+               <span class="hljs-operator">-</span> ISNULL((<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(k.TOPLAM1)
+                         <span class="hljs-keyword">FROM</span> KUMGENEL k <span class="hljs-keyword">WITH</span> (NOLOCK)
+                         <span class="hljs-keyword">WHERE</span> k.FUNCTIONID <span class="hljs-operator">=</span> <span class="hljs-number">1</span>
+                           <span class="hljs-keyword">AND</span> k.ANAHTAR <span class="hljs-operator">=</span> tr.FISNO <span class="hljs-operator">+</span> <span class="hljs-string">&#x27;-&#x27;</span> <span class="hljs-operator">+</span> <span class="hljs-keyword">CONVERT</span>(<span class="hljs-type">varchar</span>(<span class="hljs-number">10</span>), tr.STRA_SIPKONT)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> ACIK
+        <span class="hljs-keyword">FROM</span> TBLSIPATRA tr <span class="hljs-keyword">WITH</span> (NOLOCK)
+        <span class="hljs-keyword">JOIN</span> TBLSIPAMAS m <span class="hljs-keyword">WITH</span> (NOLOCK)
+          <span class="hljs-keyword">ON</span>  m.SUBE_KODU <span class="hljs-operator">=</span> tr.SUBE_KODU
+          <span class="hljs-keyword">AND</span> m.FTIRSIP   <span class="hljs-operator">=</span> tr.STHAR_FTIRSIP
+          <span class="hljs-keyword">AND</span> m.FATIRS_NO <span class="hljs-operator">=</span> tr.FISNO
+          <span class="hljs-keyword">AND</span> m.CARI_KODU <span class="hljs-operator">=</span> tr.STHAR_ACIKLAMA
+        <span class="hljs-keyword">WHERE</span> tr.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
+          <span class="hljs-keyword">AND</span> tr.STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span>
+          <span class="hljs-keyword">AND</span> ISNULL(m.UPDATE_KODU, <span class="hljs-string">&#x27;&#x27;</span>) <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;Y&#x27;</span>
       ) a
-      WHERE a.ACIK &gt; 0
+      <span class="hljs-keyword">WHERE</span> a.ACIK <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
     ) s
 
-    -- sevk riski toplamı (doğrulanmadı: TBLSEVKMAS bağı ve sipariş başlığı / STHAR_HTUR &lt;&gt; &#39;K&#39; koşulu alınmadı)
-    CROSS JOIN (
-      SELECT ISNULL(SUM(q.ACIK_SEVK * q.STHAR_NF * (1 + q.STHAR_KDV / 100.0)), 0) AS SEVK_TOPLAM
-      FROM (
-        SELECT tr.STHAR_NF, tr.STHAR_KDV,
-               sv.MIKTAR - ISNULL((SELECT SUM(k.TOPLAM1)
-                                   FROM KUMGENEL k WITH (NOLOCK)
-                                   WHERE k.FUNCTIONID = 3
-                                     AND k.ANAHTAR = sv.BELGENO + &#39;-&#39; + CONVERT(varchar(10), sv.SIRA)), 0) AS ACIK_SEVK
-        FROM TBLSEVKTRA sv WITH (NOLOCK)
-        JOIN TBLSIPATRA tr WITH (NOLOCK)
-          ON  tr.SUBE_KODU = sv.SUBE_KODU
-          AND tr.STHAR_FTIRSIP = &#39;6&#39;
-          AND tr.FISNO = sv.SIPNO
-          AND tr.STRA_SIPKONT = sv.SIPKONT
-        WHERE sv.TIP = 1 AND tr.STHAR_ACIKLAMA = @CariKod
+    <span class="hljs-comment">-- sevk riski toplamı (doğrulanmadı: TBLSEVKMAS bağı ve sipariş başlığı / STHAR_HTUR &lt;&gt; &#x27;K&#x27; koşulu alınmadı)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (
+      <span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(q.ACIK_SEVK <span class="hljs-operator">*</span> q.STHAR_NF <span class="hljs-operator">*</span> (<span class="hljs-number">1</span> <span class="hljs-operator">+</span> q.STHAR_KDV <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> SEVK_TOPLAM
+      <span class="hljs-keyword">FROM</span> (
+        <span class="hljs-keyword">SELECT</span> tr.STHAR_NF, tr.STHAR_KDV,
+               sv.MIKTAR <span class="hljs-operator">-</span> ISNULL((<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(k.TOPLAM1)
+                                   <span class="hljs-keyword">FROM</span> KUMGENEL k <span class="hljs-keyword">WITH</span> (NOLOCK)
+                                   <span class="hljs-keyword">WHERE</span> k.FUNCTIONID <span class="hljs-operator">=</span> <span class="hljs-number">3</span>
+                                     <span class="hljs-keyword">AND</span> k.ANAHTAR <span class="hljs-operator">=</span> sv.BELGENO <span class="hljs-operator">+</span> <span class="hljs-string">&#x27;-&#x27;</span> <span class="hljs-operator">+</span> <span class="hljs-keyword">CONVERT</span>(<span class="hljs-type">varchar</span>(<span class="hljs-number">10</span>), sv.SIRA)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> ACIK_SEVK
+        <span class="hljs-keyword">FROM</span> TBLSEVKTRA sv <span class="hljs-keyword">WITH</span> (NOLOCK)
+        <span class="hljs-keyword">JOIN</span> TBLSIPATRA tr <span class="hljs-keyword">WITH</span> (NOLOCK)
+          <span class="hljs-keyword">ON</span>  tr.SUBE_KODU <span class="hljs-operator">=</span> sv.SUBE_KODU
+          <span class="hljs-keyword">AND</span> tr.STHAR_FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;6&#x27;</span>
+          <span class="hljs-keyword">AND</span> tr.FISNO <span class="hljs-operator">=</span> sv.SIPNO
+          <span class="hljs-keyword">AND</span> tr.STRA_SIPKONT <span class="hljs-operator">=</span> sv.SIPKONT
+        <span class="hljs-keyword">WHERE</span> sv.TIP <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> tr.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
       ) q
-      WHERE q.ACIK_SEVK &gt; 0
+      <span class="hljs-keyword">WHERE</span> q.ACIK_SEVK <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
     ) sv
 
-    -- yükleme riski toplamı (doğrulanmadı)
-    CROSS JOIN (
-      SELECT ISNULL(SUM(y.MIKTAR * tr.STHAR_NF * (1 + tr.STHAR_KDV / 100.0)), 0) AS YUK_TOPLAM
-      FROM TBLSEVKTRA sv WITH (NOLOCK)
-      JOIN TBLSIPATRA tr WITH (NOLOCK)
-        ON  tr.SUBE_KODU = sv.SUBE_KODU
-        AND tr.STHAR_FTIRSIP = &#39;6&#39;
-        AND tr.FISNO = sv.SIPNO
-        AND tr.STRA_SIPKONT = sv.SIPKONT
-      JOIN TBLSEVKTRA y WITH (NOLOCK)
-        ON  y.SUBE_KODU = sv.SUBE_KODU
-        AND y.TIP = 3
-        AND y.SIPNO = sv.BELGENO
-        AND y.SIPKONT = sv.SIRA
-      WHERE sv.TIP = 1 AND tr.STHAR_ACIKLAMA = @CariKod
-        AND (y.IRSFLAG &lt;&gt; 1 OR y.IRSFLAG IS NULL)
+    <span class="hljs-comment">-- yükleme riski toplamı (doğrulanmadı)</span>
+    <span class="hljs-keyword">CROSS</span> <span class="hljs-keyword">JOIN</span> (
+      <span class="hljs-keyword">SELECT</span> ISNULL(<span class="hljs-built_in">SUM</span>(y.MIKTAR <span class="hljs-operator">*</span> tr.STHAR_NF <span class="hljs-operator">*</span> (<span class="hljs-number">1</span> <span class="hljs-operator">+</span> tr.STHAR_KDV <span class="hljs-operator">/</span> <span class="hljs-number">100.0</span>)), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> YUK_TOPLAM
+      <span class="hljs-keyword">FROM</span> TBLSEVKTRA sv <span class="hljs-keyword">WITH</span> (NOLOCK)
+      <span class="hljs-keyword">JOIN</span> TBLSIPATRA tr <span class="hljs-keyword">WITH</span> (NOLOCK)
+        <span class="hljs-keyword">ON</span>  tr.SUBE_KODU <span class="hljs-operator">=</span> sv.SUBE_KODU
+        <span class="hljs-keyword">AND</span> tr.STHAR_FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;6&#x27;</span>
+        <span class="hljs-keyword">AND</span> tr.FISNO <span class="hljs-operator">=</span> sv.SIPNO
+        <span class="hljs-keyword">AND</span> tr.STRA_SIPKONT <span class="hljs-operator">=</span> sv.SIPKONT
+      <span class="hljs-keyword">JOIN</span> TBLSEVKTRA y <span class="hljs-keyword">WITH</span> (NOLOCK)
+        <span class="hljs-keyword">ON</span>  y.SUBE_KODU <span class="hljs-operator">=</span> sv.SUBE_KODU
+        <span class="hljs-keyword">AND</span> y.TIP <span class="hljs-operator">=</span> <span class="hljs-number">3</span>
+        <span class="hljs-keyword">AND</span> y.SIPNO <span class="hljs-operator">=</span> sv.BELGENO
+        <span class="hljs-keyword">AND</span> y.SIPKONT <span class="hljs-operator">=</span> sv.SIRA
+      <span class="hljs-keyword">WHERE</span> sv.TIP <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> tr.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
+        <span class="hljs-keyword">AND</span> (y.IRSFLAG <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> y.IRSFLAG <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>)
     ) yk
 
-    WHERE r.CARIKOD = @CariKod
+    <span class="hljs-keyword">WHERE</span> r.CARIKOD <span class="hljs-operator">=</span> <span class="hljs-variable">@CariKod</span>
   ) x
-) y;
-</code></pre>
+) y;</code></pre>
 <p>Notlar:</p>
 <ul>
 <li><code>STRA_SIPKONT</code> sayısal kolondur; anahtar <code>FISNO + &#39;-&#39; + CAST(STRA_SIPKONT AS VARCHAR(10))</code> biçiminde kurulur. Bu biçimle kurulan sorgunun önceki sürümü (sevk ve yükleme saklanan sütunlardan) Netsis&#39;in risk raporuyla bütün carilerde aynı sonucu verdi; sonradan değiştirilen terimler (bakiye dalı, teminat, sevk, yükleme) doğrulanmadı.</li>
@@ -270,14 +244,4 @@ FROM (
 <li>Çok sayıda cari için döngü yerine her terimi <code>GROUP BY</code> ile bir kez hesaplayıp <code>CARIKOD</code> üzerinden birleştirin; yukarıdaki biçim tek cari içindir.</li>
 <li>Bu hesap yalnızca okur. <a class="tbl" href="/veritabani/tablolar/tblcarisk/"><code>TBLCARISK</code></a> kaydı yazmak için SQL kullanmayın (<a href="/genel-bakis/#yazma-kurali">Genel bakış</a>).</li>
 </ul>
-
 </article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/veritabani/cari-risk.md">GitHub'da düzenle</a> · <a href="/veritabani/cari-risk.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#tablolar-ve-kolonlar">Tablolar ve kolonlar</a></li><li class="l2"><a href="#formul">Formül</a></li><li class="l2"><a href="#duz-sql">Düz SQL</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

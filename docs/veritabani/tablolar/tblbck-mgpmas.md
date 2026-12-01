@@ -1,7 +1,4 @@
----
-title: TBLBCK_MGPMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mgpmas/
----
+<!-- TBLBCK_MGPMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mgpmas/ -->
 
 # TBLBCK_MGPMAS
 

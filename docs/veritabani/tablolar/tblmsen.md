@@ -1,7 +1,4 @@
----
-title: TBLMSEN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsen/
----
+<!-- TBLMSEN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsen/ -->
 
 # TBLMSEN
 

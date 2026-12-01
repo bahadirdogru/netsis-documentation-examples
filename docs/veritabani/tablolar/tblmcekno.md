@@ -1,7 +1,4 @@
----
-title: TBLMCEKNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmcekno/
----
+<!-- TBLMCEKNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmcekno/ -->
 
 # TBLMCEKNO
 

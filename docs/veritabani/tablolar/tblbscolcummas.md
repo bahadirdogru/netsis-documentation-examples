@@ -1,7 +1,4 @@
----
-title: TBLBSCOLCUMMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcummas/
----
+<!-- TBLBSCOLCUMMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcummas/ -->
 
 # TBLBSCOLCUMMAS
 

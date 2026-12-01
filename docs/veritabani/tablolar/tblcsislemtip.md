@@ -1,7 +1,4 @@
----
-title: TBLCSISLEMTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcsislemtip/
----
+<!-- TBLCSISLEMTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcsislemtip/ -->
 
 # TBLCSISLEMTIP
 

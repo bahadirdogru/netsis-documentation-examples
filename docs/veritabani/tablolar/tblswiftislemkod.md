@@ -1,7 +1,4 @@
----
-title: TBLSWIFTISLEMKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftislemkod/
----
+<!-- TBLSWIFTISLEMKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftislemkod/ -->
 
 # TBLSWIFTISLEMKOD
 

@@ -1,7 +1,4 @@
----
-title: Sorgulama
-url: https://netsis.bahadirdogru.com/rest/sorgulama/
----
+<!-- Sorgulama · https://netsis.bahadirdogru.com/rest/sorgulama/ -->
 
 # Sorgulama parametreleri
 

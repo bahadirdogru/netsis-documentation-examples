@@ -1,7 +1,4 @@
----
-title: TBLMRP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrp/
----
+<!-- TBLMRP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrp/ -->
 
 # TBLMRP
 

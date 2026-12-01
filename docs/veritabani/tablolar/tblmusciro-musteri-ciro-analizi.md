@@ -1,7 +1,4 @@
----
-title: TBLMUSCIRO (Müşteri Ciro Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusciro-musteri-ciro-analizi/
----
+<!-- TBLMUSCIRO (Müşteri Ciro Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusciro-musteri-ciro-analizi/ -->
 
 # TBLMUSCIRO (Müşteri Ciro Analizi)
 

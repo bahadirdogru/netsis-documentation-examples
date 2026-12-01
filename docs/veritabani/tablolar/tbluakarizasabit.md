@@ -1,7 +1,4 @@
----
-title: TBLUAKARIZASABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluakarizasabit/
----
+<!-- TBLUAKARIZASABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluakarizasabit/ -->
 
 # TBLUAKARIZASABIT
 

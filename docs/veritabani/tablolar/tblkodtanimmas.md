@@ -1,7 +1,4 @@
----
-title: TBLKODTANIMMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodtanimmas/
----
+<!-- TBLKODTANIMMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodtanimmas/ -->
 
 # TBLKODTANIMMAS
 

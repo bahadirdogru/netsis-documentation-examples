@@ -1,7 +1,4 @@
----
-title: TBLOPERATIONS_KATALOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbloperations-katalog/
----
+<!-- TBLOPERATIONS_KATALOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tbloperations-katalog/ -->
 
 # TBLOPERATIONS_KATALOG
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGAKTARIMLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagaktarimlog/
----
+<!-- TBLDAGAKTARIMLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagaktarimlog/ -->
 
 # TBLDAGAKTARIMLOG
 

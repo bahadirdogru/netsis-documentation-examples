@@ -1,7 +1,4 @@
----
-title: TBLDEKPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekprm/
----
+<!-- TBLDEKPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekprm/ -->
 
 # TBLDEKPRM
 

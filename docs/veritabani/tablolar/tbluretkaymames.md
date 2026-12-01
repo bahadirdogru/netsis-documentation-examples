@@ -1,7 +1,4 @@
----
-title: TBLURETKAYMAMES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaymames/
----
+<!-- TBLURETKAYMAMES · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaymames/ -->
 
 # TBLURETKAYMAMES
 

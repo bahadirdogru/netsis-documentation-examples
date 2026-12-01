@@ -1,7 +1,4 @@
----
-title: TBLCARISKPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariskprm/
----
+<!-- TBLCARISKPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariskprm/ -->
 
 # TBLCARISKPRM
 

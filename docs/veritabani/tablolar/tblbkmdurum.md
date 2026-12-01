@@ -1,7 +1,4 @@
----
-title: TBLBKMDURUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmdurum/
----
+<!-- TBLBKMDURUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmdurum/ -->
 
 # TBLBKMDURUM
 

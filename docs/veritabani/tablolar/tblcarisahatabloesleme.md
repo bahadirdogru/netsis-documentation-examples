@@ -1,7 +1,4 @@
----
-title: TBLCARISAHATABLOESLEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarisahatabloesleme/
----
+<!-- TBLCARISAHATABLOESLEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarisahatabloesleme/ -->
 
 # TBLCARISAHATABLOESLEME
 

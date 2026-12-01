@@ -1,7 +1,4 @@
----
-title: TBLDAGITIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagitim/
----
+<!-- TBLDAGITIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagitim/ -->
 
 # TBLDAGITIM
 

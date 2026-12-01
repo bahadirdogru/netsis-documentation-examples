@@ -1,7 +1,4 @@
----
-title: TBLDEPPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepparam/
----
+<!-- TBLDEPPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldepparam/ -->
 
 # TBLDEPPARAM
 

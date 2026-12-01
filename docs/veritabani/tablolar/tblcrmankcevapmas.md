@@ -1,7 +1,4 @@
----
-title: TBLCRMANKCEVAPMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmankcevapmas/
----
+<!-- TBLCRMANKCEVAPMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmankcevapmas/ -->
 
 # TBLCRMANKCEVAPMAS
 

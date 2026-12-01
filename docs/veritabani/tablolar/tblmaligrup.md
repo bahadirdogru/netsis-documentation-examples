@@ -1,7 +1,4 @@
----
-title: TBLMALIGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaligrup/
----
+<!-- TBLMALIGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaligrup/ -->
 
 # TBLMALIGRUP
 

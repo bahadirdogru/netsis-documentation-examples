@@ -1,7 +1,4 @@
----
-title: TBLCEKILIST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcekilist/
----
+<!-- TBLCEKILIST · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcekilist/ -->
 
 # TBLCEKILIST
 

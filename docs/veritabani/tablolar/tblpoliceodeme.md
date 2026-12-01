@@ -1,7 +1,4 @@
----
-title: TBLPOLICEODEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpoliceodeme/
----
+<!-- TBLPOLICEODEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpoliceodeme/ -->
 
 # TBLPOLICEODEME
 

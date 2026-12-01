@@ -1,7 +1,4 @@
----
-title: TBLFATKALEMILISKI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatkalemiliski/
----
+<!-- TBLFATKALEMILISKI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatkalemiliski/ -->
 
 # TBLFATKALEMILISKI
 

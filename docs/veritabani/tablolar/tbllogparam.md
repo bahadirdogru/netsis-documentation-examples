@@ -1,7 +1,4 @@
----
-title: TBLLOGPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogparam/
----
+<!-- TBLLOGPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogparam/ -->
 
 # TBLLOGPARAM
 

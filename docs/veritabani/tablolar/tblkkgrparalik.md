@@ -1,7 +1,4 @@
----
-title: TBLKKGRPARALIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkgrparalik/
----
+<!-- TBLKKGRPARALIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkgrparalik/ -->
 
 # TBLKKGRPARALIK
 

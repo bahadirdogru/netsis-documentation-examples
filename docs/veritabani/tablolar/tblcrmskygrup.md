@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskygrup/
----
+<!-- TBLCRMSKYGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskygrup/ -->
 
 # TBLCRMSKYGRUP
 

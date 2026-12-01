@@ -1,7 +1,4 @@
----
-title: Bilinen sorunlar ve açık sorular
-url: https://netsis.bahadirdogru.com/rest/bilinen-sorunlar/
----
+<!-- Bilinen sorunlar ve açık sorular · https://netsis.bahadirdogru.com/rest/bilinen-sorunlar/ -->
 
 # Bilinen sorunlar ve açık sorular
 

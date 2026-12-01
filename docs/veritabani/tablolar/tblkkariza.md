@@ -1,7 +1,4 @@
----
-title: TBLKKARIZA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkariza/
----
+<!-- TBLKKARIZA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkariza/ -->
 
 # TBLKKARIZA
 

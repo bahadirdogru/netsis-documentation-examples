@@ -1,7 +1,4 @@
----
-title: TBLFASTREPORTDATA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfastreportdata/
----
+<!-- TBLFASTREPORTDATA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfastreportdata/ -->
 
 # TBLFASTREPORTDATA
 

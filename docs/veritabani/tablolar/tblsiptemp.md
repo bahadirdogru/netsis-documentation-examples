@@ -1,7 +1,4 @@
----
-title: TBLSIPTEMP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsiptemp/
----
+<!-- TBLSIPTEMP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsiptemp/ -->
 
 # TBLSIPTEMP
 

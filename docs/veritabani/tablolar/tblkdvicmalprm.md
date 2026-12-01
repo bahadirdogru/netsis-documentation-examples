@@ -1,7 +1,4 @@
----
-title: TBLKDVICMALPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvicmalprm/
----
+<!-- TBLKDVICMALPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvicmalprm/ -->
 
 # TBLKDVICMALPRM
 

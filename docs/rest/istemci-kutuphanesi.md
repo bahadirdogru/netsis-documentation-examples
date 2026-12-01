@@ -1,7 +1,4 @@
----
-title: İstemci kütüphanesi
-url: https://netsis.bahadirdogru.com/rest/istemci-kutuphanesi/
----
+<!-- İstemci kütüphanesi · https://netsis.bahadirdogru.com/rest/istemci-kutuphanesi/ -->
 
 # İstemci kütüphanesi (NetOpenX.Rest.Client)
 

@@ -1,7 +1,4 @@
----
-title: TBLPRGENETPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprgenetprm/
----
+<!-- TBLPRGENETPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprgenetprm/ -->
 
 # TBLPRGENETPRM
 

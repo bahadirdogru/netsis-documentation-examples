@@ -1,7 +1,4 @@
----
-title: CRM modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/crm/
----
+<!-- CRM modülü · https://netsis.bahadirdogru.com/veritabani/moduller/crm/ -->
 
 # CRM modülü tabloları
 

@@ -1,7 +1,4 @@
----
-title: TBLFIYATLISTINFO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfiyatlistinfo/
----
+<!-- TBLFIYATLISTINFO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfiyatlistinfo/ -->
 
 # TBLFIYATLISTINFO
 

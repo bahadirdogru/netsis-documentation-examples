@@ -1,7 +1,4 @@
----
-title: TBLURTYENIALAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialan/
----
+<!-- TBLURTYENIALAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialan/ -->
 
 # TBLURTYENIALAN
 

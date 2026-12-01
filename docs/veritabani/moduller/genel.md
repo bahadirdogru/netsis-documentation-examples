@@ -1,7 +1,4 @@
----
-title: GENEL modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/genel/
----
+<!-- GENEL modülü · https://netsis.bahadirdogru.com/veritabani/moduller/genel/ -->
 
 # GENEL modülü tabloları
 

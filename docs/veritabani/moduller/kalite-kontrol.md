@@ -1,7 +1,4 @@
----
-title: KALİTE KONTROL modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/kalite-kontrol/
----
+<!-- KALİTE KONTROL modülü · https://netsis.bahadirdogru.com/veritabani/moduller/kalite-kontrol/ -->
 
 # KALİTE KONTROL modülü tabloları
 

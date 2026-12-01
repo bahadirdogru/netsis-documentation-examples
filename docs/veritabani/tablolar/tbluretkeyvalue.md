@@ -1,7 +1,4 @@
----
-title: TBLURETKEYVALUE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkeyvalue/
----
+<!-- TBLURETKEYVALUE · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkeyvalue/ -->
 
 # TBLURETKEYVALUE
 

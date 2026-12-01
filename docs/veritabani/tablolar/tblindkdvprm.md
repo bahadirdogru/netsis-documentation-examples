@@ -1,7 +1,4 @@
----
-title: TBLINDKDVPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblindkdvprm/
----
+<!-- TBLINDKDVPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblindkdvprm/ -->
 
 # TBLINDKDVPRM
 

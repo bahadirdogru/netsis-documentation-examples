@@ -1,7 +1,4 @@
----
-title: TBLTEMPHAIS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltemphais/
----
+<!-- TBLTEMPHAIS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltemphais/ -->
 
 # TBLTEMPHAIS
 

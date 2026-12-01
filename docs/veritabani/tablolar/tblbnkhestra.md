@@ -1,7 +1,4 @@
----
-title: TBLBNKHESTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkhestra/
----
+<!-- TBLBNKHESTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkhestra/ -->
 
 # TBLBNKHESTRA
 

@@ -1,7 +1,4 @@
----
-title: TBLCEKSENDEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblceksendek/
----
+<!-- TBLCEKSENDEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblceksendek/ -->
 
 # TBLCEKSENDEK
 

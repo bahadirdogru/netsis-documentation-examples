@@ -1,7 +1,4 @@
----
-title: TBLTARTIMBLG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltartimblg/
----
+<!-- TBLTARTIMBLG · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltartimblg/ -->
 
 # TBLTARTIMBLG
 

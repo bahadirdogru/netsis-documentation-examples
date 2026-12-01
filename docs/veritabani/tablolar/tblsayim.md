@@ -1,7 +1,4 @@
----
-title: TBLSAYIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsayim/
----
+<!-- TBLSAYIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsayim/ -->
 
 # TBLSAYIM
 

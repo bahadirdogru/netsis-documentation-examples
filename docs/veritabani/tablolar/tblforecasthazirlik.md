@@ -1,7 +1,4 @@
----
-title: TBLFORECASTHAZIRLIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecasthazirlik/
----
+<!-- TBLFORECASTHAZIRLIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecasthazirlik/ -->
 
 # TBLFORECASTHAZIRLIK
 

@@ -1,7 +1,4 @@
----
-title: TBLKODHARICHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodharichar/
----
+<!-- TBLKODHARICHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodharichar/ -->
 
 # TBLKODHARICHAR
 

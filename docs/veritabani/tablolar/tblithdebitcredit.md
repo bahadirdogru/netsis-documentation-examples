@@ -1,7 +1,4 @@
----
-title: TBLITHDEBITCREDIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblithdebitcredit/
----
+<!-- TBLITHDEBITCREDIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblithdebitcredit/ -->
 
 # TBLITHDEBITCREDIT
 

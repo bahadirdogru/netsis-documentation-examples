@@ -1,7 +1,4 @@
----
-title: TBLPOLICETIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicetip/
----
+<!-- TBLPOLICETIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicetip/ -->
 
 # TBLPOLICETIP
 

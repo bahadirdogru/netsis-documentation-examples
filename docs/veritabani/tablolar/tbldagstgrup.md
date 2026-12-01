@@ -1,7 +1,4 @@
----
-title: TBLDAGSTGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagstgrup/
----
+<!-- TBLDAGSTGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagstgrup/ -->
 
 # TBLDAGSTGRUP
 

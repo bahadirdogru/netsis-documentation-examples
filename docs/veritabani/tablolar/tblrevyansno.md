@@ -1,7 +1,4 @@
----
-title: TBLREVYANSNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblrevyansno/
----
+<!-- TBLREVYANSNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblrevyansno/ -->
 
 # TBLREVYANSNO
 

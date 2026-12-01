@@ -1,7 +1,4 @@
----
-title: TBLMUHAREF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuharef/
----
+<!-- TBLMUHAREF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuharef/ -->
 
 # TBLMUHAREF
 

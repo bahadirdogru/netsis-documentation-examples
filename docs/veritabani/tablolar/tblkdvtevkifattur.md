@@ -1,7 +1,4 @@
----
-title: TBLKDVTEVKIFATTUR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvtevkifattur/
----
+<!-- TBLKDVTEVKIFATTUR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvtevkifattur/ -->
 
 # TBLKDVTEVKIFATTUR
 

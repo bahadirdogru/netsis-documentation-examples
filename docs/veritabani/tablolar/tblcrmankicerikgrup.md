@@ -1,7 +1,4 @@
----
-title: TBLCRMANKICERIKGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmankicerikgrup/
----
+<!-- TBLCRMANKICERIKGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmankicerikgrup/ -->
 
 # TBLCRMANKICERIKGRUP
 

@@ -1,7 +1,4 @@
----
-title: TBLCONFIGALTERNATIFGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigalternatifgrup/
----
+<!-- TBLCONFIGALTERNATIFGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigalternatifgrup/ -->
 
 # TBLCONFIGALTERNATIFGRUP
 

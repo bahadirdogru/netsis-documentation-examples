@@ -1,7 +1,4 @@
----
-title: TBLBSCVIZYONMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscvizyonmas/
----
+<!-- TBLBSCVIZYONMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscvizyonmas/ -->
 
 # TBLBSCVIZYONMAS
 

@@ -1,7 +1,4 @@
----
-title: TBLMALIYET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaliyet/
----
+<!-- TBLMALIYET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaliyet/ -->
 
 # TBLMALIYET
 

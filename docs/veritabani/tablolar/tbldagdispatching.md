@@ -1,7 +1,4 @@
----
-title: TBLDAGDISPATCHING
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagdispatching/
----
+<!-- TBLDAGDISPATCHING · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagdispatching/ -->
 
 # TBLDAGDISPATCHING
 

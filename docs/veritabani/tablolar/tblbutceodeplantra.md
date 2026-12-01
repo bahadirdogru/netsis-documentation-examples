@@ -1,7 +1,4 @@
----
-title: TBLBUTCEODEPLANTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceodeplantra/
----
+<!-- TBLBUTCEODEPLANTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceodeplantra/ -->
 
 # TBLBUTCEODEPLANTRA
 

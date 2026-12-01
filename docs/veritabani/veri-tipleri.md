@@ -1,7 +1,4 @@
----
-title: Veri tipleri
-url: https://netsis.bahadirdogru.com/veritabani/veri-tipleri/
----
+<!-- Veri tipleri · https://netsis.bahadirdogru.com/veritabani/veri-tipleri/ -->
 
 # Veri tipleri
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGNEDENKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagnedenkod/
----
+<!-- TBLDAGNEDENKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagnedenkod/ -->
 
 # TBLDAGNEDENKOD
 

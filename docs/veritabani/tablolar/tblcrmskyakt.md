@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYAKT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskyakt/
----
+<!-- TBLCRMSKYAKT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskyakt/ -->
 
 # TBLCRMSKYAKT
 

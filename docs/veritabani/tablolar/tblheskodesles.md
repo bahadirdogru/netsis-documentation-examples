@@ -1,7 +1,4 @@
----
-title: TBLHESKODESLES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblheskodesles/
----
+<!-- TBLHESKODESLES · https://netsis.bahadirdogru.com/veritabani/tablolar/tblheskodesles/ -->
 
 # TBLHESKODESLES
 

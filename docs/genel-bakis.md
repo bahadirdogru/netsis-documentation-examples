@@ -1,7 +1,4 @@
----
-title: Genel bakış
-url: https://netsis.bahadirdogru.com/genel-bakis/
----
+<!-- Genel bakış · https://netsis.bahadirdogru.com/genel-bakis/ -->
 
 # Genel bakış
 

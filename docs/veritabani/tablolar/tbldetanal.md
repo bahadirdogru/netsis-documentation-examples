@@ -1,7 +1,4 @@
----
-title: TBLDETANAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetanal/
----
+<!-- TBLDETANAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetanal/ -->
 
 # TBLDETANAL
 

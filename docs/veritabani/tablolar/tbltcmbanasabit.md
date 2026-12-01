@@ -1,7 +1,4 @@
----
-title: TBLTCMBANASABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltcmbanasabit/
----
+<!-- TBLTCMBANASABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltcmbanasabit/ -->
 
 # TBLTCMBANASABIT
 

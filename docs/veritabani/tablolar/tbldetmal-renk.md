@@ -1,7 +1,4 @@
----
-title: TBLDETMAL_RENK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetmal-renk/
----
+<!-- TBLDETMAL_RENK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldetmal-renk/ -->
 
 # TBLDETMAL_RENK
 

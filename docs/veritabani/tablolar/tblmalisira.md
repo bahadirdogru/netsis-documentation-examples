@@ -1,7 +1,4 @@
----
-title: TBLMALISIRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalisira/
----
+<!-- TBLMALISIRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalisira/ -->
 
 # TBLMALISIRA
 

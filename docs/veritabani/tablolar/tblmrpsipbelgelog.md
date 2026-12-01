@@ -1,7 +1,4 @@
----
-title: TBLMRPSIPBELGELOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipbelgelog/
----
+<!-- TBLMRPSIPBELGELOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipbelgelog/ -->
 
 # TBLMRPSIPBELGELOG
 

@@ -1,7 +1,4 @@
----
-title: TBLNDIBAGLANTI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblndibaglanti/
----
+<!-- TBLNDIBAGLANTI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblndibaglanti/ -->
 
 # TBLNDIBAGLANTI
 

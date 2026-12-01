@@ -1,7 +1,4 @@
----
-title: TBLENETSIPSABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetsipsablon/
----
+<!-- TBLENETSIPSABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetsipsablon/ -->
 
 # TBLENETSIPSABLON
 

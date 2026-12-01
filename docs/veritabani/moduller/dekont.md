@@ -1,7 +1,4 @@
----
-title: DEKONT modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/dekont/
----
+<!-- DEKONT modülü · https://netsis.bahadirdogru.com/veritabani/moduller/dekont/ -->
 
 # DEKONT modülü tabloları
 

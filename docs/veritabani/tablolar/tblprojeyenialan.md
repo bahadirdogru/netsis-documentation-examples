@@ -1,7 +1,4 @@
----
-title: TBLPROJEYENIALAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojeyenialan/
----
+<!-- TBLPROJEYENIALAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojeyenialan/ -->
 
 # TBLPROJEYENIALAN
 

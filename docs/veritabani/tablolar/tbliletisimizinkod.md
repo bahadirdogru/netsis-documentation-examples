@@ -1,7 +1,4 @@
----
-title: TBLILETISIMIZINKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbliletisimizinkod/
----
+<!-- TBLILETISIMIZINKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tbliletisimizinkod/ -->
 
 # TBLILETISIMIZINKOD
 

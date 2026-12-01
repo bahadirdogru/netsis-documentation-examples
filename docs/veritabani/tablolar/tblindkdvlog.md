@@ -1,7 +1,4 @@
----
-title: TBLINDKDVLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblindkdvlog/
----
+<!-- TBLINDKDVLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblindkdvlog/ -->
 
 # TBLINDKDVLOG
 

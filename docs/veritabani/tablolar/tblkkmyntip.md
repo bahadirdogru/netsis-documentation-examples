@@ -1,7 +1,4 @@
----
-title: TBLKKMYNTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkmyntip/
----
+<!-- TBLKKMYNTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkmyntip/ -->
 
 # TBLKKMYNTIP
 

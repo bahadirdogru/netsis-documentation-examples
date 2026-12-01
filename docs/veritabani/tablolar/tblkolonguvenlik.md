@@ -1,7 +1,4 @@
----
-title: TBLKOLONGUVENLIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkolonguvenlik/
----
+<!-- TBLKOLONGUVENLIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkolonguvenlik/ -->
 
 # TBLKOLONGUVENLIK
 

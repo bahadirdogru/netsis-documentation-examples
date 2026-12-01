@@ -1,7 +1,4 @@
----
-title: TBLSWIFTKURAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftkural/
----
+<!-- TBLSWIFTKURAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftkural/ -->
 
 # TBLSWIFTKURAL
 

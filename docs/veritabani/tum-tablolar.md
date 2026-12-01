@@ -1,7 +1,4 @@
----
-title: Tüm tablolar
-url: https://netsis.bahadirdogru.com/veritabani/tum-tablolar/
----
+<!-- Tüm tablolar · https://netsis.bahadirdogru.com/veritabani/tum-tablolar/ -->
 
 # Tüm tablolar
 

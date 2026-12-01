@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYSABITEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskysabitek/
----
+<!-- TBLCRMSKYSABITEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskysabitek/ -->
 
 # TBLCRMSKYSABITEK
 

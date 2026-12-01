@@ -1,7 +1,4 @@
----
-title: TBLIHRMASRAFDEKONT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrmasrafdekont/
----
+<!-- TBLIHRMASRAFDEKONT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrmasrafdekont/ -->
 
 # TBLIHRMASRAFDEKONT
 

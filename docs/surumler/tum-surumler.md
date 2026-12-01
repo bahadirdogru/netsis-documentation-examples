@@ -1,7 +1,4 @@
----
-title: Tüm sürümler
-url: https://netsis.bahadirdogru.com/surumler/tum-surumler/
----
+<!-- Tüm sürümler · https://netsis.bahadirdogru.com/surumler/tum-surumler/ -->
 
 # Tüm sürümler
 

@@ -1,7 +1,4 @@
----
-title: TBLMUHAGEC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhagec/
----
+<!-- TBLMUHAGEC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhagec/ -->
 
 # TBLMUHAGEC
 

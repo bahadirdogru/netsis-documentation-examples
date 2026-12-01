@@ -1,7 +1,4 @@
----
-title: TBLENETPORTLETMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetportletmas/
----
+<!-- TBLENETPORTLETMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblenetportletmas/ -->
 
 # TBLENETPORTLETMAS
 

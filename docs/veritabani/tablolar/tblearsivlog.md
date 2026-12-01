@@ -1,7 +1,4 @@
----
-title: TBLEARSIVLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsivlog/
----
+<!-- TBLEARSIVLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsivlog/ -->
 
 # TBLEARSIVLOG
 

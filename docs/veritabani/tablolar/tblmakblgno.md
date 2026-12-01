@@ -1,7 +1,4 @@
----
-title: TBLMAKBLGNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakblgno/
----
+<!-- TBLMAKBLGNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakblgno/ -->
 
 # TBLMAKBLGNO
 

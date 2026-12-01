@@ -1,7 +1,4 @@
----
-title: JSON örnekleri
-url: https://netsis.bahadirdogru.com/rest/json-ornekleri/
----
+<!-- JSON örnekleri · https://netsis.bahadirdogru.com/rest/json-ornekleri/ -->
 
 # JSON örnekleri
 

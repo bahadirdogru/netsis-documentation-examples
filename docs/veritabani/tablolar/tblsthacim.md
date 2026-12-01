@@ -1,7 +1,4 @@
----
-title: TBLSTHACIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsthacim/
----
+<!-- TBLSTHACIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsthacim/ -->
 
 # TBLSTHACIM
 

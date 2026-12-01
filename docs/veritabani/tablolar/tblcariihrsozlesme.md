@@ -1,7 +1,4 @@
----
-title: TBLCARIIHRSOZLESME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariihrsozlesme/
----
+<!-- TBLCARIIHRSOZLESME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariihrsozlesme/ -->
 
 # TBLCARIIHRSOZLESME
 

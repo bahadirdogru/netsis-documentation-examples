@@ -1,7 +1,4 @@
----
-title: Veritabanı
-url: https://netsis.bahadirdogru.com/veritabani/
----
+<!-- Veritabanı · https://netsis.bahadirdogru.com/veritabani/ -->
 
 # Veritabanı şeması
 

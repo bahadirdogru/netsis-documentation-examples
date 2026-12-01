@@ -1,7 +1,4 @@
----
-title: TBLKASAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasamas/
----
+<!-- TBLKASAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasamas/ -->
 
 # TBLKASAMAS
 

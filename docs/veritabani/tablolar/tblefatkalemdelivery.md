@@ -1,7 +1,4 @@
----
-title: TBLEFATKALEMDELIVERY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalemdelivery/
----
+<!-- TBLEFATKALEMDELIVERY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkalemdelivery/ -->
 
 # TBLEFATKALEMDELIVERY
 

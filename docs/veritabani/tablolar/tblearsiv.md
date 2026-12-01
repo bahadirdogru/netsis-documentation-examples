@@ -1,7 +1,4 @@
----
-title: TBLEARSIV
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsiv/
----
+<!-- TBLEARSIV · https://netsis.bahadirdogru.com/veritabani/tablolar/tblearsiv/ -->
 
 # TBLEARSIV
 

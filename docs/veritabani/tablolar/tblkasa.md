@@ -1,7 +1,4 @@
----
-title: TBLKASA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasa/
----
+<!-- TBLKASA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkasa/ -->
 
 # TBLKASA
 

@@ -1,7 +1,4 @@
----
-title: NetOpenX (COM)
-url: https://netsis.bahadirdogru.com/netopenx/
----
+<!-- NetOpenX (COM) · https://netsis.bahadirdogru.com/netopenx/ -->
 
 # NetOpenX (COM)
 

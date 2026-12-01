@@ -1,7 +1,4 @@
----
-title: TBLBNKONLINEFONK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlinefonk/
----
+<!-- TBLBNKONLINEFONK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlinefonk/ -->
 
 # TBLBNKONLINEFONK
 

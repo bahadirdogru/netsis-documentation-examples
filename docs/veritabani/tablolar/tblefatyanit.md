@@ -1,7 +1,4 @@
----
-title: TBLEFATYANIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatyanit/
----
+<!-- TBLEFATYANIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatyanit/ -->
 
 # TBLEFATYANIT
 

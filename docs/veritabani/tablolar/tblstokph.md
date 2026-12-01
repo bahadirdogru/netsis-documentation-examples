@@ -1,7 +1,4 @@
----
-title: TBLSTOKPH
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokph/
----
+<!-- TBLSTOKPH · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokph/ -->
 
 # TBLSTOKPH
 

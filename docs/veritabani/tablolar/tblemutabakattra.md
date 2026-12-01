@@ -1,7 +1,4 @@
----
-title: TBLEMUTABAKATTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakattra/
----
+<!-- TBLEMUTABAKATTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakattra/ -->
 
 # TBLEMUTABAKATTRA
 

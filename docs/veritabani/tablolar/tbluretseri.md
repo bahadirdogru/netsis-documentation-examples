@@ -1,7 +1,4 @@
----
-title: TBLURETSERI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretseri/
----
+<!-- TBLURETSERI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretseri/ -->
 
 # TBLURETSERI
 

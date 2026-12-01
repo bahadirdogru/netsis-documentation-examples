@@ -1,7 +1,4 @@
----
-title: TBLEFATMASTAX
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatmastax/
----
+<!-- TBLEFATMASTAX · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatmastax/ -->
 
 # TBLEFATMASTAX
 

@@ -1,7 +1,4 @@
----
-title: MUHASEBE modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/muhasebe/
----
+<!-- MUHASEBE modülü · https://netsis.bahadirdogru.com/veritabani/moduller/muhasebe/ -->
 
 # MUHASEBE modülü tabloları
 

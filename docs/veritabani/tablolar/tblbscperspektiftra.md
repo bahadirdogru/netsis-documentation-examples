@@ -1,7 +1,4 @@
----
-title: TBLBSCPERSPEKTIFTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscperspektiftra/
----
+<!-- TBLBSCPERSPEKTIFTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscperspektiftra/ -->
 
 # TBLBSCPERSPEKTIFTRA
 

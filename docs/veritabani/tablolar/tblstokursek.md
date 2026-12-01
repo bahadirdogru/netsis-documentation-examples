@@ -1,7 +1,4 @@
----
-title: TBLSTOKURSEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokursek/
----
+<!-- TBLSTOKURSEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokursek/ -->
 
 # TBLSTOKURSEK
 

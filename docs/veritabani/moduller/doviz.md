@@ -1,7 +1,4 @@
----
-title: DÖVİZ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/doviz/
----
+<!-- DÖVİZ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/doviz/ -->
 
 # DÖVİZ modülü tabloları
 

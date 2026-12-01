@@ -1,7 +1,4 @@
----
-title: TBLBKMSBISSTOKTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbisstoktra/
----
+<!-- TBLBKMSBISSTOKTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbisstoktra/ -->
 
 # TBLBKMSBISSTOKTRA
 

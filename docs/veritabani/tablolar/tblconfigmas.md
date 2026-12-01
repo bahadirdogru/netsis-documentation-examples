@@ -1,7 +1,4 @@
----
-title: TBLCONFIGMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigmas/
----
+<!-- TBLCONFIGMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigmas/ -->
 
 # TBLCONFIGMAS
 

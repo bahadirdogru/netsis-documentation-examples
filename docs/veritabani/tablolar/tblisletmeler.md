@@ -1,7 +1,4 @@
----
-title: TBLISLETMELER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisletmeler/
----
+<!-- TBLISLETMELER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisletmeler/ -->
 
 # TBLISLETMELER
 

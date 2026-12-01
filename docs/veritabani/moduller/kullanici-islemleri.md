@@ -1,7 +1,4 @@
----
-title: KULLANICI İŞLEMLERİ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/kullanici-islemleri/
----
+<!-- KULLANICI İŞLEMLERİ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/kullanici-islemleri/ -->
 
 # KULLANICI İŞLEMLERİ modülü tabloları
 

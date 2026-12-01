@@ -1,7 +1,4 @@
----
-title: TBLMALIANAG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalianag/
----
+<!-- TBLMALIANAG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalianag/ -->
 
 # TBLMALIANAG
 

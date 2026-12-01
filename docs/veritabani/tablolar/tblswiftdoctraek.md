@@ -1,7 +1,4 @@
----
-title: TBLSWIFTDOCTRAEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftdoctraek/
----
+<!-- TBLSWIFTDOCTRAEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftdoctraek/ -->
 
 # TBLSWIFTDOCTRAEK
 

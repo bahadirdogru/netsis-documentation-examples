@@ -1,7 +1,4 @@
----
-title: TBLRAPORTASLAKYETKILILER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblraportaslakyetkililer/
----
+<!-- TBLRAPORTASLAKYETKILILER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblraportaslakyetkililer/ -->
 
 # TBLRAPORTASLAKYETKILILER
 

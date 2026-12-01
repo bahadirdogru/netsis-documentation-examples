@@ -1,7 +1,4 @@
----
-title: TBLDAGCARIDAGITIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagcaridagitim/
----
+<!-- TBLDAGCARIDAGITIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagcaridagitim/ -->
 
 # TBLDAGCARIDAGITIM
 

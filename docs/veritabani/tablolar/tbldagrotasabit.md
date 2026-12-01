@@ -1,7 +1,4 @@
----
-title: TBLDAGROTASABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotasabit/
----
+<!-- TBLDAGROTASABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotasabit/ -->
 
 # TBLDAGROTASABIT
 

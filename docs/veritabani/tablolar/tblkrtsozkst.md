@@ -1,7 +1,4 @@
----
-title: TBLKRTSOZKST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtsozkst/
----
+<!-- TBLKRTSOZKST · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtsozkst/ -->
 
 # TBLKRTSOZKST
 

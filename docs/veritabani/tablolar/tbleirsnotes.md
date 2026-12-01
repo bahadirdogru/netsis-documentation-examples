@@ -1,7 +1,4 @@
----
-title: TBLEIRSNOTES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsnotes/
----
+<!-- TBLEIRSNOTES · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsnotes/ -->
 
 # TBLEIRSNOTES
 

@@ -1,7 +1,4 @@
----
-title: Fatura ve irsaliye
-url: https://netsis.bahadirdogru.com/netopenx/fatura-ve-irsaliye/
----
+<!-- Fatura ve irsaliye · https://netsis.bahadirdogru.com/netopenx/fatura-ve-irsaliye/ -->
 
 # Fatura ve irsaliye
 

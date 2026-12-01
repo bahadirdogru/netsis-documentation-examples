@@ -1,7 +1,4 @@
----
-title: TBLKULLANP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanp/
----
+<!-- TBLKULLANP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanp/ -->
 
 # TBLKULLANP
 

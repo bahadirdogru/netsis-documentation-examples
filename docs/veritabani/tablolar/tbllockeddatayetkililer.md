@@ -1,7 +1,4 @@
----
-title: TBLLOCKEDDATAYETKILILER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbllockeddatayetkililer/
----
+<!-- TBLLOCKEDDATAYETKILILER · https://netsis.bahadirdogru.com/veritabani/tablolar/tbllockeddatayetkililer/ -->
 
 # TBLLOCKEDDATAYETKILILER
 

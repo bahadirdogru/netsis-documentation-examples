@@ -1,7 +1,4 @@
----
-title: TBLKULLANPROGP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanprogp/
----
+<!-- TBLKULLANPROGP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanprogp/ -->
 
 # TBLKULLANPROGP
 

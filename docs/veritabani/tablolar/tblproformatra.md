@@ -1,7 +1,4 @@
----
-title: TBLPROFORMATRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblproformatra/
----
+<!-- TBLPROFORMATRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblproformatra/ -->
 
 # TBLPROFORMATRA
 

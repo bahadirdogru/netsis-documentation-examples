@@ -1,7 +1,4 @@
----
-title: ENTEGRASYON modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/entegrasyon/
----
+<!-- ENTEGRASYON modülü · https://netsis.bahadirdogru.com/veritabani/moduller/entegrasyon/ -->
 
 # ENTEGRASYON modülü tabloları
 

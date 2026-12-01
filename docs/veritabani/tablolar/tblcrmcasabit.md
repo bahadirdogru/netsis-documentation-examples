@@ -1,7 +1,4 @@
----
-title: TBLCRMCASABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmcasabit/
----
+<!-- TBLCRMCASABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmcasabit/ -->
 
 # TBLCRMCASABIT
 

@@ -1,7 +1,4 @@
----
-title: TBLMAKSARF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaksarf/
----
+<!-- TBLMAKSARF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaksarf/ -->
 
 # TBLMAKSARF
 

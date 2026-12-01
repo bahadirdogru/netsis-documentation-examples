@@ -1,7 +1,4 @@
----
-title: TBLISKONTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbliskontip/
----
+<!-- TBLISKONTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbliskontip/ -->
 
 # TBLISKONTIP
 

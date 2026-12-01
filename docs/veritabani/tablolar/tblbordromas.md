@@ -1,7 +1,4 @@
----
-title: TBLBORDROMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbordromas/
----
+<!-- TBLBORDROMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbordromas/ -->
 
 # TBLBORDROMAS
 

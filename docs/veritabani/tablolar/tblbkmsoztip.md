@@ -1,7 +1,4 @@
----
-title: TBLBKMSOZTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsoztip/
----
+<!-- TBLBKMSOZTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsoztip/ -->
 
 # TBLBKMSOZTIP
 

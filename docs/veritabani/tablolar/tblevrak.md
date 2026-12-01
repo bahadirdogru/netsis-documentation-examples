@@ -1,7 +1,4 @@
----
-title: TBLEVRAK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblevrak/
----
+<!-- TBLEVRAK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblevrak/ -->
 
 # TBLEVRAK
 

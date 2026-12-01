@@ -1,7 +1,4 @@
----
-title: TBLFATUIRSDOVINFO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirsdovinfo/
----
+<!-- TBLFATUIRSDOVINFO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirsdovinfo/ -->
 
 # TBLFATUIRSDOVINFO
 

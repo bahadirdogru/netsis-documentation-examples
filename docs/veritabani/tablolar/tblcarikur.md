@@ -1,7 +1,4 @@
----
-title: TBLCARIKUR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikur/
----
+<!-- TBLCARIKUR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikur/ -->
 
 # TBLCARIKUR
 

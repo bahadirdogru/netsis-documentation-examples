@@ -1,7 +1,4 @@
----
-title: ÜRETİM modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/uretim/
----
+<!-- ÜRETİM modülü · https://netsis.bahadirdogru.com/veritabani/moduller/uretim/ -->
 
 # ÜRETİM modülü tabloları
 

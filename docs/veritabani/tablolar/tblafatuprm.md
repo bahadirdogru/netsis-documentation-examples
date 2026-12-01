@@ -1,7 +1,4 @@
----
-title: TBLAFATUPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblafatuprm/
----
+<!-- TBLAFATUPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblafatuprm/ -->
 
 # TBLAFATUPRM
 

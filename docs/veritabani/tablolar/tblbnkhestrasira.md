@@ -1,7 +1,4 @@
----
-title: TBLBNKHESTRASIRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkhestrasira/
----
+<!-- TBLBNKHESTRASIRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkhestrasira/ -->
 
 # TBLBNKHESTRASIRA
 

@@ -1,7 +1,4 @@
----
-title: TBLBNKDESENTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkdesentra/
----
+<!-- TBLBNKDESENTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkdesentra/ -->
 
 # TBLBNKDESENTRA
 

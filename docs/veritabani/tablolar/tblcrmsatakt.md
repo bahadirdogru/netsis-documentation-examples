@@ -1,7 +1,4 @@
----
-title: TBLCRMSATAKT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatakt/
----
+<!-- TBLCRMSATAKT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatakt/ -->
 
 # TBLCRMSATAKT
 

@@ -1,7 +1,4 @@
----
-title: TBLMALCIRO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalciro/
----
+<!-- TBLMALCIRO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalciro/ -->
 
 # TBLMALCIRO
 

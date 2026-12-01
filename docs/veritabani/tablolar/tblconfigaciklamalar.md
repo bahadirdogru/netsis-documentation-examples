@@ -1,7 +1,4 @@
----
-title: TBLCONFIGACIKLAMALAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigaciklamalar/
----
+<!-- TBLCONFIGACIKLAMALAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigaciklamalar/ -->
 
 # TBLCONFIGACIKLAMALAR
 

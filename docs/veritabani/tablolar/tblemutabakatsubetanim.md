@@ -1,7 +1,4 @@
----
-title: TBLEMUTABAKATSUBETANIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatsubetanim/
----
+<!-- TBLEMUTABAKATSUBETANIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatsubetanim/ -->
 
 # TBLEMUTABAKATSUBETANIM
 

@@ -1,7 +1,4 @@
----
-title: TBLWORKFLOWTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkflowtra/
----
+<!-- TBLWORKFLOWTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkflowtra/ -->
 
 # TBLWORKFLOWTRA
 

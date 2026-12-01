@@ -1,7 +1,4 @@
----
-title: TBLISEMRIREC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirec/
----
+<!-- TBLISEMRIREC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirec/ -->
 
 # TBLISEMRIREC
 

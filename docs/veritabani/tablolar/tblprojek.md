@@ -1,7 +1,4 @@
----
-title: TBLPROJEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojek/
----
+<!-- TBLPROJEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojek/ -->
 
 # TBLPROJEK
 

@@ -1,7 +1,4 @@
----
-title: Kimlik doğrulama
-url: https://netsis.bahadirdogru.com/rest/kimlik-dogrulama/
----
+<!-- Kimlik doğrulama · https://netsis.bahadirdogru.com/rest/kimlik-dogrulama/ -->
 
 # Kimlik doğrulama
 

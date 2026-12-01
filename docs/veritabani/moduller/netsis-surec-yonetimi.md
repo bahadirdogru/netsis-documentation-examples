@@ -1,7 +1,4 @@
----
-title: NETSİS SÜREÇ YÖNETİMİ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/netsis-surec-yonetimi/
----
+<!-- NETSİS SÜREÇ YÖNETİMİ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/netsis-surec-yonetimi/ -->
 
 # NETSİS SÜREÇ YÖNETİMİ modülü tabloları
 

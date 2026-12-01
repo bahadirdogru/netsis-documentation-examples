@@ -1,7 +1,4 @@
----
-title: TBLDISTICOLCUBIRIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldisticolcubirim/
----
+<!-- TBLDISTICOLCUBIRIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldisticolcubirim/ -->
 
 # TBLDISTICOLCUBIRIM
 

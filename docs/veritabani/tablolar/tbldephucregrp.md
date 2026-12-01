@@ -1,7 +1,4 @@
----
-title: TBLDEPHUCREGRP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephucregrp/
----
+<!-- TBLDEPHUCREGRP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldephucregrp/ -->
 
 # TBLDEPHUCREGRP
 

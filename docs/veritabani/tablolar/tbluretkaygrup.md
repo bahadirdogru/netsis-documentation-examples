@@ -1,7 +1,4 @@
----
-title: TBLURETKAYGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaygrup/
----
+<!-- TBLURETKAYGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaygrup/ -->
 
 # TBLURETKAYGRUP
 

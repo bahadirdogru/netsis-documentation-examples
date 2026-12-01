@@ -1,7 +1,4 @@
----
-title: TBLKKREDKABUL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkredkabul/
----
+<!-- TBLKKREDKABUL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkredkabul/ -->
 
 # TBLKKREDKABUL
 

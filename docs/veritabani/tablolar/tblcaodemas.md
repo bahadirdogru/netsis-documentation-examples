@@ -1,7 +1,4 @@
----
-title: TBLCAODEMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaodemas/
----
+<!-- TBLCAODEMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaodemas/ -->
 
 # TBLCAODEMAS
 

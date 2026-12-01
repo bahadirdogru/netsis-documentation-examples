@@ -1,7 +1,4 @@
----
-title: TBLURMSUBEDEPOFABRIKA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmsubedepofabrika/
----
+<!-- TBLURMSUBEDEPOFABRIKA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmsubedepofabrika/ -->
 
 # TBLURMSUBEDEPOFABRIKA
 

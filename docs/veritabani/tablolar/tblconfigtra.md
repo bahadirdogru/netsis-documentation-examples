@@ -1,7 +1,4 @@
----
-title: TBLCONFIGTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigtra/
----
+<!-- TBLCONFIGTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigtra/ -->
 
 # TBLCONFIGTRA
 

@@ -1,7 +1,4 @@
----
-title: TBLBNKONLOTMODEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlotmodeme/
----
+<!-- TBLBNKONLOTMODEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkonlotmodeme/ -->
 
 # TBLBNKONLOTMODEME
 

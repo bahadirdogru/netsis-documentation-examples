@@ -1,7 +1,4 @@
----
-title: TBLKRTTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrttip/
----
+<!-- TBLKRTTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrttip/ -->
 
 # TBLKRTTIP
 

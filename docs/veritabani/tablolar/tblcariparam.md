@@ -1,7 +1,4 @@
----
-title: TBLCARIPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariparam/
----
+<!-- TBLCARIPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariparam/ -->
 
 # TBLCARIPARAM
 

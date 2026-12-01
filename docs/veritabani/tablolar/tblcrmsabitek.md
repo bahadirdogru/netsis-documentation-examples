@@ -1,7 +1,4 @@
----
-title: TBLCRMSABITEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsabitek/
----
+<!-- TBLCRMSABITEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsabitek/ -->
 
 # TBLCRMSABITEK
 

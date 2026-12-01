@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYAKTEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskyaktek/
----
+<!-- TBLCRMSKYAKTEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskyaktek/ -->
 
 # TBLCRMSKYAKTEK
 

@@ -1,7 +1,4 @@
----
-title: YARDIMCI PROGRAMLAR modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/yardimci-programlar/
----
+<!-- YARDIMCI PROGRAMLAR modülü · https://netsis.bahadirdogru.com/veritabani/moduller/yardimci-programlar/ -->
 
 # YARDIMCI PROGRAMLAR modülü tabloları
 

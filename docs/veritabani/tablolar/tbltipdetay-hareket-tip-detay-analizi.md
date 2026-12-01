@@ -1,7 +1,4 @@
----
-title: TBLTIPDETAY (Hareket Tip Detay Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltipdetay-hareket-tip-detay-analizi/
----
+<!-- TBLTIPDETAY (Hareket Tip Detay Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltipdetay-hareket-tip-detay-analizi/ -->
 
 # TBLTIPDETAY (Hareket Tip Detay Analizi)
 

@@ -1,7 +1,4 @@
----
-title: TBLEFATKISIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkisit/
----
+<!-- TBLEFATKISIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatkisit/ -->
 
 # TBLEFATKISIT
 

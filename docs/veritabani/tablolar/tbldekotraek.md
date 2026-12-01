@@ -1,7 +1,4 @@
----
-title: TBLDEKOTRAEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekotraek/
----
+<!-- TBLDEKOTRAEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekotraek/ -->
 
 # TBLDEKOTRAEK
 

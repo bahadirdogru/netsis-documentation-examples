@@ -1,7 +1,4 @@
----
-title: TBLNPMNODEINFO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmnodeinfo/
----
+<!-- TBLNPMNODEINFO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmnodeinfo/ -->
 
 # TBLNPMNODEINFO
 

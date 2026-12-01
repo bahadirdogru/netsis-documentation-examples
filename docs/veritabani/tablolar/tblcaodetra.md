@@ -1,7 +1,4 @@
----
-title: TBLCAODETRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaodetra/
----
+<!-- TBLCAODETRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaodetra/ -->
 
 # TBLCAODETRA
 

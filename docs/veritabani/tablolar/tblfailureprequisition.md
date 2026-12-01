@@ -1,7 +1,4 @@
----
-title: TBLFAILUREPREQUISITION
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfailureprequisition/
----
+<!-- TBLFAILUREPREQUISITION · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfailureprequisition/ -->
 
 # TBLFAILUREPREQUISITION
 

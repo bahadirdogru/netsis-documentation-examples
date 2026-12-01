@@ -1,7 +1,4 @@
----
-title: TBLSTOKURM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurm/
----
+<!-- TBLSTOKURM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurm/ -->
 
 # TBLSTOKURM
 

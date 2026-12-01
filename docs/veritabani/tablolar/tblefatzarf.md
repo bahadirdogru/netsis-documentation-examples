@@ -1,7 +1,4 @@
----
-title: TBLEFATZARF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatzarf/
----
+<!-- TBLEFATZARF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatzarf/ -->
 
 # TBLEFATZARF
 

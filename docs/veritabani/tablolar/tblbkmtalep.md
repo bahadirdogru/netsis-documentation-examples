@@ -1,7 +1,4 @@
----
-title: TBLBKMTALEP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmtalep/
----
+<!-- TBLBKMTALEP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmtalep/ -->
 
 # TBLBKMTALEP
 

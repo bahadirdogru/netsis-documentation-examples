@@ -1,7 +1,4 @@
----
-title: TBLDAGCARISTOKFILTRE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagcaristokfiltre/
----
+<!-- TBLDAGCARISTOKFILTRE · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagcaristokfiltre/ -->
 
 # TBLDAGCARISTOKFILTRE
 

@@ -1,7 +1,4 @@
----
-title: TBLSWIFTPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftparam/
----
+<!-- TBLSWIFTPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftparam/ -->
 
 # TBLSWIFTPARAM
 

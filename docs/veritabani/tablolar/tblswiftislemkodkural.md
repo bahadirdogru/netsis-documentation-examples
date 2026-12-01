@@ -1,7 +1,4 @@
----
-title: TBLSWIFTISLEMKODKURAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftislemkodkural/
----
+<!-- TBLSWIFTISLEMKODKURAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblswiftislemkodkural/ -->
 
 # TBLSWIFTISLEMKODKURAL
 

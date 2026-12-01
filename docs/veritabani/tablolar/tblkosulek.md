@@ -1,7 +1,4 @@
----
-title: TBLKOSULEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosulek/
----
+<!-- TBLKOSULEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosulek/ -->
 
 # TBLKOSULEK
 

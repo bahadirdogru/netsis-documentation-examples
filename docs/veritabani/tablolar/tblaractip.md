@@ -1,7 +1,4 @@
----
-title: TBLARACTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblaractip/
----
+<!-- TBLARACTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblaractip/ -->
 
 # TBLARACTIP
 

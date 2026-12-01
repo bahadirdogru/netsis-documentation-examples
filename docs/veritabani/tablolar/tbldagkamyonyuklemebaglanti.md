@@ -1,7 +1,4 @@
----
-title: TBLDAGKAMYONYUKLEMEBAGLANTI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagkamyonyuklemebaglanti/
----
+<!-- TBLDAGKAMYONYUKLEMEBAGLANTI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagkamyonyuklemebaglanti/ -->
 
 # TBLDAGKAMYONYUKLEMEBAGLANTI
 

@@ -1,7 +1,4 @@
----
-title: TBLBELGESABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbelgesablon/
----
+<!-- TBLBELGESABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbelgesablon/ -->
 
 # TBLBELGESABLON
 

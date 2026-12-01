@@ -1,7 +1,4 @@
----
-title: TBLSTOKHESDEG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokhesdeg/
----
+<!-- TBLSTOKHESDEG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokhesdeg/ -->
 
 # TBLSTOKHESDEG
 

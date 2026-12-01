@@ -1,7 +1,4 @@
----
-title: TBLKOSSCRIPT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosscript/
----
+<!-- TBLKOSSCRIPT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkosscript/ -->
 
 # TBLKOSSCRIPT
 

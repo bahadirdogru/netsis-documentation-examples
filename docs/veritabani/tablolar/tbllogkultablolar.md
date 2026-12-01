@@ -1,7 +1,4 @@
----
-title: TBLLOGKULTABLOLAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogkultablolar/
----
+<!-- TBLLOGKULTABLOLAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tbllogkultablolar/ -->
 
 # TBLLOGKULTABLOLAR
 

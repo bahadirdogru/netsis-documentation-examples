@@ -1,7 +1,4 @@
----
-title: TBLURETOPMAKES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopmakes/
----
+<!-- TBLURETOPMAKES · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopmakes/ -->
 
 # TBLURETOPMAKES
 

@@ -1,7 +1,4 @@
----
-title: TBLREPALNISH
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblrepalnish/
----
+<!-- TBLREPALNISH · https://netsis.bahadirdogru.com/veritabani/tablolar/tblrepalnish/ -->
 
 # TBLREPALNISH
 

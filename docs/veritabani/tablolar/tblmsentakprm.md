@@ -1,7 +1,4 @@
----
-title: TBLMSENTAKPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsentakprm/
----
+<!-- TBLMSENTAKPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsentakprm/ -->
 
 # TBLMSENTAKPRM
 

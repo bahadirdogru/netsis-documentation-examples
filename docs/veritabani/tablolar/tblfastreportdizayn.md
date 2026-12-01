@@ -1,7 +1,4 @@
----
-title: TBLFASTREPORTDIZAYN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfastreportdizayn/
----
+<!-- TBLFASTREPORTDIZAYN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfastreportdizayn/ -->
 
 # TBLFASTREPORTDIZAYN
 

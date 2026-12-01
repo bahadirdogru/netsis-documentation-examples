@@ -1,7 +1,4 @@
----
-title: TBLURMPAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmpar/
----
+<!-- TBLURMPAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurmpar/ -->
 
 # TBLURMPAR
 

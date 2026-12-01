@@ -1,7 +1,4 @@
----
-title: TBLSIPDETAY (Detaylı Sipariş Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipdetay-detayli-siparis-analizi/
----
+<!-- TBLSIPDETAY (Detaylı Sipariş Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipdetay-detayli-siparis-analizi/ -->
 
 # TBLSIPDETAY (Detaylı Sipariş Analizi)
 

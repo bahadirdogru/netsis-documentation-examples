@@ -1,7 +1,4 @@
----
-title: TBLMICROSSTHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmicrossthar/
----
+<!-- TBLMICROSSTHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmicrossthar/ -->
 
 # TBLMICROSSTHAR
 

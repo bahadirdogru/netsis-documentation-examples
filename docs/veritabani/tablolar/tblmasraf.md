@@ -1,7 +1,4 @@
----
-title: TBLMASRAF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmasraf/
----
+<!-- TBLMASRAF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmasraf/ -->
 
 # TBLMASRAF
 

@@ -1,7 +1,4 @@
----
-title: Nesne kataloğu
-url: https://netsis.bahadirdogru.com/netopenx/nesne-katalogu/
----
+<!-- Nesne kataloğu · https://netsis.bahadirdogru.com/netopenx/nesne-katalogu/ -->
 
 # Nesne kataloğu
 

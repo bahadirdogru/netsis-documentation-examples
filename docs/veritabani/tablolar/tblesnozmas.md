@@ -1,7 +1,4 @@
----
-title: TBLESNOZMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnozmas/
----
+<!-- TBLESNOZMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnozmas/ -->
 
 # TBLESNOZMAS
 

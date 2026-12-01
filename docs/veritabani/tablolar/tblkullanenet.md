@@ -1,7 +1,4 @@
----
-title: TBLKULLANENET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanenet/
----
+<!-- TBLKULLANENET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanenet/ -->
 
 # TBLKULLANENET
 

@@ -1,7 +1,4 @@
----
-title: TBLCAGRUP2
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcagrup2/
----
+<!-- TBLCAGRUP2 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcagrup2/ -->
 
 # TBLCAGRUP2
 

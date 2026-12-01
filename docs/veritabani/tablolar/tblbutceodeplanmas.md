@@ -1,7 +1,4 @@
----
-title: TBLBUTCEODEPLANMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceodeplanmas/
----
+<!-- TBLBUTCEODEPLANMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutceodeplanmas/ -->
 
 # TBLBUTCEODEPLANMAS
 

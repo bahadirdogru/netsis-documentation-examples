@@ -1,7 +1,4 @@
----
-title: TBLBUTCEBILESENMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilesenmas/
----
+<!-- TBLBUTCEBILESENMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilesenmas/ -->
 
 # TBLBUTCEBILESENMAS
 

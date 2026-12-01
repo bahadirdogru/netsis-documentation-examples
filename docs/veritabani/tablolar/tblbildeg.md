@@ -1,7 +1,4 @@
----
-title: TBLBILDEG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbildeg/
----
+<!-- TBLBILDEG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbildeg/ -->
 
 # TBLBILDEG
 

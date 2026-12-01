@@ -1,7 +1,4 @@
----
-title: TBLHIZMETTUTARKAPSAMTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmettutarkapsamtra-2/
----
+<!-- TBLHIZMETTUTARKAPSAMTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmettutarkapsamtra-2/ -->
 
 # TBLHIZMETTUTARKAPSAMTRA
 

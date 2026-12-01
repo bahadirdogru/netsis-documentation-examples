@@ -1,7 +1,4 @@
----
-title: TBLMPS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmps/
----
+<!-- TBLMPS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmps/ -->
 
 # TBLMPS
 

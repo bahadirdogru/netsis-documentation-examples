@@ -1,7 +1,4 @@
----
-title: TBLENTKUMULASYON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblentkumulasyon/
----
+<!-- TBLENTKUMULASYON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblentkumulasyon/ -->
 
 # TBLENTKUMULASYON
 

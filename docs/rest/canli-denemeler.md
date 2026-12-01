@@ -1,7 +1,4 @@
----
-title: Canlı denemeler
-url: https://netsis.bahadirdogru.com/rest/canli-denemeler/
----
+<!-- Canlı denemeler · https://netsis.bahadirdogru.com/rest/canli-denemeler/ -->
 
 # Canlı denemeler
 

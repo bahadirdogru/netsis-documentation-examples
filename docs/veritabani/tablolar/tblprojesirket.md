@@ -1,7 +1,4 @@
----
-title: TBLPROJESIRKET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojesirket/
----
+<!-- TBLPROJESIRKET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojesirket/ -->
 
 # TBLPROJESIRKET
 

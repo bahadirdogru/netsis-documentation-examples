@@ -1,7 +1,4 @@
----
-title: BANKA modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/banka/
----
+<!-- BANKA modülü · https://netsis.bahadirdogru.com/veritabani/moduller/banka/ -->
 
 # BANKA modülü tabloları
 

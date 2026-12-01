@@ -5,6 +5,8 @@
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
+// Kod renklendirme derleme sırasında, depodaki highlight.js ile yapılır (dışarıdan hiçbir şey yüklenmez).
+const hljs = require('./vendor/highlight/highlight.min.js');
 
 const ROOT = path.join(__dirname, '..');
 const CONTENT = path.join(ROOT, 'content');
@@ -18,6 +20,15 @@ const SITE = {
 };
 
 // ---------------------------------------------------------------- yardımcılar
+
+// Jekyll ön bilgisi (JSON dizgisi geçerli YAML'dır) ve Liquid yorumlamasın diye süslü parantez kaçışı.
+const frontMatter = o => '---\n' + Object.entries(o).filter(([, v]) => v !== undefined && v !== '')
+  .map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join('\n') + '\n---\n';
+const liquidSafe = html => html.replace(/\{(?=[{%])/g, '&#123;');
+function codeBlock(code, lang) {
+  const html = hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang, ignoreIllegals: true }).value : esc(code);
+  return `<pre><code class="hljs language-${esc(lang)}">${html}</code></pre>\n`;
+}
 
 const TR = { ç: 'c', ğ: 'g', ı: 'i', İ: 'i', ö: 'o', ş: 's', ü: 'u', Ç: 'c', Ğ: 'g', Ö: 'o', Ş: 's', Ü: 'u' };
 const slugify = s => String(s).replace(/[çğıİöşüÇĞÖŞÜ]/g, c => TR[c]).toLowerCase()
@@ -278,18 +289,6 @@ if (dbIndex) {
 const NAV = JSON.parse(fs.readFileSync(path.join(CONTENT, '_nav.json'), 'utf8'));
 NAV.push({ title: 'Veritabanı modülleri', collapsed: true, items: modules.map(m => m.url) });
 
-function navHtml(current) {
-  return NAV.map(sec => {
-    const items = sec.items.map(u => {
-      const p = pages.get(u);
-      if (!p) throw new Error(`_nav.json: sayfa yok ${u}`);
-      const active = u === current || (current.startsWith('/veritabani/tablolar/') && u === moduleUrlOfTable(current));
-      return `<li><a href="${u}"${active ? ' aria-current="page"' : ''}>${esc(p.title)}</a></li>`;
-    }).join('');
-    const open = !sec.collapsed || sec.items.some(u => u === current || u === moduleUrlOfTable(current));
-    return `<details class="nav-sec"${open ? ' open' : ''}><summary>${esc(sec.title)}</summary><ul>${items}</ul></details>`;
-  }).join('');
-}
 const tableByUrl = new Map(tables.map(t => [t.url, t]));
 const moduleUrlOfTable = url => {
   const t = tableByUrl.get(url);
@@ -319,71 +318,27 @@ renderer.link = (href, title, text) => {
   const ext = /^https?:/.test(href) && !href.startsWith(SITE.url);
   return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ''}${ext ? ' rel="noopener" target="_blank"' : ''}>${text}</a>`;
 };
+const HL = { js: 'javascript', ts: 'typescript', sh: 'bash', text: 'plaintext', txt: 'plaintext', 'c#': 'csharp', cs: 'csharp', html: 'xml' };
+renderer.code = (code, info) => {
+  const lang = (info || '').trim().split(/\s+/)[0].toLowerCase();
+  return codeBlock(code, HL[lang] || lang || 'plaintext');
+};
 marked.use({ renderer, gfm: true });
-
-function toc(html) {
-  const hs = [...html.matchAll(/<h([23]) id="([^"]+)">(?:<a[^>]*>#<\/a>)?([\s\S]*?)<\/h\1>/g)];
-  if (hs.length < 3) return '';
-  return '<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul>' +
-    hs.map(h => `<li class="l${h[1]}"><a href="#${h[2]}">${h[3].replace(/<[^>]+>/g, '')}</a></li>`).join('') + '</ul></nav>';
-}
-
-const ICON = `<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg>`;
-const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f6feb"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="#fff"/></svg>`);
 
 function pageHtml(p) {
   headingIds.clear();
   const content = marked.parse(p.body);
-  const mdUrl = '/' + mdPathOf(p.url);
-  const title = p.url === '/' ? SITE.name : `${p.title} · ${SITE.name}`;
-  const edit = p.src ? `<a href="${SITE.repo}/edit/main/${p.src}">GitHub'da düzenle</a> · ` : '';
-  const crumbs = breadcrumbs(p);
-  return `<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(p.description || SITE.description)}">
-<link rel="canonical" href="${SITE.url}${p.url}">
-<link rel="alternate" type="text/markdown" href="${mdUrl}" title="Markdown">
-<link rel="icon" href="${FAVICON}">
-<meta property="og:title" content="${esc(p.title)}">
-<meta property="og:description" content="${esc(p.description || SITE.description)}">
-<meta property="og:url" content="${SITE.url}${p.url}">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/">${ICON}<span>${SITE.name}</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar">${navHtml(p.url)}</aside>
-<main id="main" class="content">
-${crumbs}
-<article>
-${content}
-</article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · ${edit}${p.url === '/404/' ? '' : `<a href="${mdUrl}">Markdown</a> · `}<a href="/llms.txt">llms.txt</a></footer>
-</main>
-${toc(content)}
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>
-`;
+  const is404 = p.url === '/404/';
+  return frontMatter({
+    layout: 'docs',
+    raw: true,
+    title: p.title,
+    description: p.description,
+    permalink: is404 ? '/404.html' : undefined,
+    nav_url: moduleUrlOfTable(p.url) || undefined,
+    markdown_url: is404 ? undefined : '/' + mdPathOf(p.url),
+    edit_url: p.src ? `${SITE.repo}/edit/main/${p.src}` : undefined,
+  }) + liquidSafe(`${breadcrumbs(p)}\n<article class="prose">\n${content}</article>\n`);
 }
 
 function breadcrumbs(p) {
@@ -408,20 +363,23 @@ fs.mkdirSync(OUT, { recursive: true });
 
 for (const p of pages.values()) {
   write(p.url.slice(1) + 'index.html', pageHtml(p));
-  const header = `---\ntitle: ${p.title}\nurl: ${SITE.url}${p.url}\n---\n\n`;
+  const header = `<!-- ${p.title} · ${SITE.url}${p.url} -->\n\n`;
   write(mdPathOf(p.url), header + p.body.trim() + '\n');
 }
 
-// Statik varlıklar
-fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const f of fs.readdirSync(path.join(__dirname, 'assets'))) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(OUT, 'assets', f));
+// Jekyll teması: düzenler, parçalar, stil, betik ve yazı tipleri
+fs.cpSync(path.join(__dirname, 'theme'), OUT, { recursive: true });
+write('_data/nav.json', JSON.stringify(NAV.map(sec => ({ title: sec.title, collapsed: !!sec.collapsed, items: sec.items.map(u => {
+  const p = pages.get(u);
+  if (!p) throw new Error(`_nav.json: sayfa yok ${u}`);
+  return { title: p.title, url: u };
+}) })), null, 1) + '\n');
 
 write('CNAME', SITE.domain + '\n');
-write('.nojekyll', '');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   [...pages.keys()].map(u => `<url><loc>${SITE.url}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
-write('404.html', pageHtml({ url: '/404/', title: 'Sayfa bulunamadı', description: '', body: '# Sayfa bulunamadı\n\nAradığınız sayfa yok. Üstteki arama kutusunu deneyin ya da [ana sayfaya](/) dönün.\n' }).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));
+write('404.html', pageHtml({ url: '/404/', title: 'Sayfa bulunamadı', description: '', body: '# Sayfa bulunamadı\n\nAradığınız sayfa yok. Üstteki arama kutusunu deneyin ya da [ana sayfaya](/) dönün.\n' }));
 
 // Arama dizini: el yazımı sayfalar + tablolar (kolon adlarıyla).
 const searchIndex = [];

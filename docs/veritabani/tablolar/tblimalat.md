@@ -1,7 +1,4 @@
----
-title: TBLIMALAT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblimalat/
----
+<!-- TBLIMALAT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblimalat/ -->
 
 # TBLIMALAT
 

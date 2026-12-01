@@ -1,7 +1,4 @@
----
-title: TBLITHEKMALIYET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblithekmaliyet/
----
+<!-- TBLITHEKMALIYET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblithekmaliyet/ -->
 
 # TBLITHEKMALIYET
 

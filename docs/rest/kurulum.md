@@ -1,7 +1,4 @@
----
-title: Kurulum
-url: https://netsis.bahadirdogru.com/rest/kurulum/
----
+<!-- Kurulum · https://netsis.bahadirdogru.com/rest/kurulum/ -->
 
 # Kurulum
 

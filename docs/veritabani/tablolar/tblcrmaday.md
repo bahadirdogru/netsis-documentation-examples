@@ -1,7 +1,4 @@
----
-title: TBLCRMADAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmaday/
----
+<!-- TBLCRMADAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmaday/ -->
 
 # TBLCRMADAY
 

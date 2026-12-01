@@ -1,7 +1,4 @@
----
-title: TBLNAKITAKISMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakitakismas/
----
+<!-- TBLNAKITAKISMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakitakismas/ -->
 
 # TBLNAKITAKISMAS
 

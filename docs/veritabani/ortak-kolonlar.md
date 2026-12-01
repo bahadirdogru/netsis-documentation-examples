@@ -1,7 +1,4 @@
----
-title: Ortak kolonlar
-url: https://netsis.bahadirdogru.com/veritabani/ortak-kolonlar/
----
+<!-- Ortak kolonlar · https://netsis.bahadirdogru.com/veritabani/ortak-kolonlar/ -->
 
 # Ortak kolonlar
 

@@ -1,7 +1,4 @@
----
-title: TBLKAPASITE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkapasite/
----
+<!-- TBLKAPASITE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkapasite/ -->
 
 # TBLKAPASITE
 

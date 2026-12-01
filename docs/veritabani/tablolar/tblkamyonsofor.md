@@ -1,7 +1,4 @@
----
-title: TBLKAMYONSOFOR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkamyonsofor/
----
+<!-- TBLKAMYONSOFOR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkamyonsofor/ -->
 
 # TBLKAMYONSOFOR
 

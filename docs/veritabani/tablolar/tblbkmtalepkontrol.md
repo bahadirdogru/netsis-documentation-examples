@@ -1,7 +1,4 @@
----
-title: TBLBKMTALEPKONTROL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmtalepkontrol/
----
+<!-- TBLBKMTALEPKONTROL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmtalepkontrol/ -->
 
 # TBLBKMTALEPKONTROL
 

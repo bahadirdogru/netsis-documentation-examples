@@ -1,7 +1,4 @@
----
-title: TBLSTOK_MADABC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstok-madabc/
----
+<!-- TBLSTOK_MADABC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstok-madabc/ -->
 
 # TBLSTOK_MADABC
 

@@ -1,7 +1,4 @@
----
-title: Finans tabloları
-url: https://netsis.bahadirdogru.com/veritabani/finans-tablolari/
----
+<!-- Finans tabloları · https://netsis.bahadirdogru.com/veritabani/finans-tablolari/ -->
 
 # Finans tabloları
 

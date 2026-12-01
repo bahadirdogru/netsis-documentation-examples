@@ -1,7 +1,4 @@
----
-title: TBLVERGIDAIRESI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblvergidairesi/
----
+<!-- TBLVERGIDAIRESI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblvergidairesi/ -->
 
 # TBLVERGIDAIRESI
 

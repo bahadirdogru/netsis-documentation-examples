@@ -1,7 +1,4 @@
----
-title: TBLFIATGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfiatgrup/
----
+<!-- TBLFIATGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfiatgrup/ -->
 
 # TBLFIATGRUP
 

@@ -1,7 +1,4 @@
----
-title: MAKİNA BAKIM modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/makina-bakim/
----
+<!-- MAKİNA BAKIM modülü · https://netsis.bahadirdogru.com/veritabani/moduller/makina-bakim/ -->
 
 # MAKİNA BAKIM modülü tabloları
 

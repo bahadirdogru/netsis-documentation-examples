@@ -1,7 +1,4 @@
----
-title: TBLIMZALOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblimzalog/
----
+<!-- TBLIMZALOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblimzalog/ -->
 
 # TBLIMZALOG
 

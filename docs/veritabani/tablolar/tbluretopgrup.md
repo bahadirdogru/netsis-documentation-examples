@@ -1,7 +1,4 @@
----
-title: TBLURETOPGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopgrup/
----
+<!-- TBLURETOPGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopgrup/ -->
 
 # TBLURETOPGRUP
 

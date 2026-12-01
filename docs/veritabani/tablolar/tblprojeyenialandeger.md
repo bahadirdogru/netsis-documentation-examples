@@ -1,7 +1,4 @@
----
-title: TBLPROJEYENIALANDEGER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojeyenialandeger/
----
+<!-- TBLPROJEYENIALANDEGER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprojeyenialandeger/ -->
 
 # TBLPROJEYENIALANDEGER
 

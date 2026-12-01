@@ -1,7 +1,4 @@
----
-title: TBLMPSKAPASITE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmpskapasite/
----
+<!-- TBLMPSKAPASITE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmpskapasite/ -->
 
 # TBLMPSKAPASITE
 

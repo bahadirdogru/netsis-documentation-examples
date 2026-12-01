@@ -1,7 +1,4 @@
----
-title: TBLIHRLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrlog/
----
+<!-- TBLIHRLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrlog/ -->
 
 # TBLIHRLOG
 

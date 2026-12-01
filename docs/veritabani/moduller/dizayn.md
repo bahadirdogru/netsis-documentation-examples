@@ -1,7 +1,4 @@
----
-title: DİZAYN modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/dizayn/
----
+<!-- DİZAYN modülü · https://netsis.bahadirdogru.com/veritabani/moduller/dizayn/ -->
 
 # DİZAYN modülü tabloları
 

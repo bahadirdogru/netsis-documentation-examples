@@ -1,7 +1,4 @@
----
-title: TBLSEVKMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsevkmas/
----
+<!-- TBLSEVKMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsevkmas/ -->
 
 # TBLSEVKMAS
 

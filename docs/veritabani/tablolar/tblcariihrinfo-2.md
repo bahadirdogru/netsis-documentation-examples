@@ -1,7 +1,4 @@
----
-title: TBLCARIIHRINFO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariihrinfo-2/
----
+<!-- TBLCARIIHRINFO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcariihrinfo-2/ -->
 
 # TBLCARIIHRINFO
 

@@ -1,7 +1,4 @@
----
-title: TBLFATUIRS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirs/
----
+<!-- TBLFATUIRS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirs/ -->
 
 # TBLFATUIRS
 

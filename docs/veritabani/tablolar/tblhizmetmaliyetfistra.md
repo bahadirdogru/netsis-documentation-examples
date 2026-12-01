@@ -1,7 +1,4 @@
----
-title: TBLHIZMETMALIYETFISTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetfistra/
----
+<!-- TBLHIZMETMALIYETFISTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetfistra/ -->
 
 # TBLHIZMETMALIYETFISTRA
 

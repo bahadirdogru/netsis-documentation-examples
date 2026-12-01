@@ -1,7 +1,4 @@
----
-title: TBLCRMANKSABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmanksabit/
----
+<!-- TBLCRMANKSABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmanksabit/ -->
 
 # TBLCRMANKSABIT
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGZIYRAPORDETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagziyrapordetay/
----
+<!-- TBLDAGZIYRAPORDETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagziyrapordetay/ -->
 
 # TBLDAGZIYRAPORDETAY
 

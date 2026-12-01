@@ -1,7 +1,4 @@
----
-title: TBLBUTCEBILANCODEGER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilancodeger/
----
+<!-- TBLBUTCEBILANCODEGER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcebilancodeger/ -->
 
 # TBLBUTCEBILANCODEGER
 

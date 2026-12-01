@@ -1,7 +1,4 @@
----
-title: TBLBARKODPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbarkodprm/
----
+<!-- TBLBARKODPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbarkodprm/ -->
 
 # TBLBARKODPRM
 

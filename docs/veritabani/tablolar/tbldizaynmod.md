@@ -1,7 +1,4 @@
----
-title: TBLDIZAYNMOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynmod/
----
+<!-- TBLDIZAYNMOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynmod/ -->
 
 # TBLDIZAYNMOD
 

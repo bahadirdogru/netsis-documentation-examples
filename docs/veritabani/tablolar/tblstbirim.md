@@ -1,7 +1,4 @@
----
-title: TBLSTBIRIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstbirim/
----
+<!-- TBLSTBIRIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstbirim/ -->
 
 # TBLSTBIRIM
 

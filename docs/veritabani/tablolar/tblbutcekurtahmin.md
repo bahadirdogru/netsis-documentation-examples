@@ -1,7 +1,4 @@
----
-title: TBLBUTCEKURTAHMIN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcekurtahmin/
----
+<!-- TBLBUTCEKURTAHMIN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcekurtahmin/ -->
 
 # TBLBUTCEKURTAHMIN
 

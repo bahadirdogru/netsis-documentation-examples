@@ -1,7 +1,4 @@
----
-title: TBLBNKPARAMGENEL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkparamgenel/
----
+<!-- TBLBNKPARAMGENEL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkparamgenel/ -->
 
 # TBLBNKPARAMGENEL
 

@@ -1,7 +1,4 @@
----
-title: TBLCIROPRIMHAKEDIS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblciroprimhakedis/
----
+<!-- TBLCIROPRIMHAKEDIS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblciroprimhakedis/ -->
 
 # TBLCIROPRIMHAKEDIS
 

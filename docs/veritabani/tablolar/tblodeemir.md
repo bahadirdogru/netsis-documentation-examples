@@ -1,7 +1,4 @@
----
-title: TBLODEEMIR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblodeemir/
----
+<!-- TBLODEEMIR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblodeemir/ -->
 
 # TBLODEEMIR
 

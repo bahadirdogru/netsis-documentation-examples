@@ -1,7 +1,4 @@
----
-title: TBLREFERANS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblreferans/
----
+<!-- TBLREFERANS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblreferans/ -->
 
 # TBLREFERANS
 

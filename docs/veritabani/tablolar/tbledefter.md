@@ -1,7 +1,4 @@
----
-title: TBLEDEFTER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbledefter/
----
+<!-- TBLEDEFTER · https://netsis.bahadirdogru.com/veritabani/tablolar/tbledefter/ -->
 
 # TBLEDEFTER
 

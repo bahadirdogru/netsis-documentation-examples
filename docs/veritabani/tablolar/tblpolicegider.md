@@ -1,7 +1,4 @@
----
-title: TBLPOLICEGIDER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicegider/
----
+<!-- TBLPOLICEGIDER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicegider/ -->
 
 # TBLPOLICEGIDER
 

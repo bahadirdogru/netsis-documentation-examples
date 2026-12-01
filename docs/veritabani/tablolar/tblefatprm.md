@@ -1,7 +1,4 @@
----
-title: TBLEFATPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatprm/
----
+<!-- TBLEFATPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatprm/ -->
 
 # TBLEFATPRM
 

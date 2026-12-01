@@ -1,7 +1,4 @@
----
-title: TBLPAKETMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpaketmas/
----
+<!-- TBLPAKETMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpaketmas/ -->
 
 # TBLPAKETMAS
 

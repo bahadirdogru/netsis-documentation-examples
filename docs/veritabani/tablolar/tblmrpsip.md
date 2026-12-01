@@ -1,7 +1,4 @@
----
-title: TBLMRPSIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsip/
----
+<!-- TBLMRPSIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsip/ -->
 
 # TBLMRPSIP
 

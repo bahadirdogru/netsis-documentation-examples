@@ -1,7 +1,4 @@
----
-title: TBLURETVARDIYAETKINLIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaetkinlik/
----
+<!-- TBLURETVARDIYAETKINLIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaetkinlik/ -->
 
 # TBLURETVARDIYAETKINLIK
 

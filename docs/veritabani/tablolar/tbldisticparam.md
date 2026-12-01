@@ -1,7 +1,4 @@
----
-title: TBLDISTICPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldisticparam/
----
+<!-- TBLDISTICPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldisticparam/ -->
 
 # TBLDISTICPARAM
 

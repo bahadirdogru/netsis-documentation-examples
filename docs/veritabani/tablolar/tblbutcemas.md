@@ -1,7 +1,4 @@
----
-title: TBLBUTCEMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcemas/
----
+<!-- TBLBUTCEMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcemas/ -->
 
 # TBLBUTCEMAS
 

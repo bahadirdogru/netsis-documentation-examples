@@ -1,7 +1,4 @@
----
-title: TBLROTATRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblrotatra/
----
+<!-- TBLROTATRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblrotatra/ -->
 
 # TBLROTATRA
 

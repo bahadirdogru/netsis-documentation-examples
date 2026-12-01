@@ -1,7 +1,4 @@
----
-title: TBLSIPTTOP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipttop/
----
+<!-- TBLSIPTTOP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsipttop/ -->
 
 # TBLSIPTTOP
 

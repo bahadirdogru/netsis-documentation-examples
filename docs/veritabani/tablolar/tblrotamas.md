@@ -1,7 +1,4 @@
----
-title: TBLROTAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblrotamas/
----
+<!-- TBLROTAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblrotamas/ -->
 
 # TBLROTAMAS
 

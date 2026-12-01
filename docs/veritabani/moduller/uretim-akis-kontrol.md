@@ -1,7 +1,4 @@
----
-title: ÜRETİM AKIŞ KONTROL modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/uretim-akis-kontrol/
----
+<!-- ÜRETİM AKIŞ KONTROL modülü · https://netsis.bahadirdogru.com/veritabani/moduller/uretim-akis-kontrol/ -->
 
 # ÜRETİM AKIŞ KONTROL modülü tabloları
 

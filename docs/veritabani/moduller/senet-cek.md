@@ -1,7 +1,4 @@
----
-title: SENET-ÇEK modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/senet-cek/
----
+<!-- SENET-ÇEK modülü · https://netsis.bahadirdogru.com/veritabani/moduller/senet-cek/ -->
 
 # SENET-ÇEK modülü tabloları
 

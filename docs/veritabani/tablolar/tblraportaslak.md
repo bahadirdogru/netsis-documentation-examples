@@ -1,7 +1,4 @@
----
-title: TBLRAPORTASLAK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblraportaslak/
----
+<!-- TBLRAPORTASLAK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblraportaslak/ -->
 
 # TBLRAPORTASLAK
 

@@ -1,7 +1,4 @@
----
-title: TBLPOLICEMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicemas/
----
+<!-- TBLPOLICEMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblpolicemas/ -->
 
 # TBLPOLICEMAS
 

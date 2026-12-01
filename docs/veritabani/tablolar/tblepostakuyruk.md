@@ -1,7 +1,4 @@
----
-title: TBLEPOSTAKUYRUK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblepostakuyruk/
----
+<!-- TBLEPOSTAKUYRUK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblepostakuyruk/ -->
 
 # TBLEPOSTAKUYRUK
 

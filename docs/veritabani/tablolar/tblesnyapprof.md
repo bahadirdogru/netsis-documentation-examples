@@ -1,7 +1,4 @@
----
-title: TBLESNYAPPROF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapprof/
----
+<!-- TBLESNYAPPROF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapprof/ -->
 
 # TBLESNYAPPROF
 

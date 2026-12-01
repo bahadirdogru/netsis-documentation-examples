@@ -1,7 +1,4 @@
----
-title: Temel tablolar
-url: https://netsis.bahadirdogru.com/veritabani/temel-tablolar/
----
+<!-- Temel tablolar · https://netsis.bahadirdogru.com/veritabani/temel-tablolar/ -->
 
 # Temel tablolar ve ilişkiler
 

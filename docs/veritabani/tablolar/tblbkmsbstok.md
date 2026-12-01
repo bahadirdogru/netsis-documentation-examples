@@ -1,7 +1,4 @@
----
-title: TBLBKMSBSTOK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbstok/
----
+<!-- TBLBKMSBSTOK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbkmsbstok/ -->
 
 # TBLBKMSBSTOK
 

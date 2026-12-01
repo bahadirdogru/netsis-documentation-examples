@@ -1,7 +1,4 @@
----
-title: TBLNFDTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnfdtra/
----
+<!-- TBLNFDTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnfdtra/ -->
 
 # TBLNFDTRA
 

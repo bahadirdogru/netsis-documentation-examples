@@ -1,7 +1,4 @@
----
-title: TBLKUMGENEL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkumgenel/
----
+<!-- TBLKUMGENEL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkumgenel/ -->
 
 # TBLKUMGENEL
 

@@ -1,7 +1,4 @@
----
-title: TBLIHRODEMEACIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrodemeacik/
----
+<!-- TBLIHRODEMEACIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrodemeacik/ -->
 
 # TBLIHRODEMEACIK
 

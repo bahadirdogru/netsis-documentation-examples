@@ -1,7 +1,4 @@
----
-title: TBLEIRSMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsmas/
----
+<!-- TBLEIRSMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleirsmas/ -->
 
 # TBLEIRSMAS
 

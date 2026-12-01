@@ -1,7 +1,4 @@
----
-title: TBLDIZAYNKALEM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynkalem/
----
+<!-- TBLDIZAYNKALEM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldizaynkalem/ -->
 
 # TBLDIZAYNKALEM
 

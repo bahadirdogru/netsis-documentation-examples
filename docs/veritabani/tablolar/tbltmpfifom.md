@@ -1,7 +1,4 @@
----
-title: TBLTMPFIFOM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpfifom/
----
+<!-- TBLTMPFIFOM · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpfifom/ -->
 
 # TBLTMPFIFOM
 

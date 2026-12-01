@@ -1,7 +1,4 @@
----
-title: TBLYANS700
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblyans700/
----
+<!-- TBLYANS700 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblyans700/ -->
 
 # TBLYANS700
 

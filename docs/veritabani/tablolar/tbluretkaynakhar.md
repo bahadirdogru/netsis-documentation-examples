@@ -1,7 +1,4 @@
----
-title: TBLURETKAYNAKHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaynakhar/
----
+<!-- TBLURETKAYNAKHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkaynakhar/ -->
 
 # TBLURETKAYNAKHAR
 

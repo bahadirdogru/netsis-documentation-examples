@@ -1,7 +1,4 @@
----
-title: Transaction ve hatalar
-url: https://netsis.bahadirdogru.com/rest/transaction-ve-hatalar/
----
+<!-- Transaction ve hatalar · https://netsis.bahadirdogru.com/rest/transaction-ve-hatalar/ -->
 
 # Transaction ve hatalar
 

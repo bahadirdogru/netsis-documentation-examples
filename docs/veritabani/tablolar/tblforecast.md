@@ -1,7 +1,4 @@
----
-title: TBLFORECAST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecast/
----
+<!-- TBLFORECAST · https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecast/ -->
 
 # TBLFORECAST
 

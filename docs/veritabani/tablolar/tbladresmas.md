@@ -1,7 +1,4 @@
----
-title: TBLADRESMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbladresmas/
----
+<!-- TBLADRESMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbladresmas/ -->
 
 # TBLADRESMAS
 

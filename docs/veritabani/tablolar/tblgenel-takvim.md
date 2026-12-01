@@ -1,7 +1,4 @@
----
-title: TBLGENEL_TAKVIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblgenel-takvim/
----
+<!-- TBLGENEL_TAKVIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblgenel-takvim/ -->
 
 # TBLGENEL_TAKVIM
 

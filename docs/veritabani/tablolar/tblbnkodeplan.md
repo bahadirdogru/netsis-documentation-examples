@@ -1,7 +1,4 @@
----
-title: TBLBNKODEPLAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkodeplan/
----
+<!-- TBLBNKODEPLAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkodeplan/ -->
 
 # TBLBNKODEPLAN
 

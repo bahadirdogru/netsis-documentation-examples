@@ -1,7 +1,4 @@
----
-title: MRP modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/mrp/
----
+<!-- MRP modülü · https://netsis.bahadirdogru.com/veritabani/moduller/mrp/ -->
 
 # MRP modülü tabloları
 

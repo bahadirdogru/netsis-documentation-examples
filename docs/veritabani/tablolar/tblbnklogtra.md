@@ -1,7 +1,4 @@
----
-title: TBLBNKLOGTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnklogtra/
----
+<!-- TBLBNKLOGTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnklogtra/ -->
 
 # TBLBNKLOGTRA
 

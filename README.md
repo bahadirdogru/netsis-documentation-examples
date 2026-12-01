@@ -14,10 +14,10 @@ tools/
   import-excel.js   TEMELSET şema Excel'i → data/schema.json
   import-dys.js     Logo DYS sayfa dökümü → kaynak/logo-dys/
   import-indirme.js Logo indirme sunucusu listesi → content/surumler/, content/logo-araclari/e-belge-kodlari.md
-  build.js          content/ + data/ → docs/
-  serve.js          docs/ klasörünü yerelde sunar
-  assets/           CSS ve JS
-docs/               ÜRETİLEN site (GitHub Pages buradan yayınlar). Elle düzenlemeyin.
+  build.js          content/ + data/ → docs/ (Jekyll kaynağı)
+  theme/            Jekyll teması: _config.yml, düzenler, stil, betik, yazı tipleri
+  vendor/highlight/ Kod renklendirme (highlight.js, derleme sırasında)
+docs/               ÜRETİLEN Jekyll kaynağı (GitHub Pages bunu Jekyll ile derler). Elle düzenlemeyin.
 kaynak/README.md    Kaynak notları: sitedeki her bölümün hangi kaynaktan alındığı (yayınlanmaz).
 kaynak/logo-dys/    Logo DYS "Netsis Uyarlama Araçları" sayfalarının Markdown kopyası ve ekleri (PDF, örnek projeler).
                     Sitede yayınlanmaz; içerik Logo Yazılım'a aittir.
@@ -31,8 +31,10 @@ Her sayfa iki biçimde üretilir: `/<yol>/index.html` ve `/<yol>.md`. Ayrıca `l
 ```bash
 npm install
 npm run build        # docs/ klasörünü yeniden üretir
-npm run serve        # http://localhost:4000
+npm run serve        # Jekyll ile http://localhost:4000 (Ruby ve `gem install jekyll` gerekir)
 ```
+
+Site dışarıdan hiçbir betik, stil ya da yazı tipi yüklemez. Görünüm [bahadirdogru.com](https://bahadirdogru.com) ailesiyle ortaktır; `tools/theme/_data/family.yml` kardeş siteleri listeler.
 
 Şema Excel'i güncellendiğinde:
 
@@ -60,4 +62,6 @@ npm run build
 
 ## Lisans
 
-MIT. Netsis, NetOpenX ve Logo, Logo Yazılım'ın ticari markalarıdır; bu proje Logo ile bağlantılı değildir.
+[AGPL-3.0-or-later](LICENSE). Bu lisans projenin kendi kodu ve metinleri içindir. `kaynak/logo-dys/` ve `kaynak/logo-indirme/` altındaki Logo Yazılım içeriği ile `tools/vendor/highlight/` (BSD-3-Clause) ve `tools/theme/assets/fonts/` (SIL OFL) kendi koşullarına tabidir.
+
+Netsis, NetOpenX ve Logo, Logo Yazılım'ın ticari markalarıdır; bu proje Logo ile bağlantılı değildir.

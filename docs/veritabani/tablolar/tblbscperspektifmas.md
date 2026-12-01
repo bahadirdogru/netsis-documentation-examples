@@ -1,7 +1,4 @@
----
-title: TBLBSCPERSPEKTIFMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscperspektifmas/
----
+<!-- TBLBSCPERSPEKTIFMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscperspektifmas/ -->
 
 # TBLBSCPERSPEKTIFMAS
 

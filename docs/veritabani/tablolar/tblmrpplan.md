@@ -1,7 +1,4 @@
----
-title: TBLMRPPLAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpplan/
----
+<!-- TBLMRPPLAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpplan/ -->
 
 # TBLMRPPLAN
 

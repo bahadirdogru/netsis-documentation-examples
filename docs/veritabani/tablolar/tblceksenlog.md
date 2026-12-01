@@ -1,7 +1,4 @@
----
-title: TBLCEKSENLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblceksenlog/
----
+<!-- TBLCEKSENLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblceksenlog/ -->
 
 # TBLCEKSENLOG
 

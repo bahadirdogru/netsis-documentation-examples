@@ -1,7 +1,4 @@
----
-title: TBLMALISARF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalisarf/
----
+<!-- TBLMALISARF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalisarf/ -->
 
 # TBLMALISARF
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGFUNCSCRIPT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfuncscript/
----
+<!-- TBLDAGFUNCSCRIPT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfuncscript/ -->
 
 # TBLDAGFUNCSCRIPT
 

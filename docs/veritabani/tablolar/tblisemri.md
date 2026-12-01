@@ -1,7 +1,4 @@
----
-title: TBLISEMRI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemri/
----
+<!-- TBLISEMRI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemri/ -->
 
 # TBLISEMRI
 

@@ -1,7 +1,4 @@
----
-title: TBLHIZMETMALIYETDAGITIMANAHTAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetdagitimanahtar/
----
+<!-- TBLHIZMETMALIYETDAGITIMANAHTAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetdagitimanahtar/ -->
 
 # TBLHIZMETMALIYETDAGITIMANAHTAR
 

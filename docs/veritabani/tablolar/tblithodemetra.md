@@ -1,7 +1,4 @@
----
-title: TBLITHODEMETRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblithodemetra/
----
+<!-- TBLITHODEMETRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblithodemetra/ -->
 
 # TBLITHODEMETRA
 

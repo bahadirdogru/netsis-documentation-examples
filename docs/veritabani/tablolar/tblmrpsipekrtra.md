@@ -1,7 +1,4 @@
----
-title: TBLMRPSIPEKRTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipekrtra/
----
+<!-- TBLMRPSIPEKRTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipekrtra/ -->
 
 # TBLMRPSIPEKRTRA
 

@@ -1,37 +1,13 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JSON örnekleri · Netsis Dokümantasyonu</title>
-<meta name="description" content="NetOpenX REST istek gövdeleri; fatura, cari, stok, kasa, çek, e-belge, üretim.">
-<link rel="canonical" href="https://netsis.bahadirdogru.com/rest/json-ornekleri/">
-<link rel="alternate" type="text/markdown" href="/rest/json-ornekleri.md" title="Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M9%2023V9h3l7%209V9h3v14h-3l-7-9v9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="JSON örnekleri">
-<meta property="og:description" content="NetOpenX REST istek gövdeleri; fatura, cari, stok, kasa, çek, e-belge, üretim.">
-<meta property="og:url" content="https://netsis.bahadirdogru.com/rest/json-ornekleri/">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg><span>Netsis Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç</summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/genel-bakis/">Genel bakış</a></li><li><a href="/entegrasyon-deseni/">Okuma SQL, yazma REST</a></li><li><a href="/llm/">LLM'ler için</a></li></ul></details><details class="nav-sec" open><summary>Veritabanı</summary><ul><li><a href="/veritabani/">Veritabanı</a></li><li><a href="/veritabani/temel-tablolar/">Temel tablolar</a></li><li><a href="/veritabani/sql-ornekleri/">SQL örnekleri</a></li><li><a href="/veritabani/finans-tablolari/">Finans tabloları</a></li><li><a href="/veritabani/cari-risk/">Cari risk</a></li><li><a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a></li><li><a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a></li><li><a href="/veritabani/ortak-kolonlar/">Ortak kolonlar</a></li><li><a href="/veritabani/veri-tipleri/">Veri tipleri</a></li><li><a href="/veritabani/tum-tablolar/">Tüm tablolar</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX (COM)</summary><ul><li><a href="/netopenx/">NetOpenX (COM)</a></li><li><a href="/netopenx/nesne-katalogu/">Nesne kataloğu</a></li><li><a href="/netopenx/baglanti/">Bağlantı ve kaynak yönetimi</a></li><li><a href="/netopenx/fatura-ve-irsaliye/">Fatura ve irsaliye</a></li><li><a href="/netopenx/belge-donusumleri/">Belge dönüşümleri</a></li><li><a href="/netopenx/depo-ve-ambar/">Depo ve ambar fişleri</a></li><li><a href="/netopenx/cari-ve-stok/">Cari ve stok</a></li><li><a href="/netopenx/e-belge/">E-belge</a></li><li><a href="/netopenx/netrs-ve-transaction/">NetRS ve transaction</a></li><li><a href="/netopenx/diger-islemler/">Diğer işlemler</a></li><li><a href="/netopenx/enumlar/">Enum'lar</a></li><li><a href="/netopenx/hatalar/">Hatalar ve sorun giderme</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX REST</summary><ul><li><a href="/rest/">NetOpenX REST</a></li><li><a href="/rest/kurulum/">Kurulum</a></li><li><a href="/rest/kimlik-dogrulama/">Kimlik doğrulama</a></li><li><a href="/rest/sorgulama/">Sorgulama</a></li><li><a href="/rest/uclar/">Uçlar</a></li><li><a href="/rest/istemci-kutuphanesi/">İstemci kütüphanesi</a></li><li><a href="/rest/json-ornekleri/" aria-current="page">JSON örnekleri</a></li><li><a href="/rest/canli-denemeler/">Canlı denemeler</a></li><li><a href="/rest/siparis-islemleri/">Sipariş hesaplama ve değiştirme</a></li><li><a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum'lar</a></li><li><a href="/rest/transaction-ve-hatalar/">Transaction ve hatalar</a></li><li><a href="/rest/guvenlik/">Güvenlik</a></li><li><a href="/rest/bilinen-sorunlar/">Bilinen sorunlar ve açık sorular</a></li></ul></details><details class="nav-sec" open><summary>Sürümler</summary><ul><li><a href="/surumler/">Sürümler ve indirme</a></li><li><a href="/surumler/tum-surumler/">Tüm sürümler</a></li><li><a href="/surumler/yama-icerikleri/">Yama içerikleri</a></li></ul></details><details class="nav-sec" open><summary>Logo araçları</summary><ul><li><a href="/logo-araclari/">Logo e-devlet araçları</a></li><li><a href="/logo-araclari/e-belge-kodlari/">E-belge kod listeleri</a></li></ul></details><details class="nav-sec" open><summary>Ek</summary><ul><li><a href="/kaynaklar/">Kaynaklar</a></li></ul></details><details class="nav-sec"><summary>Veritabanı modülleri</summary><ul><li><a href="/veritabani/moduller/genel/">GENEL modülü</a></li><li><a href="/veritabani/moduller/cari/">CARİ modülü</a></li><li><a href="/veritabani/moduller/stok/">STOK modülü</a></li><li><a href="/veritabani/moduller/fatura/">FATURA modülü</a></li><li><a href="/veritabani/moduller/banka/">BANKA modülü</a></li><li><a href="/veritabani/moduller/kasa/">KASA modülü</a></li><li><a href="/veritabani/moduller/muhasebe/">MUHASEBE modülü</a></li><li><a href="/veritabani/moduller/senet-cek/">SENET-ÇEK modülü</a></li><li><a href="/veritabani/moduller/entegrasyon/">ENTEGRASYON modülü</a></li><li><a href="/veritabani/moduller/uretim/">ÜRETİM modülü</a></li><li><a href="/veritabani/moduller/talep-teklif/">TALEP-TEKLİF modülü</a></li><li><a href="/veritabani/moduller/dizayn/">DİZAYN modülü</a></li><li><a href="/veritabani/moduller/dekont/">DEKONT modülü</a></li><li><a href="/veritabani/moduller/rapor/">RAPOR modülü</a></li><li><a href="/veritabani/moduller/yardimci-programlar/">YARDIMCI PROGRAMLAR modülü</a></li><li><a href="/veritabani/moduller/pos/">POS modülü</a></li><li><a href="/veritabani/moduller/log/">LOG modülü</a></li><li><a href="/veritabani/moduller/kullanici-islemleri/">KULLANICI İŞLEMLERİ modülü</a></li><li><a href="/veritabani/moduller/crm/">CRM modülü</a></li><li><a href="/veritabani/moduller/mrp/">MRP modülü</a></li><li><a href="/veritabani/moduller/kalite-kontrol/">KALİTE KONTROL modülü</a></li><li><a href="/veritabani/moduller/mustahsil/">MÜSTAHSİL modülü</a></li><li><a href="/veritabani/moduller/kantar/">KANTAR modülü</a></li><li><a href="/veritabani/moduller/uretim-akis-kontrol/">ÜRETİM AKIŞ KONTROL modülü</a></li><li><a href="/veritabani/moduller/is-akis-yonetimi/">İŞ AKIŞ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dinamik-depo/">DİNAMİK DEPO modülü</a></li><li><a href="/veritabani/moduller/dagitim/">DAĞITIM modülü</a></li><li><a href="/veritabani/moduller/makina-bakim/">MAKİNA BAKIM modülü</a></li><li><a href="/veritabani/moduller/maliyet-muhasebesi/">MALİYET MUHASEBESİ modülü</a></li><li><a href="/veritabani/moduller/doviz/">DÖVİZ modülü</a></li><li><a href="/veritabani/moduller/netsis-surec-yonetimi/">NETSİS SÜREÇ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dis-ticaret/">DIŞ TİCARET modülü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "JSON örnekleri"
+description: "NetOpenX REST istek gövdeleri; fatura, cari, stok, kasa, çek, e-belge, üretim."
+markdown_url: "/rest/json-ornekleri.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/json-ornekleri.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/rest/">NetOpenX REST</a></nav>
-<article>
+<article class="prose">
 <h1 id="json-ornekleri"><a class="anchor" href="#json-ornekleri" aria-hidden="true">#</a>JSON örnekleri</h1>
 <p>Gövdeler Logo&#39;nun Postman örneklerinden ve yardım sayfalarından derlenmiştir. Hepsi <code>POST</code> ile, <code>Content-Type: application/json</code> ve <code>Authorization: Bearer &lt;token&gt;</code> başlıklarıyla gönderilir. Tarih biçimi <code>yyyy-MM-dd HH:mm:ss</code> ya da ISO 8601&#39;dir.</p>
 <p>Ortak üst düzey alanlar (birçok gövdede):</p>
@@ -57,41 +33,40 @@
 </tbody></table></div>
 <h2 id="fatura"><a class="anchor" href="#fatura" aria-hidden="true">#</a>Fatura</h2>
 <p><code>POST api/v2/ItemSlips</code></p>
-<pre><code class="language-json">{
-  &quot;FaturaTip&quot;: 0,
-  &quot;Seri&quot;: &quot;ABC&quot;,
-  &quot;KayitliNumaraOtomatikGuncellensin&quot;: true,
-  &quot;SeriliHesapla&quot;: true,
-  &quot;EPostaGonderilsin&quot;: false,
-  &quot;FatUst&quot;: {
-    &quot;Sube_Kodu&quot;: 0,
-    &quot;Tip&quot;: 0,
-    &quot;TIPI&quot;: 2,
-    &quot;CariKod&quot;: &quot;120-01-014&quot;,
-    &quot;Tarih&quot;: &quot;2024-06-01 00:00:00&quot;,
-    &quot;FIYATTARIHI&quot;: &quot;2024-06-01 00:00:00&quot;,
-    &quot;KDV_DAHILMI&quot;: false,
-    &quot;PLA_KODU&quot;: &quot;01&quot;,
-    &quot;Proje_Kodu&quot;: &quot;1&quot;,
-    &quot;EKACK1&quot;: &quot;Sipariş: 4711&quot;
-  },
-  &quot;Kalems&quot;: [
-    {
-      &quot;StokKodu&quot;: &quot;STK001&quot;,
-      &quot;STra_GCMIK&quot;: 10.0,
-      &quot;STra_BF&quot;: 10.0,
-      &quot;STra_NF&quot;: 10.0,
-      &quot;STra_KDV&quot;: 20,
-      &quot;STra_ACIKLAMA&quot;: &quot;açıklama&quot;,
-      &quot;STra_DOVTIP&quot;: 2,
-      &quot;STra_DOVFIAT&quot;: 1.5,
-      &quot;DEPO_KODU&quot;: 1,
-      &quot;ReferansKodu&quot;: &quot;0342&quot;,
-      &quot;ProjeKodu&quot;: &quot;1&quot;
-    }
-  ]
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;FaturaTip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Seri&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ABC&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;KayitliNumaraOtomatikGuncellensin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SeriliHesapla&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;EPostaGonderilsin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;FatUst&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Tip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;TIPI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CariKod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-014&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FIYATTARIHI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;KDV_DAHILMI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;PLA_KODU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;EKACK1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sipariş: 4711&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Kalems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;StokKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;STK001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_GCMIK&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_BF&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_NF&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_KDV&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">20</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_ACIKLAMA&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;açıklama&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_DOVTIP&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;STra_DOVFIAT&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.5</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;DEPO_KODU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;ReferansKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0342&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;ProjeKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p>Başarılı yanıtta <code>Data.FatUst.FATIRS_NO</code> kaydedilen belge numarasıdır.</p>
 <blockquote>
 <p>Bu gövde Logo örneğidir. Satış faturasında <code>Seri</code> e-belge birim kodu olmalıdır (<code>TBLEFATPRM.BIRIMKOD</code> ya da <code>TBLEARSIVPRM.BIRIMKOD</code>). Toplamların gövdeden gelmesi için <code>KosulluHesapla: false</code> gönderin; <code>RiskKontrol</code> gönderilmezse açık sayılır. Sınanmış gövdeler ve alış faturasının gereksinimleri: <a href="/rest/canli-denemeler/#fatura">Canlı denemeler</a>.</p>
@@ -108,144 +83,137 @@
 <p><code>POST api/v2/ItemSlips/Calculate</code>: gövde fatura ile aynıdır, kayıt yapmaz, toplamları döndürür. Satırdaki <code>STra_NF</code> ve <code>STra_KDV</code> 0 döner; net fiyatı <code>STra_BF</code> ve iskontolardan hesaplayın (ilk turda net fiyat <code>YedekKalems</code> içinde görülmüştü). Yanıttaki <code>FATIRS_NO</code> kullanılmamalıdır. Koşul ve risk davranışı: <a href="/rest/siparis-islemleri/#calculate">Sipariş hesaplama ve değiştirme</a>.</p>
 <h2 id="siparisten-fatura"><a class="anchor" href="#siparisten-fatura" aria-hidden="true">#</a>Siparişten fatura</h2>
 <p><code>POST api/v2/ItemSlips/SiparisToIrsFat</code></p>
-<pre><code class="language-json">{
-  &quot;DocumentType&quot;: &quot;ftSSip&quot;,
-  &quot;DocumentNumber&quot;: &quot;000000000000123&quot;,
-  &quot;CustomerCode&quot;: &quot;120-01-001&quot;,
-  &quot;ItemSlip&quot;: {
-    &quot;FaturaTip&quot;: &quot;ftSFat&quot;,
-    &quot;Seri&quot;: &quot;ABC&quot;,
-    &quot;KayitliNumaraOtomatikGuncellensin&quot;: true,
-    &quot;EPostaGonderilsin&quot;: false,
-    &quot;RiskKontrol&quot;: false,
-    &quot;KosulluHesapla&quot;: false,
-    &quot;FatUst&quot;: {
-      &quot;FATIRS_NO&quot;: &quot;ABC024000000123&quot;,
-      &quot;GIB_FATIRS_NO&quot;: &quot;ABC2024000000123&quot;,
-      &quot;CariKod&quot;: &quot;120-01-001&quot;,
-      &quot;Tarih&quot;: &quot;2024-06-01 00:00:00&quot;,
-      &quot;TIPI&quot;: 2,
-      &quot;KDV_DAHILMI&quot;: false
-    }
-  }
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;DocumentType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ftSSip&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DocumentNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;000000000000123&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CustomerCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ItemSlip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;FaturaTip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ftSFat&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Seri&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ABC&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;KayitliNumaraOtomatikGuncellensin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;EPostaGonderilsin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RiskKontrol&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;KosulluHesapla&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;FatUst&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;FATIRS_NO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ABC024000000123&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;GIB_FATIRS_NO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ABC2024000000123&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;CariKod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-001&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;TIPI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;KDV_DAHILMI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p><code>ItemSlip</code>, hedef belgenin başlığını ve bayraklarını taşır. <code>IrsToFat</code> aynı yapıdadır (<code>DocumentType</code> irsaliye tipi). <code>ItemSlip.FatUst.FATIRS_NO</code> zorunludur. Sipariş onaylı olmalıdır, yoksa <code>Sipariş onaysız işlem yapılamaz</code> döner. Bu yapı test şirketinde sınandı (<a href="/rest/canli-denemeler/#belge-donusumleri">Belge dönüşümleri</a>); denemede <code>DocumentType</code> ve <code>FaturaTip</code> sayıyla da adla da kabul edildi.</p>
 <h2 id="cari-karti"><a class="anchor" href="#cari-karti" aria-hidden="true">#</a>Cari kartı</h2>
 <p><code>POST api/v2/ARPs</code></p>
-<pre><code class="language-json">{
-  &quot;CariTemelBilgi&quot;: {
-    &quot;Sube_Kodu&quot;: 0, &quot;ISLETME_KODU&quot;: 1,
-    &quot;CARI_KOD&quot;: &quot;120-01-999&quot;, &quot;CARI_ISIM&quot;: &quot;Örnek Ticaret A.Ş.&quot;, &quot;CARI_TIP&quot;: &quot;A&quot;,
-    &quot;M_KOD&quot;: &quot;120-01-999&quot;,
-    &quot;CARI_ADRES&quot;: &quot;Atatürk Cad. No:1&quot;, &quot;CARI_IL&quot;: &quot;İzmir&quot;, &quot;CARI_ILCE&quot;: &quot;Konak&quot;, &quot;CARI_TEL&quot;: &quot;2320000000&quot;,
-    &quot;VERGI_DAIRESI&quot;: &quot;Konak&quot;, &quot;VERGI_NUMARASI&quot;: &quot;1234567890&quot;,
-    &quot;RISK_SINIRI&quot;: 0.0, &quot;VADE_GUNU&quot;: 0, &quot;DOVIZ_TIPI&quot;: 0,
-    &quot;HESAPTUTMASEKLI&quot;: &quot;Y&quot;, &quot;DOVIZLIMI&quot;: &quot;H&quot;, &quot;MUSTERIBAZIKDV&quot;: &quot;H&quot;
-  },
-  &quot;CariEkBilgi&quot;: {
-    &quot;CARI_KOD&quot;: &quot;120-01-999&quot;,
-    &quot;TcKimlikNo&quot;: &quot;11111111111&quot;,
-    &quot;Kull1S&quot;: &quot;segment-A&quot;, &quot;Kull1N&quot;: 0.0,
-    &quot;CariRisk&quot;: &quot;E&quot;
-  },
-  &quot;SubelerdeOrtak&quot;: false,
-  &quot;IsletmelerdeOrtak&quot;: false
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;CariTemelBilgi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;ISLETME_KODU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CARI_KOD&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CARI_ISIM&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Örnek Ticaret A.Ş.&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CARI_TIP&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;M_KOD&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CARI_ADRES&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Atatürk Cad. No:1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CARI_IL&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;İzmir&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CARI_ILCE&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Konak&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CARI_TEL&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2320000000&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;VERGI_DAIRESI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Konak&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;VERGI_NUMARASI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1234567890&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;RISK_SINIRI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;VADE_GUNU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;DOVIZ_TIPI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;HESAPTUTMASEKLI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Y&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;DOVIZLIMI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;H&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;MUSTERIBAZIKDV&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;H&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CariEkBilgi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;CARI_KOD&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;TcKimlikNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;11111111111&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Kull1S&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;segment-A&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;Kull1N&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;CariRisk&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SubelerdeOrtak&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;IsletmelerdeOrtak&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p>Alanlar <a class="tbl" href="/veritabani/tablolar/tblcasabit/"><code>TBLCASABIT</code></a> ve <a class="tbl" href="/veritabani/tablolar/tblcasabitek/"><code>TBLCASABITEK</code></a> kolonlarına karşılık gelir.</p>
 <h2 id="cari-hareket"><a class="anchor" href="#cari-hareket" aria-hidden="true">#</a>Cari hareket</h2>
 <p><code>POST api/v2/ARPTransactions</code></p>
-<pre><code class="language-json">{
-  &quot;TransactSupport&quot;: true,
-  &quot;MuhasebelesmisBelge&quot;: false,
-  &quot;SilmeIcinGerekliSahalar&quot;: &quot;INC_KEY_NUMBER&quot;,
-  &quot;SonKayitNoAl&quot;: false,
-  &quot;Sube_Kodu&quot;: 0,
-  &quot;CARI_KOD&quot;: &quot;120-01-999&quot;,
-  &quot;Tarih&quot;: &quot;2024-06-01&quot;,
-  &quot;Vade_Tarihi&quot;: &quot;2024-07-01&quot;,
-  &quot;Belge_No&quot;: &quot;DKT000000000001&quot;,
-  &quot;Aciklama&quot;: &quot;Açılış&quot;,
-  &quot;Hka&quot;: &quot;A&quot;,
-  &quot;Borc&quot;: 1.0,
-  &quot;Alacak&quot;: 0.0,
-  &quot;DOVIZ_TURU&quot;: 0,
-  &quot;Doviz_Tutar&quot;: 0.0,
-  &quot;Hareket_Turu&quot;: &quot;A&quot;,
-  &quot;Proje_Kodu&quot;: &quot;1&quot;,
-  &quot;OnayTipi&quot;: &quot;A&quot;,
-  &quot;OnayNum&quot;: 0
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;TransactSupport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;MuhasebelesmisBelge&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SilmeIcinGerekliSahalar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;INC_KEY_NUMBER&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SonKayitNoAl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CARI_KOD&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Vade_Tarihi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-07-01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Belge_No&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DKT000000000001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Aciklama&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Açılış&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Hka&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Borc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Alacak&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DOVIZ_TURU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Doviz_Tutar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Hareket_Turu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayTipi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayNum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p><code>SilmeIcinGerekliSahalar</code> silmede kullanılacak anahtarı (<code>INC_KEY_NUMBER</code>) belirtir. Kaydın kimliğini almak için <code>SonKayitNoAl: true</code> gönderin; <code>false</code> ise <code>Inc_Key_Number</code> 0 döner ve kaydı silemezsiniz. <code>Hka</code> zorunludur, denemede <code>A</code> çalıştı. <code>Hka</code> ve <code>Hareket_Turu</code> ayrı alanlardır; <code>Hareket_Turu</code> için <code>A</code> ve <code>D</code> denendi, tabloda <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>E</code>, <code>G</code>, <code>H</code>, <code>I</code>, <code>J</code>, <code>K</code> görülür (Netsis kasa kaydı için <code>D</code>, çek için <code>G</code> yazar). Tam liste belgelenmemiştir (<code>TBLCAHAR.HKA</code> açıklamasına göre <code>K</code> &quot;öncelikli kapatılmış&quot;).</p>
 <p>Cari kartı güncellemede <code>PUT api/v2/ARPs/{CARI_KOD}</code> kısmi gövde kabul eder: yalnız gönderilen <code>CariTemelBilgi</code> alanları değişir.</p>
 <h2 id="stok-karti"><a class="anchor" href="#stok-karti" aria-hidden="true">#</a>Stok kartı</h2>
 <p><code>POST api/v2/Items</code> (en küçük gövde)</p>
-<pre><code class="language-json">{
-  &quot;StokTemelBilgi&quot;: { &quot;Stok_Kodu&quot;: &quot;HAMMADDE-1&quot;, &quot;Stok_Adi&quot;: &quot;Deneme&quot;, &quot;Payda_1&quot;: 1, &quot;Payda2&quot;: 1 },
-  &quot;StokEkBilgi&quot;: { &quot;Stok_Kodu&quot;: &quot;HAMMADDE-1&quot; }
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;StokTemelBilgi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;Stok_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HAMMADDE-1&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;Stok_Adi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deneme&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;Payda_1&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;Payda2&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;StokEkBilgi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;Stok_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HAMMADDE-1&quot;</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p><code>Payda_1</code> ve <code>Payda2</code> verilmezse kayıt <code>CC_PAYDA_1</code> kısıtına takılır. Bu kartın faturada kullanılması için <code>MUH_DETAYKODU</code> da tanımlı olmalıdır. Diğer <code>StokTemelBilgi</code> alanları: <code>KDV_Orani</code>, <code>Alis_Kdv_Kodu</code>, <code>Satis_Fiat1..2</code>, <code>Alis_Fiat1..2</code>, <code>Giris_Seri</code>, <code>Cikis_Seri</code>, <code>Pay_1</code>, <code>Payda_1</code>, <code>Pay2</code>, <code>Payda2</code>. <code>StokEkBilgi</code>: <code>Ingisim</code>, <code>I_Yedek1</code>.</p>
 <h2 id="stok-hareketi"><a class="anchor" href="#stok-hareketi" aria-hidden="true">#</a>Stok hareketi</h2>
 <p><code>POST api/v2/ItemTransactions</code></p>
-<pre><code class="language-json">{
-  &quot;Stok_Kodu&quot;: &quot;STK001&quot;,
-  &quot;Sthar_Tarih&quot;: &quot;2024-06-01&quot;,
-  &quot;Sthar_Htur&quot;: &quot;M&quot;,
-  &quot;Sthar_Gckod&quot;: &quot;G&quot;,
-  &quot;Sthar_Gcmik&quot;: 5,
-  &quot;Sthar_Bf&quot;: 10,
-  &quot;DEPO_KODU&quot;: 1,
-  &quot;Proje_Kodu&quot;: &quot;1&quot;,
-  &quot;Plasiyer_Kodu&quot;: &quot;01&quot;
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;Stok_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;STK001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sthar_Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sthar_Htur&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;M&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sthar_Gckod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;G&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sthar_Gcmik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sthar_Bf&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DEPO_KODU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Plasiyer_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <h2 id="kasa"><a class="anchor" href="#kasa" aria-hidden="true">#</a>Kasa</h2>
 <p><code>POST api/v2/SafeDeposits</code></p>
-<pre><code class="language-json">{
-  &quot;KsMas_Kod&quot;: &quot;01&quot;,
-  &quot;Tarih&quot;: &quot;2024-06-01&quot;,
-  &quot;Fisno&quot;: &quot;KSA000000000001&quot;,
-  &quot;IO&quot;: &quot;G&quot;,
-  &quot;Tip&quot;: &quot;C&quot;,
-  &quot;Cari_Muh&quot;: &quot;C&quot;,
-  &quot;Kod&quot;: &quot;120-01-999&quot;,
-  &quot;Aciklama&quot;: &quot;Tahsilat&quot;,
-  &quot;Tutar&quot;: 45.0,
-  &quot;DovizTut&quot;: 0.0,
-  &quot;Kur&quot;: 0.0,
-  &quot;Sube_Kodu&quot;: 0,
-  &quot;Plasiyer_Kodu&quot;: &quot;01&quot;,
-  &quot;Proje_Kodu&quot;: &quot;1&quot;,
-  &quot;OnayTipi&quot;: &quot;A&quot;,
-  &quot;OnayNum&quot;: 0
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;KsMas_Kod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Fisno&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;KSA000000000001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;IO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;G&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;C&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Cari_Muh&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;C&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Kod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Aciklama&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Tahsilat&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tutar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">45.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DovizTut&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Kur&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Plasiyer_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayTipi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayNum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p><code>IO</code>: <code>G</code> gelir (tahsilat) / <code>C</code> gider (ödeme). <code>Tip</code>: <code>C</code> cari, <code>F</code> fatura, <code>M</code> muhtelif… <code>Cari_Muh</code>: <code>Kod</code> alanı cari mi (<code>C</code>) muhasebe mi (<code>M</code>). <code>Proje_Kodu</code> ve <code>Plasiyer_Kodu</code> zorunludur (<code>Hata Kodu 203</code>); plasiyer için carinin <code>PLASIYER_KODU</code> değeri kullanılabilir. Yanıttaki <code>Sira</code> kaydın kimliğidir (<code>TBLKASA.SIRA</code>): <code>DELETE api/v2/SafeDeposits/{Sira}</code> kasa kaydını ve Netsis&#39;in onunla birlikte yazdığı cari hareketi siler. Denemede <code>Fisno</code> gönderilmedi; numaranın nasıl üretildiği doğrulanmadı.</p>
 <h2 id="cek-senet"><a class="anchor" href="#cek-senet" aria-hidden="true">#</a>Çek / senet</h2>
 <p><code>POST api/v2/CheckAndPNotesMain</code></p>
-<pre><code class="language-json">{
-  &quot;Tip&quot;: &quot;csMCEK&quot;,
-  &quot;CekSenEvrakKaydetmeTip&quot;: &quot;ektCekSenAlma&quot;,
-  &quot;Plasiyer_Kodu&quot;: &quot;01&quot;,
-  &quot;Evraklar&quot;: [{
-    &quot;Sube_Kodu&quot;: 0,
-    &quot;SC_NO&quot;: &quot;CEK-0001&quot;,
-    &quot;SC_GIRTRH&quot;: &quot;2024-06-01&quot;, &quot;VADETRH&quot;: &quot;2024-07-01&quot;, &quot;SC_ODETRH&quot;: &quot;2024-07-01&quot;,
-    &quot;SC_VERENK&quot;: &quot;120-01-999&quot;,
-    &quot;SC_ABORCLU&quot;: &quot;Veren kişi&quot;, &quot;SC_BANKNO&quot;: &quot;0001&quot;, &quot;CEK_SUBE&quot;: &quot;Merkez&quot;, &quot;C_NUMARA&quot;: &quot;12345678&quot;,
-    &quot;AS_C&quot;: &quot;A&quot;, &quot;SC_SONDUR&quot;: &quot;P&quot;, &quot;SC_YERI&quot;: &quot;P&quot;,
-    &quot;Tutar&quot;: 456.0,
-    &quot;DOVTIP&quot;: 0, &quot;DOVTUT&quot;: 0.0,
-    &quot;GIRILDIGIYER&quot;: 2,
-    &quot;Plasiyer_Kodu&quot;: &quot;01&quot;,
-    &quot;Proje_Kodu&quot;: &quot;1&quot;,
-    &quot;OnayTipi&quot;: &quot;A&quot;, &quot;OnayNum&quot;: 0
-  }]
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;Tip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;csMCEK&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CekSenEvrakKaydetmeTip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ektCekSenAlma&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Plasiyer_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Evraklar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SC_NO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CEK-0001&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SC_GIRTRH&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;VADETRH&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-07-01&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;SC_ODETRH&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-07-01&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SC_VERENK&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;SC_ABORCLU&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Veren kişi&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;SC_BANKNO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0001&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;CEK_SUBE&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Merkez&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;C_NUMARA&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;12345678&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;AS_C&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;SC_SONDUR&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;P&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;SC_YERI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;P&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Tutar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">456.0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;DOVTIP&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;DOVTUT&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;GIRILDIGIYER&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Plasiyer_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;01&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;OnayTipi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;OnayNum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p>Müşteri çekini portföye alma gövdesi (canlı denemede çalıştı). <code>Tip</code> ve <code>CekSenEvrakKaydetmeTip</code> ad (<code>csMCEK</code>, <code>ektCekSenAlma</code>) ya da sayı (<code>0</code>, <code>0</code>) olabilir. <code>Plasiyer_Kodu</code> zorunludur (<code>Hata 203</code>). Gövdedeki <code>BordroNo</code> ve <code>SC_NO</code> yok sayılır, numarayı sunucu verir; yanıttaki numarayı kullanın. <code>SC_SONDUR</code> gövdede <code>P</code> verilse de tabloya <code>B</code> yazıldı. <code>SC_ABORCLU</code>, <code>SC_BANKNO</code>, <code>CEK_SUBE</code>, <code>C_NUMARA</code> tablo kolon adlarından türetildi (yazıldığı doğrulanmadı). Kayıt <a class="tbl" href="/veritabani/tablolar/tblcahar/"><code>TBLCAHAR</code></a>&#39;a <code>HAREKET_TURU = &#39;G&#39;</code> cari hareket de yazar ve REST ile silinemez.</p>
 <h2 id="e-belge"><a class="anchor" href="#e-belge" aria-hidden="true">#</a>E-belge</h2>
 <div class="table-wrap"><table>
@@ -271,65 +239,52 @@
 <p><code>Tip</code> ve <code>EDocumentType</code>: <strong>0 e-arşiv, 1 e-fatura, 2 e-irsaliye</strong>. <code>ShowEDocument</code>&#39;ta <code>HtmlPath</code> boş bırakılırsa HTML yanıtta döner; dolu ise sunucudaki o klasöre yazılır.</p>
 <h2 id="toplu-faturalama"><a class="anchor" href="#toplu-faturalama" aria-hidden="true">#</a>Toplu faturalama</h2>
 <p><code>POST api/v2/BatchInvoicing</code></p>
-<pre><code class="language-json">{
-  &quot;FaturaTip&quot;: 2,
-  &quot;AltCariKodu&quot;: &quot;120-01-001&quot;, &quot;UstCariKodu&quot;: &quot;120-01-999&quot;,
-  &quot;AltIrsaliyeNumarasi&quot;: &quot;IRS000000000001&quot;, &quot;UstIrsaliyeNumarasi&quot;: &quot;IRS000000000999&quot;,
-  &quot;FaturaNumarasi&quot;: &quot;ABC2024000000200&quot;,
-  &quot;IrsaliyelerBirlessin&quot;: true,
-  &quot;KapaliIrsaliyeIcinKasa&quot;: &quot;00&quot;,
-  &quot;PlaKodFarkliIrsBirlessin&quot;: true,
-  &quot;ProjeKodFarkliIrsBirlessin&quot;: true,
-  &quot;EFaturaCarileriGetirilsin&quot;: true
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;FaturaTip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;AltCariKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-001&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;UstCariKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;120-01-999&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;AltIrsaliyeNumarasi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;IRS000000000001&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;UstIrsaliyeNumarasi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;IRS000000000999&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;FaturaNumarasi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ABC2024000000200&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;IrsaliyelerBirlessin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;KapaliIrsaliyeIcinKasa&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;PlaKodFarkliIrsBirlessin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ProjeKodFarkliIrsBirlessin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;EFaturaCarileriGetirilsin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p>Alt/üst alanları bir aralık tanımlar (cari ve irsaliye numarası aralığı).</p>
 <h2 id="is-emri"><a class="anchor" href="#is-emri" aria-hidden="true">#</a>İş emri</h2>
 <p><code>POST api/v2/ProductionOrder</code></p>
-<pre><code class="language-json">{
-  &quot;TransactSupport&quot;: true,
-  &quot;IsEmriNo&quot;: &quot;000000000000033&quot;,
-  &quot;Tarih&quot;: &quot;2024-06-01 00:00:00&quot;,
-  &quot;StokKodu&quot;: &quot;A-MAMUL&quot;,
-  &quot;Miktar&quot;: 1.0,
-  &quot;Olcubr&quot;: 0,
-  &quot;TeslimTarihi&quot;: &quot;2024-06-02 00:00:00&quot;,
-  &quot;Kapali&quot;: false,
-  &quot;Oncelik&quot;: 0,
-  &quot;SipKont&quot;: 0,
-  &quot;SubeKodu&quot;: 0,
-  &quot;DepoKodu&quot;: 1,
-  &quot;CikisDepoKodu&quot;: 1,
-  &quot;Rework&quot;: false,
-  &quot;OnayTipi&quot;: &quot;A&quot;, &quot;OnayNum&quot;: 0
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;TransactSupport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;IsEmriNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;000000000000033&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;StokKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A-MAMUL&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Miktar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Olcubr&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;TeslimTarihi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-02 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Kapali&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Oncelik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SipKont&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;SubeKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DepoKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CikisDepoKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Rework&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayTipi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;OnayNum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
+<span class="hljs-punctuation">}</span></code></pre>
 <h2 id="serbest-uretim"><a class="anchor" href="#serbest-uretim" aria-hidden="true">#</a>Serbest üretim</h2>
 <p><code>POST api/v2/FinishedGoodsReceiptWChanges/ReceiptProduce</code></p>
-<pre><code class="language-json">{
-  &quot;TransactSupport&quot;: true,
-  &quot;UretSon_FisNo&quot;: &quot;000000000000428&quot;,
-  &quot;UretSon_Tarih&quot;: &quot;2024-06-01 00:00:00&quot;,
-  &quot;UretSon_Depo&quot;: 1,
-  &quot;UretSon_Mamul&quot;: &quot;MMLX1&quot;,
-  &quot;UretSon_Miktar&quot;: 1.0,
-  &quot;Sube_Kodu&quot;: 0,
-  &quot;Proje_Kodu&quot;: &quot;1&quot;,
-  &quot;Recete_Tarih&quot;: &quot;2024-06-01 00:00:00&quot;,
-  &quot;BAKIYE_DEPO&quot;: 0,
-  &quot;OTO_YMAM_GIRDI_CIKTI&quot;: true,
-  &quot;KayitlaraGecilsin&quot;: true
-}
-</code></pre>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;TransactSupport&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UretSon_FisNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;000000000000428&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UretSon_Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UretSon_Depo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UretSon_Mamul&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MMLX1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UretSon_Miktar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Sube_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Proje_Kodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Recete_Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2024-06-01 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;BAKIYE_DEPO&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OTO_YMAM_GIRDI_CIKTI&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;KayitlaraGecilsin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+<span class="hljs-punctuation">}</span></code></pre>
 <p>Seri takipli mamullerde <code>Seri: [{ &quot;Seri1&quot;: &quot;...&quot;, &quot;Seri2&quot;: &quot;...&quot;, &quot;Miktar&quot;: 1 }]</code> eklenir.</p>
-
 </article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/json-ornekleri.md">GitHub'da düzenle</a> · <a href="/rest/json-ornekleri.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#fatura">Fatura</a></li><li class="l3"><a href="#itemslips-alanlari">ItemSlips alanları</a></li><li class="l2"><a href="#fatura-hesaplama">Fatura hesaplama</a></li><li class="l2"><a href="#siparisten-fatura">Siparişten fatura</a></li><li class="l2"><a href="#cari-karti">Cari kartı</a></li><li class="l2"><a href="#cari-hareket">Cari hareket</a></li><li class="l2"><a href="#stok-karti">Stok kartı</a></li><li class="l2"><a href="#stok-hareketi">Stok hareketi</a></li><li class="l2"><a href="#kasa">Kasa</a></li><li class="l2"><a href="#cek-senet">Çek / senet</a></li><li class="l2"><a href="#e-belge">E-belge</a></li><li class="l2"><a href="#toplu-faturalama">Toplu faturalama</a></li><li class="l2"><a href="#is-emri">İş emri</a></li><li class="l2"><a href="#serbest-uretim">Serbest üretim</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

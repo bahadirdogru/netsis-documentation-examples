@@ -1,7 +1,4 @@
----
-title: TBLFATUISK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuisk/
----
+<!-- TBLFATUISK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuisk/ -->
 
 # TBLFATUISK
 

@@ -1,7 +1,4 @@
----
-title: TBLIHRKONTEYNIRTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkonteynirtip/
----
+<!-- TBLIHRKONTEYNIRTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkonteynirtip/ -->
 
 # TBLIHRKONTEYNIRTIP
 

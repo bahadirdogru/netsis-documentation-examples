@@ -1,7 +1,4 @@
----
-title: TBLTMPDAGIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpdagit/
----
+<!-- TBLTMPDAGIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpdagit/ -->
 
 # TBLTMPDAGIT
 

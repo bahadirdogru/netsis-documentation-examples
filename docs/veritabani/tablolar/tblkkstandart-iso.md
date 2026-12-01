@@ -1,7 +1,4 @@
----
-title: TBLKKSTANDART_ISO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkstandart-iso/
----
+<!-- TBLKKSTANDART_ISO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkstandart-iso/ -->
 
 # TBLKKSTANDART_ISO
 

@@ -1,7 +1,4 @@
----
-title: TBLNAKITAKIS_GELIRGIDERTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakitakis-gelirgidertip/
----
+<!-- TBLNAKITAKIS_GELIRGIDERTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnakitakis-gelirgidertip/ -->
 
 # TBLNAKITAKIS_GELIRGIDERTIP
 

@@ -1,7 +1,4 @@
----
-title: TBLHIZMETMALIYETTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyettra/
----
+<!-- TBLHIZMETMALIYETTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyettra/ -->
 
 # TBLHIZMETMALIYETTRA
 

@@ -1,7 +1,4 @@
----
-title: MALİYET MUHASEBESİ modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/maliyet-muhasebesi/
----
+<!-- MALİYET MUHASEBESİ modülü · https://netsis.bahadirdogru.com/veritabani/moduller/maliyet-muhasebesi/ -->
 
 # MALİYET MUHASEBESİ modülü tabloları
 

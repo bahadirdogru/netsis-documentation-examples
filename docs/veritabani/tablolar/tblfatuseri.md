@@ -1,7 +1,4 @@
----
-title: TBLFATUSERI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuseri/
----
+<!-- TBLFATUSERI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuseri/ -->
 
 # TBLFATUSERI
 

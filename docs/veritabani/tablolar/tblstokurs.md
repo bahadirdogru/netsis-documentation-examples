@@ -1,7 +1,4 @@
----
-title: TBLSTOKURS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurs/
----
+<!-- TBLSTOKURS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurs/ -->
 
 # TBLSTOKURS
 

@@ -1,7 +1,4 @@
----
-title: TBLREPPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblrepparam/
----
+<!-- TBLREPPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblrepparam/ -->
 
 # TBLREPPARAM
 

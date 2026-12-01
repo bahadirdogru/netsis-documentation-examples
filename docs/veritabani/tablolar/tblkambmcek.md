@@ -1,7 +1,4 @@
----
-title: TBLKAMBMCEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkambmcek/
----
+<!-- TBLKAMBMCEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkambmcek/ -->
 
 # TBLKAMBMCEK
 

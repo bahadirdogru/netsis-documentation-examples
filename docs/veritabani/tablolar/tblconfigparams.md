@@ -1,7 +1,4 @@
----
-title: TBLCONFIGPARAMS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigparams/
----
+<!-- TBLCONFIGPARAMS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigparams/ -->
 
 # TBLCONFIGPARAMS
 

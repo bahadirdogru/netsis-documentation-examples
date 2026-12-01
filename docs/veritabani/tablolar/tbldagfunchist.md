@@ -1,7 +1,4 @@
----
-title: TBLDAGFUNCHIST
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunchist/
----
+<!-- TBLDAGFUNCHIST · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagfunchist/ -->
 
 # TBLDAGFUNCHIST
 

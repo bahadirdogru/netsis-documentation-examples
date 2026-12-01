@@ -1,7 +1,4 @@
----
-title: TBLWORKPATHTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpathtra/
----
+<!-- TBLWORKPATHTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpathtra/ -->
 
 # TBLWORKPATHTRA
 

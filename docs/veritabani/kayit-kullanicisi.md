@@ -1,7 +1,4 @@
----
-title: Kayıt kullanıcısı
-url: https://netsis.bahadirdogru.com/veritabani/kayit-kullanicisi/
----
+<!-- Kayıt kullanıcısı · https://netsis.bahadirdogru.com/veritabani/kayit-kullanicisi/ -->
 
 # Kayıt kullanıcısı
 

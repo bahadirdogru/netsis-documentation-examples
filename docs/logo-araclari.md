@@ -1,7 +1,4 @@
----
-title: Logo e-devlet araçları
-url: https://netsis.bahadirdogru.com/logo-araclari/
----
+<!-- Logo e-devlet araçları · https://netsis.bahadirdogru.com/logo-araclari/ -->
 
 # Logo e-devlet araçları
 

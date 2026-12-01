@@ -1,7 +1,4 @@
----
-title: TBLFATUIRSEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirsek/
----
+<!-- TBLFATUIRSEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfatuirsek/ -->
 
 # TBLFATUIRSEK
 

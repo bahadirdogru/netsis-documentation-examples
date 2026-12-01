@@ -1,7 +1,4 @@
----
-title: TBLCRMADAYURUN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmadayurun/
----
+<!-- TBLCRMADAYURUN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmadayurun/ -->
 
 # TBLCRMADAYURUN
 

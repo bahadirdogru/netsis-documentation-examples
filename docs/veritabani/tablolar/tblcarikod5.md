@@ -1,7 +1,4 @@
----
-title: TBLCARIKOD5
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikod5/
----
+<!-- TBLCARIKOD5 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarikod5/ -->
 
 # TBLCARIKOD5
 

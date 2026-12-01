@@ -1,7 +1,4 @@
----
-title: TBLISEMRINO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrino/
----
+<!-- TBLISEMRINO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrino/ -->
 
 # TBLISEMRINO
 

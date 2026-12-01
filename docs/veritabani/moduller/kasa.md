@@ -1,7 +1,4 @@
----
-title: KASA modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/kasa/
----
+<!-- KASA modülü · https://netsis.bahadirdogru.com/veritabani/moduller/kasa/ -->
 
 # KASA modülü tabloları
 

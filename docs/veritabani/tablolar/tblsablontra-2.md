@@ -1,7 +1,4 @@
----
-title: TBLSABLONTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsablontra-2/
----
+<!-- TBLSABLONTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsablontra-2/ -->
 
 # TBLSABLONTRA
 

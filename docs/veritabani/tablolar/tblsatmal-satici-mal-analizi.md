@@ -1,7 +1,4 @@
----
-title: TBLSATMAL (Satıcı Mal Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatmal-satici-mal-analizi/
----
+<!-- TBLSATMAL (Satıcı Mal Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatmal-satici-mal-analizi/ -->
 
 # TBLSATMAL (Satıcı Mal Analizi)
 

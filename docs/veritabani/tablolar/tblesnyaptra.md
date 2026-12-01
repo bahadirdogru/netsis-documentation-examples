@@ -1,7 +1,4 @@
----
-title: TBLESNYAPTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyaptra/
----
+<!-- TBLESNYAPTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyaptra/ -->
 
 # TBLESNYAPTRA
 

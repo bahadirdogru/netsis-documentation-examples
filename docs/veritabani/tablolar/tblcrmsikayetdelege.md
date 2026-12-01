@@ -1,7 +1,4 @@
----
-title: TBLCRMSIKAYETDELEGE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsikayetdelege/
----
+<!-- TBLCRMSIKAYETDELEGE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsikayetdelege/ -->
 
 # TBLCRMSIKAYETDELEGE
 

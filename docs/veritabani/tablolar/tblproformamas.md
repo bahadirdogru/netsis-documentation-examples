@@ -1,7 +1,4 @@
----
-title: TBLPROFORMAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblproformamas/
----
+<!-- TBLPROFORMAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblproformamas/ -->
 
 # TBLPROFORMAMAS
 

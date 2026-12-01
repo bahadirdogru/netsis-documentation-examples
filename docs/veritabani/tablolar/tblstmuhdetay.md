@@ -1,7 +1,4 @@
----
-title: TBLSTMUHDETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstmuhdetay/
----
+<!-- TBLSTMUHDETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstmuhdetay/ -->
 
 # TBLSTMUHDETAY
 

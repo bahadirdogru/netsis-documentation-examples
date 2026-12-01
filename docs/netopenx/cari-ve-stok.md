@@ -1,7 +1,4 @@
----
-title: Cari ve stok
-url: https://netsis.bahadirdogru.com/netopenx/cari-ve-stok/
----
+<!-- Cari ve stok · https://netsis.bahadirdogru.com/netopenx/cari-ve-stok/ -->
 
 # Cari ve stok kartları
 

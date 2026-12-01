@@ -1,7 +1,4 @@
----
-title: TBLIHRODEMETIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrodemetip/
----
+<!-- TBLIHRODEMETIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrodemetip/ -->
 
 # TBLIHRODEMETIP
 

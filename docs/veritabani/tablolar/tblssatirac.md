@@ -1,7 +1,4 @@
----
-title: TBLSSATIRAC
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblssatirac/
----
+<!-- TBLSSATIRAC · https://netsis.bahadirdogru.com/veritabani/tablolar/tblssatirac/ -->
 
 # TBLSSATIRAC
 

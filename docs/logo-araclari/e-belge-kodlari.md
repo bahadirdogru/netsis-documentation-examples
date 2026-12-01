@@ -1,7 +1,4 @@
----
-title: E-belge kod listeleri
-url: https://netsis.bahadirdogru.com/logo-araclari/e-belge-kodlari/
----
+<!-- E-belge kod listeleri · https://netsis.bahadirdogru.com/logo-araclari/e-belge-kodlari/ -->
 
 # E-belge kod listeleri
 

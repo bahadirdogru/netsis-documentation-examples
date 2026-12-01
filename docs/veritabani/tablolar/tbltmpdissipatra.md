@@ -1,7 +1,4 @@
----
-title: TBLTMPDISSIPATRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpdissipatra/
----
+<!-- TBLTMPDISSIPATRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltmpdissipatra/ -->
 
 # TBLTMPDISSIPATRA
 

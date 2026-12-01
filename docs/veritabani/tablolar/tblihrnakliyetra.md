@@ -1,7 +1,4 @@
----
-title: TBLIHRNAKLIYETRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrnakliyetra/
----
+<!-- TBLIHRNAKLIYETRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrnakliyetra/ -->
 
 # TBLIHRNAKLIYETRA
 

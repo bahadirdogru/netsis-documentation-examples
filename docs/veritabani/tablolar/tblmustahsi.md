@@ -1,7 +1,4 @@
----
-title: TBLMUSTAHSI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustahsi/
----
+<!-- TBLMUSTAHSI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmustahsi/ -->
 
 # TBLMUSTAHSI
 

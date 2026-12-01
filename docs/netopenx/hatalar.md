@@ -1,7 +1,4 @@
----
-title: Hatalar ve sorun giderme
-url: https://netsis.bahadirdogru.com/netopenx/hatalar/
----
+<!-- Hatalar ve sorun giderme · https://netsis.bahadirdogru.com/netopenx/hatalar/ -->
 
 # Hatalar ve sorun giderme
 

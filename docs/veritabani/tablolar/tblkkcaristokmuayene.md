@@ -1,7 +1,4 @@
----
-title: TBLKKCARISTOKMUAYENE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkcaristokmuayene/
----
+<!-- TBLKKCARISTOKMUAYENE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkcaristokmuayene/ -->
 
 # TBLKKCARISTOKMUAYENE
 

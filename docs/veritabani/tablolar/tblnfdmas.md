@@ -1,7 +1,4 @@
----
-title: TBLNFDMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnfdmas/
----
+<!-- TBLNFDMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnfdmas/ -->
 
 # TBLNFDMAS
 

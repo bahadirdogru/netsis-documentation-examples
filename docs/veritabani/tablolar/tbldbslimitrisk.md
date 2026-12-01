@@ -1,7 +1,4 @@
----
-title: TBLDBSLIMITRISK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbslimitrisk/
----
+<!-- TBLDBSLIMITRISK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbslimitrisk/ -->
 
 # TBLDBSLIMITRISK
 

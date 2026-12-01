@@ -1,7 +1,4 @@
----
-title: TBLPRJKUMULEMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblprjkumulemas/
----
+<!-- TBLPRJKUMULEMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblprjkumulemas/ -->
 
 # TBLPRJKUMULEMAS
 

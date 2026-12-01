@@ -1,7 +1,4 @@
----
-title: TBLCAHAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcahar/
----
+<!-- TBLCAHAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcahar/ -->
 
 # TBLCAHAR
 

@@ -1,7 +1,4 @@
----
-title: TBLSTOKKOD3
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkod3/
----
+<!-- TBLSTOKKOD3 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkod3/ -->
 
 # TBLSTOKKOD3
 

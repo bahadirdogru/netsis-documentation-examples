@@ -1,7 +1,4 @@
----
-title: TBLHIZMETPRIMTANIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetprimtanim/
----
+<!-- TBLHIZMETPRIMTANIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetprimtanim/ -->
 
 # TBLHIZMETPRIMTANIM
 

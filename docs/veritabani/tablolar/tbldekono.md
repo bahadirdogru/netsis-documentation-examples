@@ -1,7 +1,4 @@
----
-title: TBLDEKONO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekono/
----
+<!-- TBLDEKONO · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldekono/ -->
 
 # TBLDEKONO
 

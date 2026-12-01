@@ -1,7 +1,4 @@
----
-title: TBLKULEMAIL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkulemail/
----
+<!-- TBLKULEMAIL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkulemail/ -->
 
 # TBLKULEMAIL
 

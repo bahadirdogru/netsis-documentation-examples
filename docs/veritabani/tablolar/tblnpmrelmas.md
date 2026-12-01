@@ -1,7 +1,4 @@
----
-title: TBLNPMRELMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmrelmas/
----
+<!-- TBLNPMRELMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmrelmas/ -->
 
 # TBLNPMRELMAS
 

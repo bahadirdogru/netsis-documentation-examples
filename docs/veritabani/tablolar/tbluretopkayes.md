@@ -1,7 +1,4 @@
----
-title: TBLURETOPKAYES
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopkayes/
----
+<!-- TBLURETOPKAYES · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretopkayes/ -->
 
 # TBLURETOPKAYES
 

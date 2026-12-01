@@ -1,7 +1,4 @@
----
-title: TBLKKHAREKET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkhareket/
----
+<!-- TBLKKHAREKET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkhareket/ -->
 
 # TBLKKHAREKET
 

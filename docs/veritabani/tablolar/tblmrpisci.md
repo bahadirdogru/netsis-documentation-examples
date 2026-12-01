@@ -1,7 +1,4 @@
----
-title: TBLMRPISCI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpisci/
----
+<!-- TBLMRPISCI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpisci/ -->
 
 # TBLMRPISCI
 

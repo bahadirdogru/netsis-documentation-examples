@@ -1,7 +1,4 @@
----
-title: TBLDAGROTAZIYARETFREKANS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotaziyaretfrekans/
----
+<!-- TBLDAGROTAZIYARETFREKANS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagrotaziyaretfrekans/ -->
 
 # TBLDAGROTAZIYARETFREKANS
 

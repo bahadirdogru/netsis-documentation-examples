@@ -1,7 +1,4 @@
----
-title: TBLBCEKPARCA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcekparca/
----
+<!-- TBLBCEKPARCA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbcekparca/ -->
 
 # TBLBCEKPARCA
 

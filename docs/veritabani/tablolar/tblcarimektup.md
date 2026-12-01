@@ -1,7 +1,4 @@
----
-title: TBLCARIMEKTUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarimektup/
----
+<!-- TBLCARIMEKTUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarimektup/ -->
 
 # TBLCARIMEKTUP
 

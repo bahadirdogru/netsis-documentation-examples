@@ -1,7 +1,4 @@
----
-title: TBLBSCOLCUMTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcumtra/
----
+<!-- TBLBSCOLCUMTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscolcumtra/ -->
 
 # TBLBSCOLCUMTRA
 

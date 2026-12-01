@@ -1,7 +1,4 @@
----
-title: FATURA modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/fatura/
----
+<!-- FATURA modülü · https://netsis.bahadirdogru.com/veritabani/moduller/fatura/ -->
 
 # FATURA modülü tabloları
 

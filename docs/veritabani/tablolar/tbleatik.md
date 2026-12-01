@@ -1,7 +1,4 @@
----
-title: TBLEATIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbleatik/
----
+<!-- TBLEATIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tbleatik/ -->
 
 # TBLEATIK
 

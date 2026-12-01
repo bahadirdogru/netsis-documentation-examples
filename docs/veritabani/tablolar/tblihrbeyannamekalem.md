@@ -1,7 +1,4 @@
----
-title: TBLIHRBEYANNAMEKALEM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrbeyannamekalem/
----
+<!-- TBLIHRBEYANNAMEKALEM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrbeyannamekalem/ -->
 
 # TBLIHRBEYANNAMEKALEM
 

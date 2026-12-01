@@ -1,7 +1,4 @@
----
-title: TBLMUHACIK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhacik/
----
+<!-- TBLMUHACIK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhacik/ -->
 
 # TBLMUHACIK
 

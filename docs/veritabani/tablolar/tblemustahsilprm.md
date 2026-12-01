@@ -1,7 +1,4 @@
----
-title: TBLEMUSTAHSILPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemustahsilprm/
----
+<!-- TBLEMUSTAHSILPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemustahsilprm/ -->
 
 # TBLEMUSTAHSILPRM
 

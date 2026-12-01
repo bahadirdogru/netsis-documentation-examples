@@ -1,7 +1,4 @@
----
-title: TBLCRMYENIALAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialan/
----
+<!-- TBLCRMYENIALAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialan/ -->
 
 # TBLCRMYENIALAN
 

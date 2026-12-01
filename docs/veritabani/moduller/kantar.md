@@ -1,7 +1,4 @@
----
-title: KANTAR modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/kantar/
----
+<!-- KANTAR modülü · https://netsis.bahadirdogru.com/veritabani/moduller/kantar/ -->
 
 # KANTAR modülü tabloları
 

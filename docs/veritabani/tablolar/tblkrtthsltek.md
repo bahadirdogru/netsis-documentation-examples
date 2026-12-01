@@ -1,7 +1,4 @@
----
-title: TBLKRTTHSLTEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtthsltek/
----
+<!-- TBLKRTTHSLTEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkrtthsltek/ -->
 
 # TBLKRTTHSLTEK
 

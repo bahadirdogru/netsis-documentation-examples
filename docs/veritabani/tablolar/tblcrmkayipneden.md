@@ -1,7 +1,4 @@
----
-title: TBLCRMKAYIPNEDEN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmkayipneden/
----
+<!-- TBLCRMKAYIPNEDEN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmkayipneden/ -->
 
 # TBLCRMKAYIPNEDEN
 

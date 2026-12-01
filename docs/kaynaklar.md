@@ -1,7 +1,4 @@
----
-title: Kaynaklar
-url: https://netsis.bahadirdogru.com/kaynaklar/
----
+<!-- Kaynaklar · https://netsis.bahadirdogru.com/kaynaklar/ -->
 
 # Kaynaklar
 
@@ -46,4 +43,4 @@ Netsis ERP setleri, yamalar, yayın tarihleri ve indirme bağlantıları için [
 
 ## Lisans
 
-Bu sitenin içeriği ve kodu MIT lisanslıdır. Netsis, NetOpenX ve Logo, Logo Yazılım'ın ticari markalarıdır; bu site Logo ile bağlantılı değildir.
+Bu sitenin kendi içeriği ve kodu AGPL-3.0-or-later lisanslıdır. Netsis, NetOpenX ve Logo, Logo Yazılım'ın ticari markalarıdır; bu site Logo ile bağlantılı değildir.

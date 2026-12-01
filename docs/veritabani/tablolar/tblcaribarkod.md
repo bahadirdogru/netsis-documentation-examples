@@ -1,7 +1,4 @@
----
-title: TBLCARIBARKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaribarkod/
----
+<!-- TBLCARIBARKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcaribarkod/ -->
 
 # TBLCARIBARKOD
 

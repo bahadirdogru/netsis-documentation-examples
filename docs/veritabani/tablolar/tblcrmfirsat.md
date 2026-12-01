@@ -1,7 +1,4 @@
----
-title: TBLCRMFIRSAT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsat/
----
+<!-- TBLCRMFIRSAT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsat/ -->
 
 # TBLCRMFIRSAT
 

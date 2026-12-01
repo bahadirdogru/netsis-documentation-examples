@@ -1,0 +1,23 @@
+# tools/theme/ → docs/ (npm run build kopyalar). docs/ içinde elle düzenlemeyin.
+title: Netsis Dokümantasyonu
+short_title: Netsis
+description: Netsis ERP için veritabanı şeması, NetOpenX COM ve NetOpenX REST başvuru dokümantasyonu. İnsanlar ve LLM'ler için.
+url: https://netsis.bahadirdogru.com
+baseurl: ""
+lang: tr
+key: netsis
+hue: 155
+repo: https://github.com/bahadirdogru/netsis-documentation-examples
+license_name: AGPL-3.0
+license_url: https://github.com/bahadirdogru/netsis-documentation-examples/blob/main/LICENSE
+footer_note: Netsis, NetOpenX ve Logo, Logo Yazılım'ın ticari markalarıdır; bu site Logo ile bağlantılı değildir.
+llms: true
+search_index: /search-index.json
+ui:
+  search: "Ara: tablo, kolon, uç, nesne…  ( / )"
+
+# Sayfaları tools/build.js üretir. .md kopyaları LLM'ler için ham dosya olarak kalmalı.
+optional_front_matter: { enabled: false }
+readme_index: { enabled: false }
+titles_from_headings: { enabled: false }
+relative_links: { enabled: false }

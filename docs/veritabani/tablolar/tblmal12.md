@@ -1,7 +1,4 @@
----
-title: TBLMAL12
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmal12/
----
+<!-- TBLMAL12 · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmal12/ -->
 
 # TBLMAL12
 

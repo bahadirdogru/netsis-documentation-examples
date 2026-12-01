@@ -1,7 +1,4 @@
----
-title: KASANUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/kasanum/
----
+<!-- KASANUM · https://netsis.bahadirdogru.com/veritabani/tablolar/kasanum/ -->
 
 # KASANUM
 

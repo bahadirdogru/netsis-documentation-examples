@@ -1,7 +1,4 @@
----
-title: TBLBCK_MRPSIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrpsip/
----
+<!-- TBLBCK_MRPSIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrpsip/ -->
 
 # TBLBCK_MRPSIP
 

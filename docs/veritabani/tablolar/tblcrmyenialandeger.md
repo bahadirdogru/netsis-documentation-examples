@@ -1,7 +1,4 @@
----
-title: TBLCRMYENIALANDEGER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialandeger/
----
+<!-- TBLCRMYENIALANDEGER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialandeger/ -->
 
 # TBLCRMYENIALANDEGER
 

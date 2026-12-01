@@ -1,7 +1,4 @@
----
-title: TBLURETVARDIYAPLANI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaplani/
----
+<!-- TBLURETVARDIYAPLANI · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretvardiyaplani/ -->
 
 # TBLURETVARDIYAPLANI
 

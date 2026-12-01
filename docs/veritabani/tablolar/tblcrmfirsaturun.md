@@ -1,7 +1,4 @@
----
-title: TBLCRMFIRSATURUN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsaturun/
----
+<!-- TBLCRMFIRSATURUN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsaturun/ -->
 
 # TBLCRMFIRSATURUN
 

@@ -1,7 +1,4 @@
----
-title: TBLMALIPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaliprm/
----
+<!-- TBLMALIPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmaliprm/ -->
 
 # TBLMALIPRM
 

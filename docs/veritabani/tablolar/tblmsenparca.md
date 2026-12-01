@@ -1,7 +1,4 @@
----
-title: TBLMSENPARCA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsenparca/
----
+<!-- TBLMSENPARCA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmsenparca/ -->
 
 # TBLMSENPARCA
 

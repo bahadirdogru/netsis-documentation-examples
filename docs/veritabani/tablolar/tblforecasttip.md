@@ -1,7 +1,4 @@
----
-title: TBLFORECASTTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecasttip/
----
+<!-- TBLFORECASTTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblforecasttip/ -->
 
 # TBLFORECASTTIP
 

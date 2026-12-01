@@ -1,7 +1,4 @@
----
-title: TBLKKMIKTARKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkmiktarkod/
----
+<!-- TBLKKMIKTARKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkkmiktarkod/ -->
 
 # TBLKKMIKTARKOD
 

@@ -1,7 +1,4 @@
----
-title: TBLEMUTABAKATTRADETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakattradetay/
----
+<!-- TBLEMUTABAKATTRADETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakattradetay/ -->
 
 # TBLEMUTABAKATTRADETAY
 

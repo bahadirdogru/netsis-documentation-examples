@@ -1,7 +1,4 @@
----
-title: Sipariş hesaplama ve değiştirme
-url: https://netsis.bahadirdogru.com/rest/siparis-islemleri/
----
+<!-- Sipariş hesaplama ve değiştirme · https://netsis.bahadirdogru.com/rest/siparis-islemleri/ -->
 
 # Sipariş hesaplama ve değiştirme
 

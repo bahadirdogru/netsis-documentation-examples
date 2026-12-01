@@ -1,7 +1,4 @@
----
-title: TBLSTOKURMALT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurmalt/
----
+<!-- TBLSTOKURMALT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokurmalt/ -->
 
 # TBLSTOKURMALT
 

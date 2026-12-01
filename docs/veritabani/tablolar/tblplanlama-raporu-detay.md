@@ -1,7 +1,4 @@
----
-title: TBLPLANLAMA_RAPORU_DETAY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblplanlama-raporu-detay/
----
+<!-- TBLPLANLAMA_RAPORU_DETAY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblplanlama-raporu-detay/ -->
 
 # TBLPLANLAMA_RAPORU_DETAY
 

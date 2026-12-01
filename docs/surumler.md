@@ -1,7 +1,4 @@
----
-title: Sürümler ve indirme
-url: https://netsis.bahadirdogru.com/surumler/
----
+<!-- Sürümler ve indirme · https://netsis.bahadirdogru.com/surumler/ -->
 
 # Sürümler ve indirme
 

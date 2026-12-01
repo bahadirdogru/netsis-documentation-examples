@@ -1,7 +1,4 @@
----
-title: TBLEFATUNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatuno/
----
+<!-- TBLEFATUNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatuno/ -->
 
 # TBLEFATUNO
 

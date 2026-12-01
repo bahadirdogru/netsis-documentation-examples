@@ -1,7 +1,4 @@
----
-title: TBLFAIZORAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfaizoran/
----
+<!-- TBLFAIZORAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfaizoran/ -->
 
 # TBLFAIZORAN
 

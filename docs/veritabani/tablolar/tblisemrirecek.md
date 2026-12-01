@@ -1,7 +1,4 @@
----
-title: TBLISEMRIRECEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirecek/
----
+<!-- TBLISEMRIRECEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirecek/ -->
 
 # TBLISEMRIRECEK
 

@@ -1,7 +1,4 @@
----
-title: TBLEMUTABAKATMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatmas/
----
+<!-- TBLEMUTABAKATMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblemutabakatmas/ -->
 
 # TBLEMUTABAKATMAS
 

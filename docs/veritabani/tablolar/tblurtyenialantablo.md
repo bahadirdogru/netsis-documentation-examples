@@ -1,7 +1,4 @@
----
-title: TBLURTYENIALANTABLO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialantablo/
----
+<!-- TBLURTYENIALANTABLO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialantablo/ -->
 
 # TBLURTYENIALANTABLO
 

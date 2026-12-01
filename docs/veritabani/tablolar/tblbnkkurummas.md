@@ -1,7 +1,4 @@
----
-title: TBLBNKKURUMMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkkurummas/
----
+<!-- TBLBNKKURUMMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkkurummas/ -->
 
 # TBLBNKKURUMMAS
 

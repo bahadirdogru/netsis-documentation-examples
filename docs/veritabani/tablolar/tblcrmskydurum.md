@@ -1,7 +1,4 @@
----
-title: TBLCRMSKYDURUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskydurum/
----
+<!-- TBLCRMSKYDURUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmskydurum/ -->
 
 # TBLCRMSKYDURUM
 

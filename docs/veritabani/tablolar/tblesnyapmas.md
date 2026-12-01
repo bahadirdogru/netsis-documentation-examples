@@ -1,7 +1,4 @@
----
-title: TBLESNYAPMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapmas/
----
+<!-- TBLESNYAPMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapmas/ -->
 
 # TBLESNYAPMAS
 

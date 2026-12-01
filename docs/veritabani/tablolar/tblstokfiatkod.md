@@ -1,7 +1,4 @@
----
-title: TBLSTOKFIATKOD
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokfiatkod/
----
+<!-- TBLSTOKFIATKOD · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokfiatkod/ -->
 
 # TBLSTOKFIATKOD
 

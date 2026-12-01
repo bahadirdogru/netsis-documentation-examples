@@ -1,7 +1,4 @@
----
-title: TBLSATCIRO (Satıcı Ciro Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatciro-satici-ciro-analizi/
----
+<!-- TBLSATCIRO (Satıcı Ciro Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatciro-satici-ciro-analizi/ -->
 
 # TBLSATCIRO (Satıcı Ciro Analizi)
 

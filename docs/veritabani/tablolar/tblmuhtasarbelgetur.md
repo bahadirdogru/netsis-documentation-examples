@@ -1,7 +1,4 @@
----
-title: TBLMUHTASARBELGETUR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhtasarbelgetur/
----
+<!-- TBLMUHTASARBELGETUR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhtasarbelgetur/ -->
 
 # TBLMUHTASARBELGETUR
 

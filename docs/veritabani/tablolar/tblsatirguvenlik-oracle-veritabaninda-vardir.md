@@ -1,7 +1,4 @@
----
-title: TBLSATIRGUVENLIK (Oracle veritabanında vardır.)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatirguvenlik-oracle-veritabaninda-vardir/
----
+<!-- TBLSATIRGUVENLIK (Oracle veritabanında vardır.) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsatirguvenlik-oracle-veritabaninda-vardir/ -->
 
 # TBLSATIRGUVENLIK (Oracle veritabanında vardır.)
 

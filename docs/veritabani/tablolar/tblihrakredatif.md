@@ -1,7 +1,4 @@
----
-title: TBLIHRAKREDATIF
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrakredatif/
----
+<!-- TBLIHRAKREDATIF · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrakredatif/ -->
 
 # TBLIHRAKREDATIF
 

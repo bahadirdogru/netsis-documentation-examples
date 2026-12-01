@@ -1,7 +1,4 @@
----
-title: TBLDAGPENETRASYON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagpenetrasyon/
----
+<!-- TBLDAGPENETRASYON · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagpenetrasyon/ -->
 
 # TBLDAGPENETRASYON
 

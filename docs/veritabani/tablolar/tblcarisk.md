@@ -1,7 +1,4 @@
----
-title: TBLCARISK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarisk/
----
+<!-- TBLCARISK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcarisk/ -->
 
 # TBLCARISK
 

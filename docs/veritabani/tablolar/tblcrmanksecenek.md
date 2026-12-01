@@ -1,7 +1,4 @@
----
-title: TBLCRMANKSECENEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmanksecenek/
----
+<!-- TBLCRMANKSECENEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmanksecenek/ -->
 
 # TBLCRMANKSECENEK
 

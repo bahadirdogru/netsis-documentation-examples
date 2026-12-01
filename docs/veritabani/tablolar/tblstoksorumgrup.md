@@ -1,7 +1,4 @@
----
-title: TBLSTOKSORUMGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstoksorumgrup/
----
+<!-- TBLSTOKSORUMGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstoksorumgrup/ -->
 
 # TBLSTOKSORUMGRUP
 

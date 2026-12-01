@@ -1,7 +1,4 @@
----
-title: TBLCONFIGURUNGRUP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigurungrup/
----
+<!-- TBLCONFIGURUNGRUP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigurungrup/ -->
 
 # TBLCONFIGURUNGRUP
 

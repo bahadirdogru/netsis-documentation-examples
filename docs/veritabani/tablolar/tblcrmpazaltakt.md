@@ -1,7 +1,4 @@
----
-title: TBLCRMPAZALTAKT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmpazaltakt/
----
+<!-- TBLCRMPAZALTAKT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmpazaltakt/ -->
 
 # TBLCRMPAZALTAKT
 

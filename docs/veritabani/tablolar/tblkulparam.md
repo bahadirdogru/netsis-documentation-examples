@@ -1,7 +1,4 @@
----
-title: TBLKULPARAM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkulparam/
----
+<!-- TBLKULPARAM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkulparam/ -->
 
 # TBLKULPARAM
 

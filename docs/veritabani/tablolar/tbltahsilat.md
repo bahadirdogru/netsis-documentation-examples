@@ -1,7 +1,4 @@
----
-title: TBLTAHSILAT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbltahsilat/
----
+<!-- TBLTAHSILAT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbltahsilat/ -->
 
 # TBLTAHSILAT
 

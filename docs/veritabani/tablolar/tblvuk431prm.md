@@ -1,7 +1,4 @@
----
-title: TBLVUK431PRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblvuk431prm/
----
+<!-- TBLVUK431PRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblvuk431prm/ -->
 
 # TBLVUK431PRM
 

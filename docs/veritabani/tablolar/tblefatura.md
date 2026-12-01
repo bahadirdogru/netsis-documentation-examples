@@ -1,7 +1,4 @@
----
-title: TBLEFATURA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatura/
----
+<!-- TBLEFATURA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatura/ -->
 
 # TBLEFATURA
 

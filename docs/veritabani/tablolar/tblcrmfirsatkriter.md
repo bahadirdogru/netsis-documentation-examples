@@ -1,7 +1,4 @@
----
-title: TBLCRMFIRSATKRITER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsatkriter/
----
+<!-- TBLCRMFIRSATKRITER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmfirsatkriter/ -->
 
 # TBLCRMFIRSATKRITER
 

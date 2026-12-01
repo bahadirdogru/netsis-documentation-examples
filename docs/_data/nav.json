@@ -1,0 +1,358 @@
+[
+ {
+  "title": "Başlangıç",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Ana sayfa",
+    "url": "/"
+   },
+   {
+    "title": "Genel bakış",
+    "url": "/genel-bakis/"
+   },
+   {
+    "title": "Okuma SQL, yazma REST",
+    "url": "/entegrasyon-deseni/"
+   },
+   {
+    "title": "LLM'ler için",
+    "url": "/llm/"
+   }
+  ]
+ },
+ {
+  "title": "Veritabanı",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Veritabanı",
+    "url": "/veritabani/"
+   },
+   {
+    "title": "Temel tablolar",
+    "url": "/veritabani/temel-tablolar/"
+   },
+   {
+    "title": "SQL örnekleri",
+    "url": "/veritabani/sql-ornekleri/"
+   },
+   {
+    "title": "Finans tabloları",
+    "url": "/veritabani/finans-tablolari/"
+   },
+   {
+    "title": "Cari risk",
+    "url": "/veritabani/cari-risk/"
+   },
+   {
+    "title": "Fiyat koşulları",
+    "url": "/veritabani/fiyat-kosullari/"
+   },
+   {
+    "title": "Kayıt kullanıcısı",
+    "url": "/veritabani/kayit-kullanicisi/"
+   },
+   {
+    "title": "Ortak kolonlar",
+    "url": "/veritabani/ortak-kolonlar/"
+   },
+   {
+    "title": "Veri tipleri",
+    "url": "/veritabani/veri-tipleri/"
+   },
+   {
+    "title": "Tüm tablolar",
+    "url": "/veritabani/tum-tablolar/"
+   }
+  ]
+ },
+ {
+  "title": "NetOpenX (COM)",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "NetOpenX (COM)",
+    "url": "/netopenx/"
+   },
+   {
+    "title": "Nesne kataloğu",
+    "url": "/netopenx/nesne-katalogu/"
+   },
+   {
+    "title": "Bağlantı ve kaynak yönetimi",
+    "url": "/netopenx/baglanti/"
+   },
+   {
+    "title": "Fatura ve irsaliye",
+    "url": "/netopenx/fatura-ve-irsaliye/"
+   },
+   {
+    "title": "Belge dönüşümleri",
+    "url": "/netopenx/belge-donusumleri/"
+   },
+   {
+    "title": "Depo ve ambar fişleri",
+    "url": "/netopenx/depo-ve-ambar/"
+   },
+   {
+    "title": "Cari ve stok",
+    "url": "/netopenx/cari-ve-stok/"
+   },
+   {
+    "title": "E-belge",
+    "url": "/netopenx/e-belge/"
+   },
+   {
+    "title": "NetRS ve transaction",
+    "url": "/netopenx/netrs-ve-transaction/"
+   },
+   {
+    "title": "Diğer işlemler",
+    "url": "/netopenx/diger-islemler/"
+   },
+   {
+    "title": "Enum'lar",
+    "url": "/netopenx/enumlar/"
+   },
+   {
+    "title": "Hatalar ve sorun giderme",
+    "url": "/netopenx/hatalar/"
+   }
+  ]
+ },
+ {
+  "title": "NetOpenX REST",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "NetOpenX REST",
+    "url": "/rest/"
+   },
+   {
+    "title": "Kurulum",
+    "url": "/rest/kurulum/"
+   },
+   {
+    "title": "Kimlik doğrulama",
+    "url": "/rest/kimlik-dogrulama/"
+   },
+   {
+    "title": "Sorgulama",
+    "url": "/rest/sorgulama/"
+   },
+   {
+    "title": "Uçlar",
+    "url": "/rest/uclar/"
+   },
+   {
+    "title": "İstemci kütüphanesi",
+    "url": "/rest/istemci-kutuphanesi/"
+   },
+   {
+    "title": "JSON örnekleri",
+    "url": "/rest/json-ornekleri/"
+   },
+   {
+    "title": "Canlı denemeler",
+    "url": "/rest/canli-denemeler/"
+   },
+   {
+    "title": "Sipariş hesaplama ve değiştirme",
+    "url": "/rest/siparis-islemleri/"
+   },
+   {
+    "title": "Kimlikler ve enum'lar",
+    "url": "/rest/kimlikler-ve-enumlar/"
+   },
+   {
+    "title": "Transaction ve hatalar",
+    "url": "/rest/transaction-ve-hatalar/"
+   },
+   {
+    "title": "Güvenlik",
+    "url": "/rest/guvenlik/"
+   },
+   {
+    "title": "Bilinen sorunlar ve açık sorular",
+    "url": "/rest/bilinen-sorunlar/"
+   }
+  ]
+ },
+ {
+  "title": "Sürümler",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Sürümler ve indirme",
+    "url": "/surumler/"
+   },
+   {
+    "title": "Tüm sürümler",
+    "url": "/surumler/tum-surumler/"
+   },
+   {
+    "title": "Yama içerikleri",
+    "url": "/surumler/yama-icerikleri/"
+   }
+  ]
+ },
+ {
+  "title": "Logo araçları",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Logo e-devlet araçları",
+    "url": "/logo-araclari/"
+   },
+   {
+    "title": "E-belge kod listeleri",
+    "url": "/logo-araclari/e-belge-kodlari/"
+   }
+  ]
+ },
+ {
+  "title": "Ek",
+  "collapsed": false,
+  "items": [
+   {
+    "title": "Kaynaklar",
+    "url": "/kaynaklar/"
+   }
+  ]
+ },
+ {
+  "title": "Veritabanı modülleri",
+  "collapsed": true,
+  "items": [
+   {
+    "title": "GENEL modülü",
+    "url": "/veritabani/moduller/genel/"
+   },
+   {
+    "title": "CARİ modülü",
+    "url": "/veritabani/moduller/cari/"
+   },
+   {
+    "title": "STOK modülü",
+    "url": "/veritabani/moduller/stok/"
+   },
+   {
+    "title": "FATURA modülü",
+    "url": "/veritabani/moduller/fatura/"
+   },
+   {
+    "title": "BANKA modülü",
+    "url": "/veritabani/moduller/banka/"
+   },
+   {
+    "title": "KASA modülü",
+    "url": "/veritabani/moduller/kasa/"
+   },
+   {
+    "title": "MUHASEBE modülü",
+    "url": "/veritabani/moduller/muhasebe/"
+   },
+   {
+    "title": "SENET-ÇEK modülü",
+    "url": "/veritabani/moduller/senet-cek/"
+   },
+   {
+    "title": "ENTEGRASYON modülü",
+    "url": "/veritabani/moduller/entegrasyon/"
+   },
+   {
+    "title": "ÜRETİM modülü",
+    "url": "/veritabani/moduller/uretim/"
+   },
+   {
+    "title": "TALEP-TEKLİF modülü",
+    "url": "/veritabani/moduller/talep-teklif/"
+   },
+   {
+    "title": "DİZAYN modülü",
+    "url": "/veritabani/moduller/dizayn/"
+   },
+   {
+    "title": "DEKONT modülü",
+    "url": "/veritabani/moduller/dekont/"
+   },
+   {
+    "title": "RAPOR modülü",
+    "url": "/veritabani/moduller/rapor/"
+   },
+   {
+    "title": "YARDIMCI PROGRAMLAR modülü",
+    "url": "/veritabani/moduller/yardimci-programlar/"
+   },
+   {
+    "title": "POS modülü",
+    "url": "/veritabani/moduller/pos/"
+   },
+   {
+    "title": "LOG modülü",
+    "url": "/veritabani/moduller/log/"
+   },
+   {
+    "title": "KULLANICI İŞLEMLERİ modülü",
+    "url": "/veritabani/moduller/kullanici-islemleri/"
+   },
+   {
+    "title": "CRM modülü",
+    "url": "/veritabani/moduller/crm/"
+   },
+   {
+    "title": "MRP modülü",
+    "url": "/veritabani/moduller/mrp/"
+   },
+   {
+    "title": "KALİTE KONTROL modülü",
+    "url": "/veritabani/moduller/kalite-kontrol/"
+   },
+   {
+    "title": "MÜSTAHSİL modülü",
+    "url": "/veritabani/moduller/mustahsil/"
+   },
+   {
+    "title": "KANTAR modülü",
+    "url": "/veritabani/moduller/kantar/"
+   },
+   {
+    "title": "ÜRETİM AKIŞ KONTROL modülü",
+    "url": "/veritabani/moduller/uretim-akis-kontrol/"
+   },
+   {
+    "title": "İŞ AKIŞ YÖNETİMİ modülü",
+    "url": "/veritabani/moduller/is-akis-yonetimi/"
+   },
+   {
+    "title": "DİNAMİK DEPO modülü",
+    "url": "/veritabani/moduller/dinamik-depo/"
+   },
+   {
+    "title": "DAĞITIM modülü",
+    "url": "/veritabani/moduller/dagitim/"
+   },
+   {
+    "title": "MAKİNA BAKIM modülü",
+    "url": "/veritabani/moduller/makina-bakim/"
+   },
+   {
+    "title": "MALİYET MUHASEBESİ modülü",
+    "url": "/veritabani/moduller/maliyet-muhasebesi/"
+   },
+   {
+    "title": "DÖVİZ modülü",
+    "url": "/veritabani/moduller/doviz/"
+   },
+   {
+    "title": "NETSİS SÜREÇ YÖNETİMİ modülü",
+    "url": "/veritabani/moduller/netsis-surec-yonetimi/"
+   },
+   {
+    "title": "DIŞ TİCARET modülü",
+    "url": "/veritabani/moduller/dis-ticaret/"
+   }
+  ]
+ }
+]

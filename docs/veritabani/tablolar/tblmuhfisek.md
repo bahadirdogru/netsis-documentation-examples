@@ -1,7 +1,4 @@
----
-title: TBLMUHFISEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhfisek/
----
+<!-- TBLMUHFISEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhfisek/ -->
 
 # TBLMUHFISEK
 

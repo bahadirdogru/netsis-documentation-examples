@@ -1,7 +1,4 @@
----
-title: TBLHIZMETMALIYETSTHARFISTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetstharfistra/
----
+<!-- TBLHIZMETMALIYETSTHARFISTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetstharfistra/ -->
 
 # TBLHIZMETMALIYETSTHARFISTRA
 

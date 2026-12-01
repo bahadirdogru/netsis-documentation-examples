@@ -1,7 +1,4 @@
----
-title: TBLBSCMODELMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscmodelmas/
----
+<!-- TBLBSCMODELMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbscmodelmas/ -->
 
 # TBLBSCMODELMAS
 

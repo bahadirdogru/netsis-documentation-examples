@@ -1,7 +1,4 @@
----
-title: TBLESNYAPNUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapnum/
----
+<!-- TBLESNYAPNUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnyapnum/ -->
 
 # TBLESNYAPNUM
 

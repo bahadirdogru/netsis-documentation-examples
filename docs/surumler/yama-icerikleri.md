@@ -1,7 +1,4 @@
----
-title: Yama içerikleri
-url: https://netsis.bahadirdogru.com/surumler/yama-icerikleri/
----
+<!-- Yama içerikleri · https://netsis.bahadirdogru.com/surumler/yama-icerikleri/ -->
 
 # Yama içerikleri
 

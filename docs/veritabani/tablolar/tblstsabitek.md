@@ -1,7 +1,4 @@
----
-title: TBLSTSABITEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstsabitek/
----
+<!-- TBLSTSABITEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstsabitek/ -->
 
 # TBLSTSABITEK
 

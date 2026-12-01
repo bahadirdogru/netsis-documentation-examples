@@ -1,7 +1,4 @@
----
-title: TBLDBSFATURAMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbsfaturamas/
----
+<!-- TBLDBSFATURAMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldbsfaturamas/ -->
 
 # TBLDBSFATURAMAS
 

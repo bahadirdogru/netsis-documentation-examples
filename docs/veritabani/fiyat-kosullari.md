@@ -1,7 +1,4 @@
----
-title: Fiyat koşulları
-url: https://netsis.bahadirdogru.com/veritabani/fiyat-kosullari/
----
+<!-- Fiyat koşulları · https://netsis.bahadirdogru.com/veritabani/fiyat-kosullari/ -->
 
 # Fiyat koşulları
 

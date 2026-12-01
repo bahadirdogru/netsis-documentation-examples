@@ -1,7 +1,4 @@
----
-title: TBLBCK_MRPPLAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrpplan/
----
+<!-- TBLBCK_MRPPLAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbck-mrpplan/ -->
 
 # TBLBCK_MRPPLAN
 

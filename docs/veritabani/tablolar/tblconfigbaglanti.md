@@ -1,7 +1,4 @@
----
-title: TBLCONFIGBAGLANTI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigbaglanti/
----
+<!-- TBLCONFIGBAGLANTI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblconfigbaglanti/ -->
 
 # TBLCONFIGBAGLANTI
 

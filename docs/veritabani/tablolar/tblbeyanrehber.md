@@ -1,7 +1,4 @@
----
-title: TBLBEYANREHBER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbeyanrehber/
----
+<!-- TBLBEYANREHBER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbeyanrehber/ -->
 
 # TBLBEYANREHBER
 

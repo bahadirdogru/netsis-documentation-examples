@@ -1,7 +1,4 @@
----
-title: NetOpenX REST
-url: https://netsis.bahadirdogru.com/rest/
----
+<!-- NetOpenX REST · https://netsis.bahadirdogru.com/rest/ -->
 
 # NetOpenX REST
 

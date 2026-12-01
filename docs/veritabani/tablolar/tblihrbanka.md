@@ -1,7 +1,4 @@
----
-title: TBLIHRBANKA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrbanka/
----
+<!-- TBLIHRBANKA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrbanka/ -->
 
 # TBLIHRBANKA
 

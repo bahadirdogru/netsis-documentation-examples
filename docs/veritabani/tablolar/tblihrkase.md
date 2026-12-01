@@ -1,7 +1,4 @@
----
-title: TBLIHRKASE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkase/
----
+<!-- TBLIHRKASE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrkase/ -->
 
 # TBLIHRKASE
 

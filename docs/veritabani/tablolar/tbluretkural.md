@@ -1,7 +1,4 @@
----
-title: TBLURETKURAL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkural/
----
+<!-- TBLURETKURAL · https://netsis.bahadirdogru.com/veritabani/tablolar/tbluretkural/ -->
 
 # TBLURETKURAL
 

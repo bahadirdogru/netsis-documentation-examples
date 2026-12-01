@@ -1,7 +1,4 @@
----
-title: TBLNPMLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmlog/
----
+<!-- TBLNPMLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmlog/ -->
 
 # TBLNPMLOG
 

@@ -1,7 +1,4 @@
----
-title: TBLKDVBEYAN
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvbeyan/
----
+<!-- TBLKDVBEYAN · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvbeyan/ -->
 
 # TBLKDVBEYAN
 

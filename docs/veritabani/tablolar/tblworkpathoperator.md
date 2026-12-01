@@ -1,7 +1,4 @@
----
-title: TBLWORKPATHOPERATOR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpathoperator/
----
+<!-- TBLWORKPATHOPERATOR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblworkpathoperator/ -->
 
 # TBLWORKPATHOPERATOR
 

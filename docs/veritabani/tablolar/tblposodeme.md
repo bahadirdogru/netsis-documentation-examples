@@ -1,7 +1,4 @@
----
-title: TBLPOSODEME
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblposodeme/
----
+<!-- TBLPOSODEME · https://netsis.bahadirdogru.com/veritabani/tablolar/tblposodeme/ -->
 
 # TBLPOSODEME
 

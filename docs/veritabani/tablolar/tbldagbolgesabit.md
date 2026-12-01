@@ -1,7 +1,4 @@
----
-title: TBLDAGBOLGESABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagbolgesabit/
----
+<!-- TBLDAGBOLGESABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagbolgesabit/ -->
 
 # TBLDAGBOLGESABIT
 

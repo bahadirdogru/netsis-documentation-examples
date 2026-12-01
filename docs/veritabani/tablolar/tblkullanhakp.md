@@ -1,7 +1,4 @@
----
-title: TBLKULLANHAKP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanhakp/
----
+<!-- TBLKULLANHAKP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkullanhakp/ -->
 
 # TBLKULLANHAKP
 

@@ -1,7 +1,4 @@
----
-title: TBLBNKYETEMAIL
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkyetemail/
----
+<!-- TBLBNKYETEMAIL · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnkyetemail/ -->
 
 # TBLBNKYETEMAIL
 

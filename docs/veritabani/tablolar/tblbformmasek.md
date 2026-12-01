@@ -1,7 +1,4 @@
----
-title: TBLBFORMMASEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformmasek/
----
+<!-- TBLBFORMMASEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbformmasek/ -->
 
 # TBLBFORMMASEK
 

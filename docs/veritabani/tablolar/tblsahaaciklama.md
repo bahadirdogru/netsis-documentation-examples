@@ -1,7 +1,4 @@
----
-title: TBLSAHAACIKLAMA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsahaaciklama/
----
+<!-- TBLSAHAACIKLAMA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsahaaciklama/ -->
 
 # TBLSAHAACIKLAMA
 

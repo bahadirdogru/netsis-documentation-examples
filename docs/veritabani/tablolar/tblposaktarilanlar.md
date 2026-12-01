@@ -1,7 +1,4 @@
----
-title: TBLPOSAKTARILANLAR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblposaktarilanlar/
----
+<!-- TBLPOSAKTARILANLAR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblposaktarilanlar/ -->
 
 # TBLPOSAKTARILANLAR
 

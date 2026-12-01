@@ -1,7 +1,4 @@
----
-title: TBLMRPDENGELEMESABLON
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpdengelemesablon/
----
+<!-- TBLMRPDENGELEMESABLON · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpdengelemesablon/ -->
 
 # TBLMRPDENGELEMESABLON
 

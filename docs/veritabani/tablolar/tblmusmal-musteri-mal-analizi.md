@@ -1,7 +1,4 @@
----
-title: TBLMUSMAL (Müşteri Mal Analizi)
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusmal-musteri-mal-analizi/
----
+<!-- TBLMUSMAL (Müşteri Mal Analizi) · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmusmal-musteri-mal-analizi/ -->
 
 # TBLMUSMAL (Müşteri Mal Analizi)
 

@@ -1,7 +1,4 @@
----
-title: TBLMUPLANSUBE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuplansube/
----
+<!-- TBLMUPLANSUBE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuplansube/ -->
 
 # TBLMUPLANSUBE
 

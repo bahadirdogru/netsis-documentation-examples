@@ -1,7 +1,4 @@
----
-title: TBLURETHAT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurethat/
----
+<!-- TBLURETHAT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurethat/ -->
 
 # TBLURETHAT
 

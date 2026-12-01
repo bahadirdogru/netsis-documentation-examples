@@ -1,7 +1,4 @@
----
-title: TBLBUTCENAKITAKIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcenakitakim/
----
+<!-- TBLBUTCENAKITAKIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbutcenakitakim/ -->
 
 # TBLBUTCENAKITAKIM
 

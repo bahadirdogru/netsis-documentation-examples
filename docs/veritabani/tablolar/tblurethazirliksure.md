@@ -1,7 +1,4 @@
----
-title: TBLURETHAZIRLIKSURE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurethazirliksure/
----
+<!-- TBLURETHAZIRLIKSURE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurethazirliksure/ -->
 
 # TBLURETHAZIRLIKSURE
 

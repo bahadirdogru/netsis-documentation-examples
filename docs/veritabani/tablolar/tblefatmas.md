@@ -1,7 +1,4 @@
----
-title: TBLEFATMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatmas/
----
+<!-- TBLEFATMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblefatmas/ -->
 
 # TBLEFATMAS
 

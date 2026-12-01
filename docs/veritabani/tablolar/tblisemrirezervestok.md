@@ -1,7 +1,4 @@
----
-title: TBLISEMRIREZERVESTOK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirezervestok/
----
+<!-- TBLISEMRIREZERVESTOK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblisemrirezervestok/ -->
 
 # TBLISEMRIREZERVESTOK
 

@@ -1,7 +1,4 @@
----
-title: TBLBSENNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbsenno/
----
+<!-- TBLBSENNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbsenno/ -->
 
 # TBLBSENNO
 

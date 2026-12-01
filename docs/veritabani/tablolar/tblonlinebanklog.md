@@ -1,7 +1,4 @@
----
-title: TBLONLINEBANKLOG
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblonlinebanklog/
----
+<!-- TBLONLINEBANKLOG · https://netsis.bahadirdogru.com/veritabani/tablolar/tblonlinebanklog/ -->
 
 # TBLONLINEBANKLOG
 

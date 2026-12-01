@@ -1,7 +1,4 @@
----
-title: TBLSIP12TOP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsip12top/
----
+<!-- TBLSIP12TOP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsip12top/ -->
 
 # TBLSIP12TOP
 

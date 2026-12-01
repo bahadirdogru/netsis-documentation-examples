@@ -1,7 +1,4 @@
----
-title: TBLBNKSUBESABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnksubesabit/
----
+<!-- TBLBNKSUBESABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbnksubesabit/ -->
 
 # TBLBNKSUBESABIT
 

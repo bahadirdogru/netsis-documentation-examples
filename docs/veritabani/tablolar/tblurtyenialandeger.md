@@ -1,7 +1,4 @@
----
-title: TBLURTYENIALANDEGER
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialandeger/
----
+<!-- TBLURTYENIALANDEGER · https://netsis.bahadirdogru.com/veritabani/tablolar/tblurtyenialandeger/ -->
 
 # TBLURTYENIALANDEGER
 

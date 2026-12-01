@@ -1,7 +1,4 @@
----
-title: TBLMRPSIPEKRMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipekrmas/
----
+<!-- TBLMRPSIPEKRMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipekrmas/ -->
 
 # TBLMRPSIPEKRMAS
 

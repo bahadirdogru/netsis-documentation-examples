@@ -1,7 +1,4 @@
----
-title: MÜSTAHSİL modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/mustahsil/
----
+<!-- MÜSTAHSİL modülü · https://netsis.bahadirdogru.com/veritabani/moduller/mustahsil/ -->
 
 # MÜSTAHSİL modülü tabloları
 

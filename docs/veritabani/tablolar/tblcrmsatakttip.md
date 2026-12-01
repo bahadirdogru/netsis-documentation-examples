@@ -1,7 +1,4 @@
----
-title: TBLCRMSATAKTTIP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatakttip/
----
+<!-- TBLCRMSATAKTTIP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmsatakttip/ -->
 
 # TBLCRMSATAKTTIP
 

@@ -1,7 +1,4 @@
----
-title: TBLSFATUPRM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblsfatuprm/
----
+<!-- TBLSFATUPRM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblsfatuprm/ -->
 
 # TBLSFATUPRM
 

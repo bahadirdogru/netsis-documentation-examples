@@ -1,7 +1,4 @@
----
-title: TBLCASABITEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcasabitek/
----
+<!-- TBLCASABITEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcasabitek/ -->
 
 # TBLCASABITEK
 

@@ -1,7 +1,4 @@
----
-title: TBLMALITEMP
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalitemp/
----
+<!-- TBLMALITEMP · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmalitemp/ -->
 
 # TBLMALITEMP
 

@@ -1,7 +1,4 @@
----
-title: TBLMRPMAKINE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpmakine/
----
+<!-- TBLMRPMAKINE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpmakine/ -->
 
 # TBLMRPMAKINE
 

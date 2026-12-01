@@ -1,7 +1,4 @@
----
-title: TBLIHRSIGORTATRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrsigortatra/
----
+<!-- TBLIHRSIGORTATRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblihrsigortatra/ -->
 
 # TBLIHRSIGORTATRA
 

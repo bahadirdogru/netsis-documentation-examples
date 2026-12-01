@@ -1,7 +1,4 @@
----
-title: TBLESNOZFIY
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnozfiy/
----
+<!-- TBLESNOZFIY · https://netsis.bahadirdogru.com/veritabani/tablolar/tblesnozfiy/ -->
 
 # TBLESNOZFIY
 

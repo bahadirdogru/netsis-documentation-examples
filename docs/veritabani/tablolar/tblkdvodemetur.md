@@ -1,7 +1,4 @@
----
-title: TBLKDVODEMETUR
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvodemetur/
----
+<!-- TBLKDVODEMETUR · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkdvodemetur/ -->
 
 # TBLKDVODEMETUR
 

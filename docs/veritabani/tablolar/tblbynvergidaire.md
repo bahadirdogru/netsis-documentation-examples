@@ -1,7 +1,4 @@
----
-title: TBLBYNVERGIDAIRE
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblbynvergidaire/
----
+<!-- TBLBYNVERGIDAIRE · https://netsis.bahadirdogru.com/veritabani/tablolar/tblbynvergidaire/ -->
 
 # TBLBYNVERGIDAIRE
 

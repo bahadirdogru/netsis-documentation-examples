@@ -1,7 +1,4 @@
----
-title: DIŞ TİCARET modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/dis-ticaret/
----
+<!-- DIŞ TİCARET modülü · https://netsis.bahadirdogru.com/veritabani/moduller/dis-ticaret/ -->
 
 # DIŞ TİCARET modülü tabloları
 

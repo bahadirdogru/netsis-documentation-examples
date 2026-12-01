@@ -1,7 +1,4 @@
----
-title: TBLKODTANIMTRA
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodtanimtra/
----
+<!-- TBLKODTANIMTRA · https://netsis.bahadirdogru.com/veritabani/tablolar/tblkodtanimtra/ -->
 
 # TBLKODTANIMTRA
 

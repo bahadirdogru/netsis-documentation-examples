@@ -1,7 +1,4 @@
----
-title: TBLCASABIT
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcasabit/
----
+<!-- TBLCASABIT · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcasabit/ -->
 
 # TBLCASABIT
 

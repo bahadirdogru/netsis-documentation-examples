@@ -1,7 +1,4 @@
----
-title: TBLMUHMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhmas/
----
+<!-- TBLMUHMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmuhmas/ -->
 
 # TBLMUHMAS
 

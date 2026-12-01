@@ -1,7 +1,4 @@
----
-title: TBLFARKLITESLIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblfarkliteslim/
----
+<!-- TBLFARKLITESLIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblfarkliteslim/ -->
 
 # TBLFARKLITESLIM
 

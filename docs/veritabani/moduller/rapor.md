@@ -1,7 +1,4 @@
----
-title: RAPOR modülü
-url: https://netsis.bahadirdogru.com/veritabani/moduller/rapor/
----
+<!-- RAPOR modülü · https://netsis.bahadirdogru.com/veritabani/moduller/rapor/ -->
 
 # RAPOR modülü tabloları
 

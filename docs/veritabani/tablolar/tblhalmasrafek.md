@@ -1,7 +1,4 @@
----
-title: TBLHALMASRAFEK
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhalmasrafek/
----
+<!-- TBLHALMASRAFEK · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhalmasrafek/ -->
 
 # TBLHALMASRAFEK
 

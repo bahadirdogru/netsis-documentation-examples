@@ -1,7 +1,4 @@
----
-title: Okuma SQL, yazma REST
-url: https://netsis.bahadirdogru.com/entegrasyon-deseni/
----
+<!-- Okuma SQL, yazma REST · https://netsis.bahadirdogru.com/entegrasyon-deseni/ -->
 
 # Okuma SQL, yazma REST
 

@@ -1,7 +1,4 @@
----
-title: TBLSERINUM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblserinum/
----
+<!-- TBLSERINUM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblserinum/ -->
 
 # TBLSERINUM
 

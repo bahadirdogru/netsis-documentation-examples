@@ -1,7 +1,4 @@
----
-title: TBLCRMYENIALANTABLO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialantablo/
----
+<!-- TBLCRMYENIALANTABLO · https://netsis.bahadirdogru.com/veritabani/tablolar/tblcrmyenialantablo/ -->
 
 # TBLCRMYENIALANTABLO
 

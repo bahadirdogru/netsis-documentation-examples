@@ -1,7 +1,4 @@
----
-title: TBLNPMRELDET
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmreldet/
----
+<!-- TBLNPMRELDET · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnpmreldet/ -->
 
 # TBLNPMRELDET
 

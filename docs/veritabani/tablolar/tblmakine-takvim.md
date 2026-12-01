@@ -1,7 +1,4 @@
----
-title: TBLMAKINE_TAKVIM
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakine-takvim/
----
+<!-- TBLMAKINE_TAKVIM · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakine-takvim/ -->
 
 # TBLMAKINE_TAKVIM
 

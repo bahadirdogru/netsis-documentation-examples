@@ -1,7 +1,4 @@
----
-title: TBLMAKKATSAYI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakkatsayi/
----
+<!-- TBLMAKKATSAYI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmakkatsayi/ -->
 
 # TBLMAKKATSAYI
 

@@ -1,7 +1,4 @@
----
-title: TBLDAGYUKNO
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagyukno/
----
+<!-- TBLDAGYUKNO · https://netsis.bahadirdogru.com/veritabani/tablolar/tbldagyukno/ -->
 
 # TBLDAGYUKNO
 

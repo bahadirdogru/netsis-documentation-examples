@@ -1,37 +1,13 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uçlar · Netsis Dokümantasyonu</title>
-<meta name="description" content="NetOpenX REST api/v2 uç kataloğu; modül bazında yollar, parametreler ve örnekler.">
-<link rel="canonical" href="https://netsis.bahadirdogru.com/rest/uclar/">
-<link rel="alternate" type="text/markdown" href="/rest/uclar.md" title="Markdown">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f6feb%22%2F%3E%3Cpath%20d%3D%22M9%2023V9h3l7%209V9h3v14h-3l-7-9v9z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
-<meta property="og:title" content="Uçlar">
-<meta property="og:description" content="NetOpenX REST api/v2 uç kataloğu; modül bazında yollar, parametreler ve örnekler.">
-<meta property="og:url" content="https://netsis.bahadirdogru.com/rest/uclar/">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" media="(prefers-color-scheme: light)" id="hl-light">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" id="hl-dark">
-</head>
-<body>
-<a class="skip" href="#main">İçeriğe geç</a>
-<header class="top">
-  <button class="menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="sidebar">☰</button>
-  <a class="brand" href="/"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M9 23V9h3l7 9V9h3v14h-3l-7-9v9z" fill="var(--bg)"/></svg><span>Netsis Dokümantasyonu</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="Ara: tablo, kolon, uç, nesne…  ( / )" autocomplete="off" aria-label="Ara">
-    <ul id="results" role="listbox" hidden></ul>
-  </div>
-  <button class="theme-btn" aria-label="Tema değiştir" title="Tema değiştir">◐</button>
-</header>
-<div class="layout">
-<aside id="sidebar" class="sidebar"><details class="nav-sec" open><summary>Başlangıç</summary><ul><li><a href="/">Ana sayfa</a></li><li><a href="/genel-bakis/">Genel bakış</a></li><li><a href="/entegrasyon-deseni/">Okuma SQL, yazma REST</a></li><li><a href="/llm/">LLM'ler için</a></li></ul></details><details class="nav-sec" open><summary>Veritabanı</summary><ul><li><a href="/veritabani/">Veritabanı</a></li><li><a href="/veritabani/temel-tablolar/">Temel tablolar</a></li><li><a href="/veritabani/sql-ornekleri/">SQL örnekleri</a></li><li><a href="/veritabani/finans-tablolari/">Finans tabloları</a></li><li><a href="/veritabani/cari-risk/">Cari risk</a></li><li><a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a></li><li><a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a></li><li><a href="/veritabani/ortak-kolonlar/">Ortak kolonlar</a></li><li><a href="/veritabani/veri-tipleri/">Veri tipleri</a></li><li><a href="/veritabani/tum-tablolar/">Tüm tablolar</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX (COM)</summary><ul><li><a href="/netopenx/">NetOpenX (COM)</a></li><li><a href="/netopenx/nesne-katalogu/">Nesne kataloğu</a></li><li><a href="/netopenx/baglanti/">Bağlantı ve kaynak yönetimi</a></li><li><a href="/netopenx/fatura-ve-irsaliye/">Fatura ve irsaliye</a></li><li><a href="/netopenx/belge-donusumleri/">Belge dönüşümleri</a></li><li><a href="/netopenx/depo-ve-ambar/">Depo ve ambar fişleri</a></li><li><a href="/netopenx/cari-ve-stok/">Cari ve stok</a></li><li><a href="/netopenx/e-belge/">E-belge</a></li><li><a href="/netopenx/netrs-ve-transaction/">NetRS ve transaction</a></li><li><a href="/netopenx/diger-islemler/">Diğer işlemler</a></li><li><a href="/netopenx/enumlar/">Enum'lar</a></li><li><a href="/netopenx/hatalar/">Hatalar ve sorun giderme</a></li></ul></details><details class="nav-sec" open><summary>NetOpenX REST</summary><ul><li><a href="/rest/">NetOpenX REST</a></li><li><a href="/rest/kurulum/">Kurulum</a></li><li><a href="/rest/kimlik-dogrulama/">Kimlik doğrulama</a></li><li><a href="/rest/sorgulama/">Sorgulama</a></li><li><a href="/rest/uclar/" aria-current="page">Uçlar</a></li><li><a href="/rest/istemci-kutuphanesi/">İstemci kütüphanesi</a></li><li><a href="/rest/json-ornekleri/">JSON örnekleri</a></li><li><a href="/rest/canli-denemeler/">Canlı denemeler</a></li><li><a href="/rest/siparis-islemleri/">Sipariş hesaplama ve değiştirme</a></li><li><a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum'lar</a></li><li><a href="/rest/transaction-ve-hatalar/">Transaction ve hatalar</a></li><li><a href="/rest/guvenlik/">Güvenlik</a></li><li><a href="/rest/bilinen-sorunlar/">Bilinen sorunlar ve açık sorular</a></li></ul></details><details class="nav-sec" open><summary>Sürümler</summary><ul><li><a href="/surumler/">Sürümler ve indirme</a></li><li><a href="/surumler/tum-surumler/">Tüm sürümler</a></li><li><a href="/surumler/yama-icerikleri/">Yama içerikleri</a></li></ul></details><details class="nav-sec" open><summary>Logo araçları</summary><ul><li><a href="/logo-araclari/">Logo e-devlet araçları</a></li><li><a href="/logo-araclari/e-belge-kodlari/">E-belge kod listeleri</a></li></ul></details><details class="nav-sec" open><summary>Ek</summary><ul><li><a href="/kaynaklar/">Kaynaklar</a></li></ul></details><details class="nav-sec"><summary>Veritabanı modülleri</summary><ul><li><a href="/veritabani/moduller/genel/">GENEL modülü</a></li><li><a href="/veritabani/moduller/cari/">CARİ modülü</a></li><li><a href="/veritabani/moduller/stok/">STOK modülü</a></li><li><a href="/veritabani/moduller/fatura/">FATURA modülü</a></li><li><a href="/veritabani/moduller/banka/">BANKA modülü</a></li><li><a href="/veritabani/moduller/kasa/">KASA modülü</a></li><li><a href="/veritabani/moduller/muhasebe/">MUHASEBE modülü</a></li><li><a href="/veritabani/moduller/senet-cek/">SENET-ÇEK modülü</a></li><li><a href="/veritabani/moduller/entegrasyon/">ENTEGRASYON modülü</a></li><li><a href="/veritabani/moduller/uretim/">ÜRETİM modülü</a></li><li><a href="/veritabani/moduller/talep-teklif/">TALEP-TEKLİF modülü</a></li><li><a href="/veritabani/moduller/dizayn/">DİZAYN modülü</a></li><li><a href="/veritabani/moduller/dekont/">DEKONT modülü</a></li><li><a href="/veritabani/moduller/rapor/">RAPOR modülü</a></li><li><a href="/veritabani/moduller/yardimci-programlar/">YARDIMCI PROGRAMLAR modülü</a></li><li><a href="/veritabani/moduller/pos/">POS modülü</a></li><li><a href="/veritabani/moduller/log/">LOG modülü</a></li><li><a href="/veritabani/moduller/kullanici-islemleri/">KULLANICI İŞLEMLERİ modülü</a></li><li><a href="/veritabani/moduller/crm/">CRM modülü</a></li><li><a href="/veritabani/moduller/mrp/">MRP modülü</a></li><li><a href="/veritabani/moduller/kalite-kontrol/">KALİTE KONTROL modülü</a></li><li><a href="/veritabani/moduller/mustahsil/">MÜSTAHSİL modülü</a></li><li><a href="/veritabani/moduller/kantar/">KANTAR modülü</a></li><li><a href="/veritabani/moduller/uretim-akis-kontrol/">ÜRETİM AKIŞ KONTROL modülü</a></li><li><a href="/veritabani/moduller/is-akis-yonetimi/">İŞ AKIŞ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dinamik-depo/">DİNAMİK DEPO modülü</a></li><li><a href="/veritabani/moduller/dagitim/">DAĞITIM modülü</a></li><li><a href="/veritabani/moduller/makina-bakim/">MAKİNA BAKIM modülü</a></li><li><a href="/veritabani/moduller/maliyet-muhasebesi/">MALİYET MUHASEBESİ modülü</a></li><li><a href="/veritabani/moduller/doviz/">DÖVİZ modülü</a></li><li><a href="/veritabani/moduller/netsis-surec-yonetimi/">NETSİS SÜREÇ YÖNETİMİ modülü</a></li><li><a href="/veritabani/moduller/dis-ticaret/">DIŞ TİCARET modülü</a></li></ul></details></aside>
-<main id="main" class="content">
+---
+layout: "docs"
+raw: true
+title: "Uçlar"
+description: "NetOpenX REST api/v2 uç kataloğu; modül bazında yollar, parametreler ve örnekler."
+markdown_url: "/rest/uclar.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/uclar.md"
+---
 <nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/rest/">NetOpenX REST</a></nav>
-<article>
+<article class="prose">
 <h1 id="uc-katalogu"><a class="anchor" href="#uc-katalogu" aria-hidden="true">#</a>Uç kataloğu</h1>
 <p>Tüm yollar <code>http://&lt;sunucu&gt;:&lt;port&gt;/</code> köküne görelidir ve <code>Authorization: Bearer &lt;token&gt;</code> ister (aksi belirtilmedikçe). Liste uçları <a href="/rest/sorgulama/">sorgu parametrelerini</a> kabul eder. Her kaynak için ayrıca <code>GET api/v2/definitions/&lt;Kaynak&gt;</code> ve <code>GET api/v2/services/&lt;Kaynak&gt;</code> şema uçları vardır.</p>
 <p>İstek gövdeleri: <a href="/rest/json-ornekleri/">JSON örnekleri</a>. Bileşik <code>{id}</code> biçimleri: <a href="/rest/kimlikler-ve-enumlar/">Kimlikler ve enum&#39;lar</a>.</p>
@@ -110,24 +86,23 @@
 <blockquote>
 <p><code>Kolon uyuşmazlığı … NetOpenX arabiriminde tanımlı değil</code> hatası servisin <code>NetOpenX50.dll</code> dosyasının veritabanından eski olduğunu gösterir ve yarım cari kaydı bırakır (<a href="/rest/canli-denemeler/#cari">Canlı denemeler</a>). Liste için <code>ARPs/PrimInfo</code> kullanın: <code>GET ARPs</code>, <code>fields</code> verilse de <code>CariEkBilgi</code>&#39;yi döndürür.</p>
 </blockquote>
-<pre><code class="language-csharp">var m = new ARPsManager(oAuth2);
-var yeni = m.PostInternal(new ARPs
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> m = <span class="hljs-keyword">new</span> ARPsManager(oAuth2);
+<span class="hljs-keyword">var</span> yeni = m.PostInternal(<span class="hljs-keyword">new</span> ARPs
 {
-    CariTemelBilgi = new ARPsPrimInfo { CARI_KOD = &quot;J0001&quot;, CARI_ISIM = &quot;Rest Cari&quot;, CARI_TIP = &quot;S&quot;, Sube_Kodu = 0,
-                                        CARI_ADRES = &quot;İzmir&quot;, CARI_IL = &quot;İzmir&quot;, CARI_ILCE = &quot;Konak&quot;, CARI_TEL = &quot;2320000000&quot; },
-    CariEkBilgi    = new ARPsSuppInfo { CARI_KOD = &quot;J0001&quot;, TcKimlikNo = &quot;11111111111&quot; }
+    CariTemelBilgi = <span class="hljs-keyword">new</span> ARPsPrimInfo { CARI_KOD = <span class="hljs-string">&quot;J0001&quot;</span>, CARI_ISIM = <span class="hljs-string">&quot;Rest Cari&quot;</span>, CARI_TIP = <span class="hljs-string">&quot;S&quot;</span>, Sube_Kodu = <span class="hljs-number">0</span>,
+                                        CARI_ADRES = <span class="hljs-string">&quot;İzmir&quot;</span>, CARI_IL = <span class="hljs-string">&quot;İzmir&quot;</span>, CARI_ILCE = <span class="hljs-string">&quot;Konak&quot;</span>, CARI_TEL = <span class="hljs-string">&quot;2320000000&quot;</span> },
+    CariEkBilgi    = <span class="hljs-keyword">new</span> ARPsSuppInfo { CARI_KOD = <span class="hljs-string">&quot;J0001&quot;</span>, TcKimlikNo = <span class="hljs-string">&quot;11111111111&quot;</span> }
 });
-if (!yeni.IsSuccessful) throw new Exception(yeni.ErrorDesc);
+<span class="hljs-keyword">if</span> (!yeni.IsSuccessful) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> Exception(yeni.ErrorDesc);
 
-// Güncelleme: yalnızca değişen alanlar
-m.PutInternal(&quot;J0001&quot;, new ARPs { CariTemelBilgi = new ARPsPrimInfo { CARI_KOD = &quot;J0001&quot;, CARI_ILCE = &quot;Karşıyaka&quot; } });
+<span class="hljs-comment">// Güncelleme: yalnızca değişen alanlar</span>
+m.PutInternal(<span class="hljs-string">&quot;J0001&quot;</span>, <span class="hljs-keyword">new</span> ARPs { CariTemelBilgi = <span class="hljs-keyword">new</span> ARPsPrimInfo { CARI_KOD = <span class="hljs-string">&quot;J0001&quot;</span>, CARI_ILCE = <span class="hljs-string">&quot;Karşıyaka&quot;</span> } });
 
-// Cari hareket
-new ARPTransactionsManager(oAuth2).PostInternal(new ARPTransactions
+<span class="hljs-comment">// Cari hareket</span>
+<span class="hljs-keyword">new</span> ARPTransactionsManager(oAuth2).PostInternal(<span class="hljs-keyword">new</span> ARPTransactions
 {
-    CARI_KOD = &quot;J0001&quot;, Tarih = DateTime.Today, Hka = &quot;A&quot;, Aciklama = &quot;rest&quot;, SonKayitNoAl = true
-});
-</code></pre>
+    CARI_KOD = <span class="hljs-string">&quot;J0001&quot;</span>, Tarih = DateTime.Today, Hka = <span class="hljs-string">&quot;A&quot;</span>, Aciklama = <span class="hljs-string">&quot;rest&quot;</span>, SonKayitNoAl = <span class="hljs-literal">true</span>
+});</code></pre>
 <h2 id="stok-items-ve-stok-hareketi-itemtransactions"><a class="anchor" href="#stok-items-ve-stok-hareketi-itemtransactions" aria-hidden="true">#</a>Stok (Items) ve stok hareketi (ItemTransactions)</h2>
 <p>Tablolar: <a class="tbl" href="/veritabani/tablolar/tblstsabit/"><code>TBLSTSABIT</code></a>, <a class="tbl" href="/veritabani/tablolar/tblstsabitek/"><code>TBLSTSABITEK</code></a>, <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a>.</p>
 <div class="table-wrap"><table>
@@ -313,21 +288,20 @@ new ARPTransactionsManager(oAuth2).PostInternal(new ARPTransactions
 <p>Sipariş, fatura ve dönüşümlerde gereken alanlar: <a href="/rest/canli-denemeler/">Canlı denemeler</a>. <code>KosulluHesapla</code> varsayılanı <code>true</code>, <code>RiskKontrol</code> varsayılanı açıktır; açıkça gönderin. <code>ReadAndSave</code> ve <code>FaturaTip: 4</code> denemede zaman aşımına düştü.</p>
 </blockquote>
 <p>Gövde yapısı: üst düzeyde <code>FaturaTip</code>, <code>Seri</code>, hesaplama bayrakları, <code>FatUst</code> (başlık), <code>Kalems</code> (satırlar). Alan listesi ve örnek: <a href="/rest/json-ornekleri/#fatura">JSON örnekleri</a>. Dönüşüm uçlarının gövdesi <code>{ ItemSlip, DocumentType, DocumentNumber, CustomerCode }</code> biçimindedir; <code>ItemSlip</code> hedef belgenin başlığını ve bayraklarını taşır.</p>
-<pre><code class="language-csharp">var m = new ItemSlipsManager(oAuth2);
-var fatura = new ItemSlips
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> m = <span class="hljs-keyword">new</span> ItemSlipsManager(oAuth2);
+<span class="hljs-keyword">var</span> fatura = <span class="hljs-keyword">new</span> ItemSlips
 {
     FaturaTip = JTFaturaTip.ftSFat,
-    KayitliNumaraOtomatikGuncellensin = true,
-    FatUst = new ItemSlipsHeader { Tip = JTFaturaTip.ftSFat, CariKod = &quot;120-01-001&quot;, Tarih = DateTime.Today,
-                                   TIPI = JTFaturaTipi.ft_Acik, KDV_DAHILMI = false },
-    Kalems = new List&lt;ItemSlipLines&gt; {
-        new ItemSlipLines { StokKodu = &quot;STK001&quot;, STra_GCMIK = 3, STra_BF = 100, STra_NF = 100, DEPO_KODU = 1, STra_KDV = 20 }
+    KayitliNumaraOtomatikGuncellensin = <span class="hljs-literal">true</span>,
+    FatUst = <span class="hljs-keyword">new</span> ItemSlipsHeader { Tip = JTFaturaTip.ftSFat, CariKod = <span class="hljs-string">&quot;120-01-001&quot;</span>, Tarih = DateTime.Today,
+                                   TIPI = JTFaturaTipi.ft_Acik, KDV_DAHILMI = <span class="hljs-literal">false</span> },
+    Kalems = <span class="hljs-keyword">new</span> List&lt;ItemSlipLines&gt; {
+        <span class="hljs-keyword">new</span> ItemSlipLines { StokKodu = <span class="hljs-string">&quot;STK001&quot;</span>, STra_GCMIK = <span class="hljs-number">3</span>, STra_BF = <span class="hljs-number">100</span>, STra_NF = <span class="hljs-number">100</span>, DEPO_KODU = <span class="hljs-number">1</span>, STra_KDV = <span class="hljs-number">20</span> }
     }
 };
-var hesap = m.Calculate(fatura);        // önce kontrol (kayıt yok)
-var kayit = m.PostInternal(fatura);     // kaydet
-string no = kayit.Data.FatUst.FATIRS_NO;
-</code></pre>
+<span class="hljs-keyword">var</span> hesap = m.Calculate(fatura);        <span class="hljs-comment">// önce kontrol (kayıt yok)</span>
+<span class="hljs-keyword">var</span> kayit = m.PostInternal(fatura);     <span class="hljs-comment">// kaydet</span>
+<span class="hljs-built_in">string</span> no = kayit.Data.FatUst.FATIRS_NO;</code></pre>
 <h2 id="toplu-faturalama-batchinvoicing"><a class="anchor" href="#toplu-faturalama-batchinvoicing" aria-hidden="true">#</a>Toplu faturalama (BatchInvoicing)</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -436,20 +410,19 @@ string no = kayit.Data.FatUst.FATIRS_NO;
 <td>Parametreyle sil</td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-csharp">var bordro = new CheckAndPNotesMain
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> bordro = <span class="hljs-keyword">new</span> CheckAndPNotesMain
 {
     Tip = JTCekSenType.csMCEK,
     CekSenEvrakKaydetmeTip = JTCekSenetEvrakKaydetmeTipi.ektCekSenAlma,
-    OtoNumaraGetir = true,
-    Evraklar = new List&lt;CheckAndPNotes&gt; {
-        new CheckAndPNotes { CEKSERI = &quot;H&quot;, SC_GIRTRH = DateTime.Today, SC_VERENK = &quot;120-01-001&quot;,
-                             AS_C = &quot;A&quot;, SC_YERI = &quot;P&quot;, VADETRH = DateTime.Today.AddMonths(1),
-                             SC_ODETRH = DateTime.Today.AddMonths(1), Tutar = 500 }
+    OtoNumaraGetir = <span class="hljs-literal">true</span>,
+    Evraklar = <span class="hljs-keyword">new</span> List&lt;CheckAndPNotes&gt; {
+        <span class="hljs-keyword">new</span> CheckAndPNotes { CEKSERI = <span class="hljs-string">&quot;H&quot;</span>, SC_GIRTRH = DateTime.Today, SC_VERENK = <span class="hljs-string">&quot;120-01-001&quot;</span>,
+                             AS_C = <span class="hljs-string">&quot;A&quot;</span>, SC_YERI = <span class="hljs-string">&quot;P&quot;</span>, VADETRH = DateTime.Today.AddMonths(<span class="hljs-number">1</span>),
+                             SC_ODETRH = DateTime.Today.AddMonths(<span class="hljs-number">1</span>), Tutar = <span class="hljs-number">500</span> }
     }
 };
-var r = new CheckAndPNotesMainManager(oAuth2).PostInternal(bordro);
-var bordroNo = r.Data.BordroNo;
-</code></pre>
+<span class="hljs-keyword">var</span> r = <span class="hljs-keyword">new</span> CheckAndPNotesMainManager(oAuth2).PostInternal(bordro);
+<span class="hljs-keyword">var</span> bordroNo = r.Data.BordroNo;</code></pre>
 <p><code>AS_C</code> = <code>A</code> (asıl borçlu; tabloda <code>C</code> ciranta da görülür), <code>SC_YERI</code> = <code>P</code> (portföy) örneklerden alınmıştır; diğer değerler belgelenmemiştir. <code>Plasiyer_Kodu</code> zorunludur (<code>Hata 203 Plasiyer Kodu boş geçilemez</code>).</p>
 <blockquote>
 <p>Denemede <code>Tip</code> ve <code>CekSenEvrakKaydetmeTip</code> hem sayıyla hem adla (<code>csMCEK</code>, <code>ektCekSenAlma</code>) çalıştı. Gövdedeki <code>SC_NO</code> ve <code>BordroNo</code> yok sayılıp numarayı sunucu verdi; <code>SC_SONDUR</code> tabloya <code>B</code> yazıldı; <a class="tbl" href="/veritabani/tablolar/tblcahar/"><code>TBLCAHAR</code></a>&#39;a <code>HAREKET_TURU = &#39;G&#39;</code> cari hareket oluştu. Bordro REST ile silinemedi; <code>?docType=</code> listesi <code>Data: [null]</code> döndü, listeyi tablodan okuyun (<a href="/rest/canli-denemeler/#cek">Canlı denemeler</a>).</p>
@@ -527,15 +500,14 @@ var bordroNo = r.Data.BordroNo;
 <td>Parametreyle sil</td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-csharp">var mr = new MixedReceiptsMain
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> mr = <span class="hljs-keyword">new</span> MixedReceiptsMain
 {
-    IslemTarihi = DateTime.Today, KasaKod = &quot;01&quot;, BelgeNo = &quot;56565656&quot;, CariKod = &quot;120-01-001&quot;, DOVTIP = 0,
-    Tahsilats = new List&lt;MixedReceipts&gt; {
-        new MixedReceipts { Aciklama = &quot;nakit&quot;, SozKodu = &quot;NAKIT&quot;, Tutar = 150, TaksitSay = 0 }
+    IslemTarihi = DateTime.Today, KasaKod = <span class="hljs-string">&quot;01&quot;</span>, BelgeNo = <span class="hljs-string">&quot;56565656&quot;</span>, CariKod = <span class="hljs-string">&quot;120-01-001&quot;</span>, DOVTIP = <span class="hljs-number">0</span>,
+    Tahsilats = <span class="hljs-keyword">new</span> List&lt;MixedReceipts&gt; {
+        <span class="hljs-keyword">new</span> MixedReceipts { Aciklama = <span class="hljs-string">&quot;nakit&quot;</span>, SozKodu = <span class="hljs-string">&quot;NAKIT&quot;</span>, Tutar = <span class="hljs-number">150</span>, TaksitSay = <span class="hljs-number">0</span> }
     }
 };
-new MixedReceiptsMainManager(oAuth2).PostInternal(mr);
-</code></pre>
+<span class="hljs-keyword">new</span> MixedReceiptsMainManager(oAuth2).PostInternal(mr);</code></pre>
 <p><code>SozKodu</code> hazır bir değer değildir, <a class="tbl" href="/veritabani/tablolar/tblkrtsozmas/"><code>TBLKRTSOZMAS</code></a>&#39;taki tanıma bağlı görünür; tablo boşken <code>Sözleşme kodu bulunamadı</code> döner.</p>
 <h2 id="doviz-ve-kur-forexs-exrates"><a class="anchor" href="#doviz-ve-kur-forexs-exrates" aria-hidden="true">#</a>Döviz ve kur (ForExs, ExRates)</h2>
 <div class="table-wrap"><table>
@@ -619,13 +591,12 @@ new MixedReceiptsMainManager(oAuth2).PostInternal(mr);
 <td><code>DekontBasimDizaynNo</code></td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-csharp">var pdf = new PrintManager(oAuth2).ItemSlipsPrinting(new ItemSlipsPrintParam
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> pdf = <span class="hljs-keyword">new</span> PrintManager(oAuth2).ItemSlipsPrinting(<span class="hljs-keyword">new</span> ItemSlipsPrintParam
 {
-    CustomerCode = &quot;120-01-001&quot;, DesignNumber = 1005,
-    DocumentNumber = &quot;ABC2024000000123&quot;, DocumentType = JTFaturaTip.ftSFat
+    CustomerCode = <span class="hljs-string">&quot;120-01-001&quot;</span>, DesignNumber = <span class="hljs-number">1005</span>,
+    DocumentNumber = <span class="hljs-string">&quot;ABC2024000000123&quot;</span>, DocumentType = JTFaturaTip.ftSFat
 });
-File.WriteAllBytes(@&quot;C:\Temp\fatura.pdf&quot;, pdf.Data);
-</code></pre>
+File.WriteAllBytes(<span class="hljs-string">@&quot;C:\Temp\fatura.pdf&quot;</span>, pdf.Data);</code></pre>
 <p>Sunucuda varsayılan yazıcı yoksa basım uçları <code>There is no default printer currently selected</code> döner; servis hesabına yazıcı tanımlamanın çözüp çözmediği doğrulanmadı. HTML için <code>ItemSlips/Html</code> çalışır.</p>
 <p>Barkod basımı için <code>PrintManager.ItemSlipsItemsBatchBarcodePrinting</code> ve <code>ItemSlipsItemBarcodePrinting</code> vardır (<a href="/rest/istemci-kutuphanesi/">istemci kütüphanesi</a>).</p>
 <h2 id="e-belge-edocument"><a class="anchor" href="#e-belge-edocument" aria-hidden="true">#</a>E-belge (EDocument)</h2>
@@ -669,18 +640,17 @@ File.WriteAllBytes(@&quot;C:\Temp\fatura.pdf&quot;, pdf.Data);
 <td>Yeni dinamik depo (hücre) fişi</td>
 </tr>
 </tbody></table></div>
-<pre><code class="language-csharp">var dyn = new DynamicWarehsSlips
+<pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> dyn = <span class="hljs-keyword">new</span> DynamicWarehsSlips
 {
     HareketTipi = JTDepoIslemTipi.ditYerlestirme,
     BelgeTipi = JTDepoBelgeTipi.dbtAlisFaturasi,
-    BelgeNumarasi = &quot;A00000000000001&quot;, CariKodu = &quot;320-01-001&quot;,
-    Harekets = new List&lt;DynWarehsSlipLines&gt; {
-        new DynWarehsSlipLines { HucreHareketKalems = new List&lt;DynWarehsSlipCellLines&gt; {
-            new DynWarehsSlipCellLines { HucreKodu = &quot;H1&quot;, NetMiktar = 5, HareketTipi = JTDepoHareketTipi.dhtNormal, StokKodu = &quot;001&quot; } } }
+    BelgeNumarasi = <span class="hljs-string">&quot;A00000000000001&quot;</span>, CariKodu = <span class="hljs-string">&quot;320-01-001&quot;</span>,
+    Harekets = <span class="hljs-keyword">new</span> List&lt;DynWarehsSlipLines&gt; {
+        <span class="hljs-keyword">new</span> DynWarehsSlipLines { HucreHareketKalems = <span class="hljs-keyword">new</span> List&lt;DynWarehsSlipCellLines&gt; {
+            <span class="hljs-keyword">new</span> DynWarehsSlipCellLines { HucreKodu = <span class="hljs-string">&quot;H1&quot;</span>, NetMiktar = <span class="hljs-number">5</span>, HareketTipi = JTDepoHareketTipi.dhtNormal, StokKodu = <span class="hljs-string">&quot;001&quot;</span> } } }
     }
 };
-new DynamicWarehsSlipsManager(oAuth2).PostInternal(dyn);
-</code></pre>
+<span class="hljs-keyword">new</span> DynamicWarehsSlipsManager(oAuth2).PostInternal(dyn);</code></pre>
 <h2 id="uretim"><a class="anchor" href="#uretim" aria-hidden="true">#</a>Üretim</h2>
 <h3 id="serbest-uretim-susk-finishedgoodsreceiptwchanges"><a class="anchor" href="#serbest-uretim-susk-finishedgoodsreceiptwchanges" aria-hidden="true">#</a>Serbest üretim / SUSK (FinishedGoodsReceiptWChanges)</h3>
 <div class="table-wrap"><table>
@@ -915,14 +885,4 @@ new DynamicWarehsSlipsManager(oAuth2).PostInternal(dyn);
 </tr>
 </tbody></table></div>
 <p><code>services/describe</code> tüm uçları listelemez; <code>services/&lt;Kaynak&gt;</code> ve <code>helpinfo?apiId=POST-api-v2-ItemSlips-ReadAndSave</code> biçimi daha güvenilirdir. Servis sağlığı için <code>HealthCheck</code> kullanın: kernel takıldığında <code>public/Ping</code> yanıt vermeye devam edebilir.</p>
-
 </article>
-<footer class="page-foot"><a href="https://bahadirdogru.com/">bahadirdogru.com</a> · <a href="https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/uclar.md">GitHub'da düzenle</a> · <a href="/rest/uclar.md">Markdown</a> · <a href="/llms.txt">llms.txt</a></footer>
-</main>
-<nav class="toc" aria-label="Bu sayfada"><div class="toc-title">Bu sayfada</div><ul><li class="l2"><a href="#cari-arps-ve-cari-hareket-arptransactions">Cari (ARPs) ve cari hareket (ARPTransactions)</a></li><li class="l2"><a href="#stok-items-ve-stok-hareketi-itemtransactions">Stok (Items) ve stok hareketi (ItemTransactions)</a></li><li class="l2"><a href="#fatura-irsaliye-ve-siparis-itemslips">Fatura, irsaliye ve sipariş (ItemSlips)</a></li><li class="l2"><a href="#toplu-faturalama-batchinvoicing">Toplu faturalama (BatchInvoicing)</a></li><li class="l2"><a href="#muhasebe-fisi-glslips-ve-hesap-plani-glaccounts">Muhasebe fişi (GLSlips) ve hesap planı (GLAccounts)</a></li><li class="l2"><a href="#cek-ve-senet-checkandpnotesmain">Çek ve senet (CheckAndPNotesMain)</a></li><li class="l2"><a href="#kasa-safedeposits">Kasa (SafeDeposits)</a></li><li class="l2"><a href="#hizli-tahsilat-mixedreceiptsmain">Hızlı tahsilat (MixedReceiptsMain)</a></li><li class="l2"><a href="#doviz-ve-kur-forexs-exrates">Döviz ve kur (ForExs, ExRates)</a></li><li class="l2"><a href="#basim-print">Basım (Print)</a></li><li class="l2"><a href="#e-belge-edocument">E-belge (EDocument)</a></li><li class="l2"><a href="#dinamik-depo-dynamicwarehsslips">Dinamik depo (DynamicWarehsSlips)</a></li><li class="l2"><a href="#uretim">Üretim</a></li><li class="l3"><a href="#serbest-uretim-susk-finishedgoodsreceiptwchanges">Serbest üretim / SUSK (FinishedGoodsReceiptWChanges)</a></li><li class="l3"><a href="#is-emri-recete-mrp">İş emri, reçete, MRP</a></li><li class="l2"><a href="#siparis-makbuz-ve-diger-belgeler">Sipariş, makbuz ve diğer belgeler</a></li><li class="l2"><a href="#sorgu-queries">Sorgu (Queries)</a></li><li class="l2"><a href="#sistem-uclari">Sistem uçları</a></li></ul></nav>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
-<script src="/assets/site.js"></script>
-</body>
-</html>

@@ -1,7 +1,4 @@
----
-title: TBLNETSISLOG_MAPPING
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblnetsislog-mapping/
----
+<!-- TBLNETSISLOG_MAPPING · https://netsis.bahadirdogru.com/veritabani/tablolar/tblnetsislog-mapping/ -->
 
 # TBLNETSISLOG_MAPPING
 

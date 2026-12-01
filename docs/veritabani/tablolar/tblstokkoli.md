@@ -1,7 +1,4 @@
----
-title: TBLSTOKKOLI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkoli/
----
+<!-- TBLSTOKKOLI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblstokkoli/ -->
 
 # TBLSTOKKOLI
 

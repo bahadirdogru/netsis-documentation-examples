@@ -1,7 +1,4 @@
----
-title: TBLHIZMETMALIYETMAS
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetmas/
----
+<!-- TBLHIZMETMALIYETMAS · https://netsis.bahadirdogru.com/veritabani/tablolar/tblhizmetmaliyetmas/ -->
 
 # TBLHIZMETMALIYETMAS
 

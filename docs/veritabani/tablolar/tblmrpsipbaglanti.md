@@ -1,7 +1,4 @@
----
-title: TBLMRPSIPBAGLANTI
-url: https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipbaglanti/
----
+<!-- TBLMRPSIPBAGLANTI · https://netsis.bahadirdogru.com/veritabani/tablolar/tblmrpsipbaglanti/ -->
 
 # TBLMRPSIPBAGLANTI
 
