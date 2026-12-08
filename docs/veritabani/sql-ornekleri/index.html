@@ -134,6 +134,21 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <span class="hljs-keyword">FROM</span> TBLFATUIRS f
 <span class="hljs-keyword">JOIN</span> TBLFATUEK e <span class="hljs-keyword">ON</span> e.FKOD <span class="hljs-operator">=</span> f.FTIRSIP <span class="hljs-keyword">AND</span> e.FATIRSNO <span class="hljs-operator">=</span> f.FATIRS_NO <span class="hljs-keyword">AND</span> e.CKOD <span class="hljs-operator">=</span> f.CARI_KODU <span class="hljs-keyword">AND</span> e.SUBE_KODU <span class="hljs-operator">=</span> f.SUBE_KODU
 <span class="hljs-keyword">WHERE</span> f.FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> f.FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2024000000123&#x27;</span>;</code></pre>
+<p><strong>Alanların ekrandaki adları.</strong> Netsis ekranındaki «Ek Sahalar» etiketleri şirket veritabanındaki parametre tablolarındadır: satış belgelerinde <a class="tbl" href="/veritabani/tablolar/tblsfatuprm/"><code>TBLSFATUPRM</code></a>, alış belgelerinde <a class="tbl" href="/veritabani/tablolar/tblafatuprm/"><code>TBLAFATUPRM</code></a>. <code>ACIKLAR1</code> … <code>ACIKLAR16</code> sırasıyla <code>TBLFATUEK.ACIK1</code> … <code>ACIK16</code> (REST&#39;te <code>EKACK1</code> … <code>EKACK16</code>) alanlarının adıdır. Şema açıklaması satış tablosunda <code>ACIKLAR15</code> ve <code>ACIKLAR16</code> için «yedek saha» der; gözlenen şirketlerde bu ikisi de ad taşıyordu.</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> v.SIRA, v.ALAN
+<span class="hljs-keyword">FROM</span> (<span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">1</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> TBLSFATUPRM <span class="hljs-keyword">WITH</span> (NOLOCK)) p      <span class="hljs-comment">-- alış belgesinde TBLAFATUPRM</span>
+<span class="hljs-keyword">CROSS</span> APPLY (<span class="hljs-keyword">VALUES</span>
+  (<span class="hljs-number">1</span>, p.ACIKLAR1),   (<span class="hljs-number">2</span>, p.ACIKLAR2),   (<span class="hljs-number">3</span>, p.ACIKLAR3),   (<span class="hljs-number">4</span>, p.ACIKLAR4),
+  (<span class="hljs-number">5</span>, p.ACIKLAR5),   (<span class="hljs-number">6</span>, p.ACIKLAR6),   (<span class="hljs-number">7</span>, p.ACIKLAR7),   (<span class="hljs-number">8</span>, p.ACIKLAR8),
+  (<span class="hljs-number">9</span>, p.ACIKLAR9),   (<span class="hljs-number">10</span>, p.ACIKLAR10), (<span class="hljs-number">11</span>, p.ACIKLAR11), (<span class="hljs-number">12</span>, p.ACIKLAR12),
+  (<span class="hljs-number">13</span>, p.ACIKLAR13), (<span class="hljs-number">14</span>, p.ACIKLAR14), (<span class="hljs-number">15</span>, p.ACIKLAR15), (<span class="hljs-number">16</span>, p.ACIKLAR16)
+) v(SIRA, ALAN)
+<span class="hljs-keyword">WHERE</span> LTRIM(RTRIM(ISNULL(v.ALAN, <span class="hljs-string">&#x27;&#x27;</span>))) <span class="hljs-operator">&lt;&gt;</span> <span class="hljs-string">&#x27;&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> v.SIRA;</code></pre>
+<ul>
+<li>Adlar şirketten şirkete değişir; aynı numaralı alan başka şirkette başka anlam taşıyabilir. Adı sabit yazmayın, belgenin kendi veritabanından okuyun.</li>
+<li>Sorgu tek parametre satırı varsayar. Şube başına ayrı satır tutulan kurulum doğrulanmadı; tabloda birden çok satır varsa <code>SUBE_KODU</code> ile süzün.</li>
+</ul>
 <h3 id="faturanin-gib-numarasi"><a class="anchor" href="#faturanin-gib-numarasi" aria-hidden="true">#</a>Faturanın GİB numarası</h3>
 <pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> GIB_FATIRS_NO <span class="hljs-keyword">FROM</span> TBLFATUIRS
 <span class="hljs-keyword">WHERE</span> FATIRS_NO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2024000000123&#x27;</span> <span class="hljs-keyword">AND</span> CARI_KODU <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>;</code></pre>
