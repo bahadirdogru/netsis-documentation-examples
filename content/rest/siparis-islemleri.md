@@ -26,6 +26,21 @@ Koşulu kendiniz çözmeye çalışmayın; `Calculate`'e sorun. Tablo yapısı b
 
 `KosulluHesapla`, `FiyatSistemineGoreHesapla` ve `StokKartinaGoreHesapla` açıkken Netsis, kaydedilen her siparişin satırlarını yeniden fiyatlar. Fiyatları tam olarak verildiği gibi yazmak için üçünü de `false` gönderin ve her satırı açıkça doldurun.
 
+### KDV dahil ve toplamlar
+
+Aynı satırlar `Calculate` ile `FatUst.KDV_DAHILMI` `false` ve `true` verilerek karşılaştırıldı (KDV'li ve KDV'siz birer satır, satır iskontolu satış siparişi):
+
+| | `KDV_DAHILMI: false` | `KDV_DAHILMI: true` |
+|---|---|---|
+| `STra_BF` | KDV hariç fiyat | KDV dahil fiyat |
+| `KDV` | net tutarın üstüne eklenir | net tutarın içinden ayrılır |
+| `BRUTTUTAR` | satırların brüt toplamı | satırların brüt toplamı − `KDV` |
+| `GENELTOPLAM` | net toplam + `KDV` | satırların net toplamı |
+
+- İki durumda da `GENELTOPLAM = BRUTTUTAR − SAT_ISKT + KDV` tuttu ve `GENELTOPLAM` KDV'yi içerdi. KDV hariç toplam ikisinde de `GENELTOPLAM − KDV`'dir.
+- Genel (belge altı) iskonto, mal fazlası ve yuvarlama içeren belgeler bu denemede yoktu.
+- KDV hariç tutar bildiren bir karşı sistemle (ör. pazaryeri siparişi) karşılaştırırken `GENELTOPLAM`'ı değil bu farkı kullanın.
+
 ## Risk reddi
 
 `RiskKontrol: true` iken carinin riskini aşan sipariş `POST ItemSlips` sırasında şu hatayla reddedildi (kod 700):
