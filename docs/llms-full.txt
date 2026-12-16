@@ -3953,7 +3953,7 @@ Sürümler: ilk tur 9.0.71 ile yapıldı. `NetOpenX50.dll` güncellenince servis
 | `SiparisToIrsFat`, `IrsToFat` | Onaylı siparişte çalışıyor | Hedef `FATIRS_NO` zorunlu |
 | Sipariş onayı | REST ile yapılamadı | Yeni sipariş `TIPI = 3` kalıyor |
 | Ambar fişleri, `ftLokalDepo` | Yazma ve silme çalışıyor | Ambarda `CariKod` çıkış yeridir |
-| Stok kartı | `POST`, `GET`, `PUT`, `DELETE` | `Payda_1`, `Payda2` zorunlu; kısmi `PUT` diğer alanları koruyor, `Muh_DetayKodu` tabloya yazılıyor |
+| Stok kartı | `POST`, `GET`, `PUT`, `DELETE` | `Payda_1`, `Payda2` zorunlu; kısmi `PUT` diğer alanları koruyor, `Muh_DetayKodu` tabloya yazılıyor; `En`/`Boy`/`Genislik`/`Birim_Agirlik` ve `Kull1S`/`Kull3S`/`Kull1N..3N` yazılıyor ([ayrıntı](#cari-hareket-ve-kartlar)) |
 | Stok hareketi | `POST`, `DELETE` | `SonKayitNoAl: true` ile kimlik döner |
 | Cari kartı (9.0.72.5) | `POST`, `GET`, `PUT`, `DELETE` | DLL veritabanıyla uyumlu olmalı; kısmi `PUT` diğer alanları koruyor |
 | Cari hareket | `POST`, `GET`, `DELETE` | `Hka` zorunlu; kimlik `Inc_Key_Number` |
@@ -4082,6 +4082,7 @@ Kasa, cari hareket, kart güncelleme ve çek girişi bir uygulamanın yazma katm
 - `POST ARPTransactions` (`Hka: "A"`, `SonKayitNoAl: true`, `Hareket_Turu: "D"`, `Borc` dolu) çalıştı; `DELETE ARPTransactions/{Inc_Key_Number}` sildi.
 - `POST ARPs` cari kartı açtı; `CARI_TIP`, `CARI_IL`, `Plasiyer_Kodu` tabloya yazıldı. **`PUT ARPs/{kod}` kısmi gövde kabul eder:** yalnız gönderilen alanlar değişti, gönderilmeyen `EMAIL` korundu. `DELETE ARPs/{kod}` sildi.
 - `POST Items` ve `PUT Items/{kod}` kısmi güncelleme çalıştı; `StokTemelBilgi.Muh_DetayKodu` `TBLSTSABIT.MUH_DETAYKODU` kolonuna yazıldı (faturada muhasebeleştirme için gerekir). `DELETE Items/{kod}` sildi.
+- **Stok kartında ölçü, ağırlık ve kullanıcı tanımlı sahalar (2026-12-16 denemesi; servis sürümü kaydedilmedi).** Bir deneme kartı `POST Items` ile açıldı, iki kez `PUT Items/{kod}` ile güncellendi ve `DELETE Items/{kod}` ile silindi; her adımdan sonra tablo SQL ile okundu. `StokTemelBilgi.En`, `Boy`, `Genislik`, `Birim_Agirlik` sırasıyla `TBLSTSABIT.EN`, `BOY`, `GENISLIK`, `BIRIM_AGIRLIK` kolonlarına; `StokEkBilgi.Kull1S`, `Kull3S`, `Kull1N`, `Kull2N`, `Kull3N` `TBLSTSABITEK.KULL1S`, `KULL3S`, `KULL1N`, `KULL2N`, `KULL3N` kolonlarına hem açılışta hem güncellemede yazıldı. Özellik adları büyük/küçük harfe duyarsız bağlanır: `GET Items/{kod}` aynı değerleri `EN`, `BOY`, `GENISLIK`, `Birim_Agirlik` ve `Kull1N..Kull8N`, `Kull1S`… adlarıyla döndürür. `StokTemelBilgi.Grup_Kodu`, `Kod_1`, `Kod_2`, `Kod_5`, `Barkod1`, `Barkod2` ve `Stok_Adi` güncellemede de değişti. Yalnız `StokEkBilgi.Kull1N` taşıyan kısmi `PUT` yalnız o kolonu değiştirdi; öteki kullanıcı sahaları ve temel bilgiler korundu. `DELETE` hem `TBLSTSABIT` hem `TBLSTSABITEK` satırını kaldırdı. Denenmedi: `Kull4S..Kull8S`, `Kull4N..Kull8N` yazımı (aynı desen olması beklenir, doğrulanmadı).
 
 ### Çek
 
