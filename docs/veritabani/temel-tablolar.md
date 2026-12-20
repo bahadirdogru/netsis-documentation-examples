@@ -52,6 +52,8 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 |-------|--------|---------|
 | `TBLSTSABIT` | Stok kartı: kod, ad, ölçü birimleri, KDV, fiyatlar, barkod 1-3, grup ve rapor kodları | `STOK_KODU` |
 | `TBLSTSABITEK` | Stok ek bilgi: İngilizce isim (`INGISIM`), kullanıcı tanımlı sahalar | `STOK_KODU` |
+| `TBLSTGRUP` | Stok grup kodlarının tanımı (`TBLSTSABIT.GRUP_KODU`); aynı kod şube başına ayrı satırda durabilir, ad listesi için kodla gruplanır | `GRUP_KOD` → `GRUP_ISIM` |
+| `TBLSTOKKOD1` … `TBLSTOKKOD5` | Stok rapor kodlarının tanımı (`TBLSTSABIT.KOD_1` … `KOD_5`); kodların ne anlama geldiğini kurulum belirler. Aynı kod şube başına ayrı satırda durabilir; ad listesi için kodla gruplanır (`GROUP BY GRUP_KOD`, `MAX(GRUP_ISIM)`) | `GRUP_KOD` → `GRUP_ISIM` |
 | `TBLSTOKBAR` | Stokun ek barkodları (`TBLSTSABIT` üzerinde `BARKOD1`–`3` dışında) |
 | `TBLSTHAR` | Tüm stok hareketleri: fatura ve irsaliye kalemleri, depo transferleri, ambar fişleri, üretim | `INCKEYNO` |
 | `TBLSTOKDP` | Depo tanımları | `DEPO_KODU` |
