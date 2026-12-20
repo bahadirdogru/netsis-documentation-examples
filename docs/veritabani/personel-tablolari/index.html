@@ -1,0 +1,140 @@
+---
+layout: "docs"
+raw: true
+title: "Personel tabloları"
+description: "Netsis personel ve bordro veritabanı; sicil, özlük, puantaj, beyan ve izin tabloları, anahtarları ve gün kalemlerini tutardan ayıran kural."
+markdown_url: "/veritabani/personel-tablolari.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/veritabani/personel-tablolari.md"
+---
+<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/veritabani/">Veritabanı</a></nav>
+<article class="prose">
+<h1 id="personel-tablolari"><a class="anchor" href="#personel-tablolari" aria-hidden="true">#</a>Personel tabloları</h1>
+<p>Netsis personel ve bordro tablolarını şirket veritabanlarından <strong>ayrı bir veritabanında</strong> tutar. Aynı SQL Server üzerindedir; şirket veritabanına bağlı bir oturum, yetkisi varsa üç parçalı adla okur (<code>[PersonelVt].dbo.[TBLSICIL]</code>). Bu sayfa tek bir kurulumda, salt okunur girişle yapılan şema ve sayım sorgularından çıkar (SQL Server 2008 R2); kişi ya da işyeri verisi içermez. Ekranla teyit edilmeyen yerler «doğrulanmadı» diye işaretlidir.</p>
+<blockquote>
+<p>Bu veritabanı ücret, banka, kimlik ve adres bilgisi taşır. Şirket veritabanları için açılmış salt okunur bir giriş burayı da okuyabiliyor olabilir. Entegrasyon girişinin yetkisini <a href="#girişin-yetkisini-denetlemek">aşağıdaki sorguyla</a> denetleyin ve yalnız gereken tablo ya da sütunlara izin verin.</p>
+</blockquote>
+<h2 id="tablolar-ve-anahtarlar"><a class="anchor" href="#tablolar-ve-anahtarlar" aria-hidden="true">#</a>Tablolar ve anahtarlar</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tablo</th>
+<th>İçerik</th>
+<th>Anahtar ve bağ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TBLSICIL</code></td>
+<td>Sicil: kişinin bir işyerindeki kaydı (<code>GIRISTAR</code>, <code>CIKISTAR</code>)</td>
+<td>PK <code>(ISYERI, SICILNO)</code>; <code>OZLUKID</code> özlük kaydına bağlar</td>
+</tr>
+<tr>
+<td><code>TBLOZLUK</code></td>
+<td>Özlük: ad ve soyad (<code>ADI</code>, <code>SOYADI</code>)</td>
+<td>PK <code>OZLUKID</code></td>
+</tr>
+<tr>
+<td><code>TBLKIMLIK</code></td>
+<td>Kimlik bilgileri (<code>MERNISNO</code> T.C. kimlik no)</td>
+<td>PK <code>OZLUKID</code></td>
+</tr>
+<tr>
+<td><code>TBLILETISIM</code></td>
+<td>İletişim bilgileri (<code>SAHSICEPTEL</code>, <code>ISCEPTEL</code>)</td>
+<td>PK <code>OZLUKID</code></td>
+</tr>
+<tr>
+<td><code>TBLSIRKET</code></td>
+<td>İşyerleri ve her birinin açık bordro dönemi (<code>SIMDIKIYIL</code>, <code>SIMDIKIAY</code>)</td>
+<td><code>ISYERI</code></td>
+</tr>
+<tr>
+<td><code>TBLPUANTAJ</code></td>
+<td>Dönemin puantaj kalemleri; gün, saat ve tutar kalemleri aynı tablodadır (<code>DEGER</code>)</td>
+<td><code>(ISYERI, SICILNO, YIL, AY, AYICI, TIP, SIRA_NO)</code></td>
+</tr>
+<tr>
+<td><code>TBLSICILAY</code></td>
+<td>Sicilin o dönemdeki kaydı ve bordro şablonu (<code>HESAPKODU</code>)</td>
+<td><code>(ISYERI, SICILNO, YIL, AY, AYICI)</code></td>
+</tr>
+<tr>
+<td><code>TBLHESAPDET</code></td>
+<td>Bordro şablonunun kalemleri; kalemin neyle çarpıldığı (<code>CARPAN</code>)</td>
+<td><code>(ISYERI, YIL, AY, AYICI, HESAPKODU, TIP, SIRA_NO)</code></td>
+</tr>
+<tr>
+<td><code>TBLKYKM_AD</code></td>
+<td>Puantaj kalemlerinin adları (<code>KYKM_ADI</code>)</td>
+<td><code>(TIP, SIRA_NO)</code></td>
+</tr>
+<tr>
+<td><code>TBLMUHTASAR</code></td>
+<td>Aylık beyan satırı: gün (<code>GUN</code>), eksik gün (<code>EKSIKGUNSAYISI</code>) ve nedeni (<code>EKSIKGUNNEDENI</code>)</td>
+<td><code>(ISYERI, SICILNO, DONEMYIL, DONEMAY)</code>; birincil anahtar ve dizin tanımlı değildi</td>
+</tr>
+<tr>
+<td><code>TBLEKSIKKOD</code></td>
+<td>Eksik gün neden kodlarının tanımı (<code>GRUP_KOD</code>, <code>GRUP_ISIM</code>)</td>
+<td><code>GRUP_KOD</code></td>
+</tr>
+<tr>
+<td><code>TBLPUAN</code></td>
+<td>Hesaplanmış bordro satırı</td>
+<td><code>(ISYERI, SICILNO, YIL, AY, AYICI)</code></td>
+</tr>
+<tr>
+<td><code>TBLSICIZIN</code></td>
+<td>İzin defteri satırları (<code>NEDENKODU</code>, <code>BASTAR</code>, <code>BITTAR</code>, <code>ISGUNU</code>, <code>HAFTATATILI</code>)</td>
+<td><code>(ISYERI, SICILNO)</code>, <code>BASTAR</code></td>
+</tr>
+</tbody></table></div>
+<p>«PK» yazan satırlarda birincil anahtar şemada görüldü; öbür satırlardaki sütunlar birleştirme ve süzmede kullanılan sütunlardır.</p>
+<h2 id="sicil-kisi-ve-anahtar-secimi"><a class="anchor" href="#sicil-kisi-ve-anahtar-secimi" aria-hidden="true">#</a>Sicil, kişi ve anahtar seçimi</h2>
+<ul>
+<li><strong>Sicil işyeri başınadır.</strong> İşyeri değişen kişiye yeni sicil açılır; bir kişinin birden çok sicili ve birden çok <code>OZLUKID</code> değeri olabilir. Aynı kişinin sicillerini birbirine bağlayan tek alan kimlik no&#39;dur (<code>TBLKIMLIK.MERNISNO</code>).</li>
+<li><strong><code>SICILNO</code> kişisel veri taşıyabilir.</strong> <code>varchar(15)</code>&#39;tir; incelenen kurulumda çoğu satırda T.C. kimlik no&#39;nun kendisiydi. Dış sistemde anahtar olarak saklamadan önce buna bakın.</li>
+<li><strong><code>OZLUKID</code> kişisel olmayan bir tam sayıdır</strong> ve sicil satırıyla bire birdi. Şemada boş bırakılabilir ve üzerinde tekil dizin yoktur; dış sistemde anahtar olarak kullanılacaksa boş ve yinelenen değerler ayrıca sayılmalıdır.</li>
+<li><code>TBLPUANTAJ</code>, <code>TBLMUHTASAR</code>, <code>TBLPUAN</code> ve <code>TBLSICIZIN</code> sicile <code>(ISYERI, SICILNO)</code> ile bağlanır.</li>
+<li><code>GIRISTAR</code>, <code>CIKISTAR</code>, <code>BASTAR</code>, <code>BITTAR</code> <code>datetime</code>&#39;dır, saat <code>00:00</code>. <code>CIKISTAR</code> boşsa sicil açıktır.</li>
+</ul>
+<h2 id="guncel-kadro"><a class="anchor" href="#guncel-kadro" aria-hidden="true">#</a>Güncel kadro</h2>
+<p>Açık sicil tek başına «bugün çalışıyor» demek değildir: bordro dönemi eski kalmış bir işyerinde çıkışı işlenmemiş siciller kalabilir. Güvenli ölçü iki koşuldur: sicil açık (<code>CIKISTAR</code> boş ya da ileride) <strong>ve</strong> işyerinin bordro dönemi (<code>TBLSIRKET.SIMDIKIYIL</code>, <code>SIMDIKIAY</code>) güncel. <code>AKTIF</code> bayrağı ve <code>TBLSIRKETAY.HESAPLANDI</code> bu ölçüde kullanılmadı (ikincisi son dönemlerde hep 0&#39;dı).</p>
+<h2 id="puantaj-gun-mu-tutar-mi"><a class="anchor" href="#puantaj-gun-mu-tutar-mi" aria-hidden="true">#</a>Puantaj: gün mü, tutar mı</h2>
+<ul>
+<li><code>TBLPUANTAJ.TIP = 1</code> gün ve saat kalemleridir; adları <code>TBLKYKM_AD</code>&#39;dedir. İncelenen kurulumda: 1 normal gün, 2 hafta tatili, 3 ücretli izin, 4 genel tatil, 5 mazeret izni, 6 hasta, 7 resmî tatil; 9-11 fazla mesai saat kalemleri. Adlar tablodan okunmalıdır.</li>
+<li><code>DEGER</code> düz metindir (<code>varchar</code>) ve <strong>aynı sütun bazı kalemlerde tutar taşır</strong>. Kalemin birimini sicilin o dönemdeki bordro şablonu söyler: <code>TBLSICILAY.HESAPKODU</code> → <code>TBLHESAPDET.CARPAN</code>; <code>U</code> gün, <code>S</code> saat, <code>B</code> tutar. Yalnız gün okumak isteyen sorgu <code>CARPAN = &#39;U&#39;</code> koşulunu taşımalıdır:</li>
+</ul>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> p.SIRA_NO, p.DEGER
+<span class="hljs-keyword">FROM</span> TBLPUANTAJ p
+<span class="hljs-keyword">JOIN</span> TBLSICILAY a
+  <span class="hljs-keyword">ON</span> a.ISYERI <span class="hljs-operator">=</span> p.ISYERI <span class="hljs-keyword">AND</span> a.SICILNO <span class="hljs-operator">=</span> p.SICILNO <span class="hljs-keyword">AND</span> a.YIL <span class="hljs-operator">=</span> p.YIL <span class="hljs-keyword">AND</span> a.AY <span class="hljs-operator">=</span> p.AY <span class="hljs-keyword">AND</span> a.AYICI <span class="hljs-operator">=</span> p.AYICI
+<span class="hljs-keyword">JOIN</span> TBLHESAPDET h
+  <span class="hljs-keyword">ON</span> h.ISYERI <span class="hljs-operator">=</span> p.ISYERI <span class="hljs-keyword">AND</span> h.YIL <span class="hljs-operator">=</span> p.YIL <span class="hljs-keyword">AND</span> h.AY <span class="hljs-operator">=</span> p.AY <span class="hljs-keyword">AND</span> h.AYICI <span class="hljs-operator">=</span> p.AYICI
+ <span class="hljs-keyword">AND</span> h.HESAPKODU <span class="hljs-operator">=</span> a.HESAPKODU <span class="hljs-keyword">AND</span> h.TIP <span class="hljs-operator">=</span> p.TIP <span class="hljs-keyword">AND</span> h.SIRA_NO <span class="hljs-operator">=</span> p.SIRA_NO
+<span class="hljs-keyword">WHERE</span> p.YIL <span class="hljs-operator">=</span> <span class="hljs-variable">@Yil</span> <span class="hljs-keyword">AND</span> p.AY <span class="hljs-operator">=</span> <span class="hljs-variable">@Ay</span> <span class="hljs-keyword">AND</span> p.AYICI <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> p.TIP <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> h.CARPAN <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;U&#x27;</span>;</code></pre>
+<ul>
+<li>İncelenen dönemlerde <code>AYICI</code> hep 0&#39;dı.</li>
+<li>İncelenen kurulumda gün kalemlerinin toplamı beyan gününe (<code>TBLMUHTASAR.GUN</code>) çoğu satırda eşitti; kural olarak doğrulanmadı.</li>
+</ul>
+<h2 id="beyan-ve-eksik-gun"><a class="anchor" href="#beyan-ve-eksik-gun" aria-hidden="true">#</a>Beyan ve eksik gün</h2>
+<ul>
+<li><code>TBLMUHTASAR</code> dönem sütunları <code>DONEMYIL</code> / <code>DONEMAY</code>&#39;dır (<code>YIL</code> / <code>AY</code> değil). Ay içinde belge türü değişen kişinin aynı dönemde birden çok satırı olabilir; sicil başına toplanır.</li>
+<li><code>EKSIKGUNNEDENI</code> neden kodudur. Tanım tablosunda (<code>TBLEKSIKKOD.GRUP_KOD</code>) kod iki haneli ve sıfır dolguludur («01»); beyanda dolgusuz gelebilir («1»). Tanım tablosunda adı boş satırlar da vardır.</li>
+<li>Hangi neden kodunun gerçek devamsızlık sayıldığı ve tanım tablosunda bulunmayan kodların anlamı doğrulanmadı.</li>
+</ul>
+<h2 id="donemin-durumu"><a class="anchor" href="#donemin-durumu" aria-hidden="true">#</a>Dönemin durumu</h2>
+<p>İşyerinin açık dönemi <code>TBLSIRKET.SIMDIKIYIL</code> / <code>SIMDIKIAY</code> değeridir. Açık dönemde puantaj satırları varsayılan değerlerle hazır durur; izinler henüz girilmemiş olabilir; ay içinde okunan gün kalemleri son hâli olmayabilir. <code>TBLPUAN</code> satırı bordronun hesaplandığını, <code>TBLMUHTASAR</code> satırı beyanın üretildiğini gösterir; ikisi de açık dönemde bulunabilir ve dönemin kapandığını göstermez. Bu satırların hangi adımda yazıldığı ve dönemin hangi adımda ilerlediği doğrulanmadı.</p>
+<h2 id="izin-defteri"><a class="anchor" href="#izin-defteri" aria-hidden="true">#</a>İzin defteri</h2>
+<p><code>TBLSICIZIN.NEDENKODU</code> tek harfli bir koddur; <code>ISGUNU</code> ve <code>HAFTATATILI</code> ondalıktır ve <code>ISGUNU</code> bazı kod harflerinde negatif gelir. Kod harflerinin anlamı doğrulanmadı.</p>
+<h2 id="girisin-yetkisini-denetlemek"><a class="anchor" href="#girisin-yetkisini-denetlemek" aria-hidden="true">#</a>Girişin yetkisini denetlemek</h2>
+<p>Bir girişin başka bir veritabanındaki yetkisi, o veritabanına bağlanmadan okunur:</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> HAS_PERMS_BY_NAME(<span class="hljs-string">&#x27;PersonelVt&#x27;</span>, <span class="hljs-string">&#x27;DATABASE&#x27;</span>, <span class="hljs-string">&#x27;CONNECT&#x27;</span>)              <span class="hljs-keyword">AS</span> baglanir,
+       HAS_PERMS_BY_NAME(<span class="hljs-string">&#x27;[PersonelVt].dbo.[TBLSICIL]&#x27;</span>, <span class="hljs-string">&#x27;OBJECT&#x27;</span>, <span class="hljs-string">&#x27;SELECT&#x27;</span>) <span class="hljs-keyword">AS</span> okur,
+       HAS_PERMS_BY_NAME(<span class="hljs-string">&#x27;[PersonelVt].dbo.[TBLSICIL]&#x27;</span>, <span class="hljs-string">&#x27;OBJECT&#x27;</span>, <span class="hljs-string">&#x27;UPDATE&#x27;</span>) <span class="hljs-keyword">AS</span> yazar;</code></pre>
+<p><code>IS_MEMBER</code> bağlantının kendi veritabanında çalışır; başka veritabanındaki rol üyeliğini göstermez.</p>
+<h2 id="acik-noktalar"><a class="anchor" href="#acik-noktalar" aria-hidden="true">#</a>Açık noktalar</h2>
+<ul>
+<li>Ücret alanlarının şifrelenmesi açılırsa <code>DEGER</code> sütununun etkilenip etkilenmediği bilinmiyor.</li>
+<li>NetOpenX REST&#39;te personel nesnesi olup olmadığı doğrulanmadı.</li>
+</ul>
+</article>
