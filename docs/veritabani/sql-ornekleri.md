@@ -188,6 +188,24 @@ JOIN TBLFATUEK e ON e.FKOD = f.FTIRSIP AND e.FATIRSNO = f.FATIRS_NO AND e.CKOD =
 WHERE f.FTIRSIP = '1' AND f.FATIRS_NO = 'ABC2024000000123';
 ```
 
+**Alanların ekrandaki adları.** Netsis ekranındaki «Ek Sahalar» etiketleri şirket veritabanındaki parametre tablolarındadır: satış belgelerinde `TBLSFATUPRM`, alış belgelerinde `TBLAFATUPRM`. `ACIKLAR1` … `ACIKLAR16` sırasıyla `TBLFATUEK.ACIK1` … `ACIK16` (REST'te `EKACK1` … `EKACK16`) alanlarının adıdır. Şema açıklaması satış tablosunda `ACIKLAR15` ve `ACIKLAR16` için «yedek saha» der; gözlenen şirketlerde bu ikisi de ad taşıyordu.
+
+```sql
+SELECT v.SIRA, v.ALAN
+FROM (SELECT TOP 1 * FROM TBLSFATUPRM WITH (NOLOCK)) p      -- alış belgesinde TBLAFATUPRM
+CROSS APPLY (VALUES
+  (1, p.ACIKLAR1),   (2, p.ACIKLAR2),   (3, p.ACIKLAR3),   (4, p.ACIKLAR4),
+  (5, p.ACIKLAR5),   (6, p.ACIKLAR6),   (7, p.ACIKLAR7),   (8, p.ACIKLAR8),
+  (9, p.ACIKLAR9),   (10, p.ACIKLAR10), (11, p.ACIKLAR11), (12, p.ACIKLAR12),
+  (13, p.ACIKLAR13), (14, p.ACIKLAR14), (15, p.ACIKLAR15), (16, p.ACIKLAR16)
+) v(SIRA, ALAN)
+WHERE LTRIM(RTRIM(ISNULL(v.ALAN, ''))) <> ''
+ORDER BY v.SIRA;
+```
+
+- Adlar şirketten şirkete değişir; aynı numaralı alan başka şirkette başka anlam taşıyabilir. Adı sabit yazmayın, belgenin kendi veritabanından okuyun.
+- Sorgu tek parametre satırı varsayar. Şube başına ayrı satır tutulan kurulum doğrulanmadı; tabloda birden çok satır varsa `SUBE_KODU` ile süzün.
+
 ### Faturanın GİB numarası
 
 ```sql

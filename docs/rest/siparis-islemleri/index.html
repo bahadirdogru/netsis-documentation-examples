@@ -25,6 +25,42 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <p>Koşulu kendiniz çözmeye çalışmayın; <code>Calculate</code>&#39;e sorun. Tablo yapısı bilgi içindir: <a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a>.</p>
 <h3 id="fiyatlama-anahtarlari"><a class="anchor" href="#fiyatlama-anahtarlari" aria-hidden="true">#</a>Fiyatlama anahtarları</h3>
 <p><code>KosulluHesapla</code>, <code>FiyatSistemineGoreHesapla</code> ve <code>StokKartinaGoreHesapla</code> açıkken Netsis, kaydedilen her siparişin satırlarını yeniden fiyatlar. Fiyatları tam olarak verildiği gibi yazmak için üçünü de <code>false</code> gönderin ve her satırı açıkça doldurun.</p>
+<h3 id="kdv-dahil-ve-toplamlar"><a class="anchor" href="#kdv-dahil-ve-toplamlar" aria-hidden="true">#</a>KDV dahil ve toplamlar</h3>
+<p>Aynı satırlar <code>Calculate</code> ile <code>FatUst.KDV_DAHILMI</code> <code>false</code> ve <code>true</code> verilerek karşılaştırıldı (KDV&#39;li ve KDV&#39;siz birer satır, satır iskontolu satış siparişi):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>KDV_DAHILMI: false</code></th>
+<th><code>KDV_DAHILMI: true</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STra_BF</code></td>
+<td>KDV hariç fiyat</td>
+<td>KDV dahil fiyat</td>
+</tr>
+<tr>
+<td><code>KDV</code></td>
+<td>net tutarın üstüne eklenir</td>
+<td>net tutarın içinden ayrılır</td>
+</tr>
+<tr>
+<td><code>BRUTTUTAR</code></td>
+<td>satırların brüt toplamı</td>
+<td>satırların brüt toplamı − <code>KDV</code></td>
+</tr>
+<tr>
+<td><code>GENELTOPLAM</code></td>
+<td>net toplam + <code>KDV</code></td>
+<td>satırların net toplamı</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>İki durumda da <code>GENELTOPLAM = BRUTTUTAR − SAT_ISKT + KDV</code> tuttu ve <code>GENELTOPLAM</code> KDV&#39;yi içerdi. KDV hariç toplam ikisinde de <code>GENELTOPLAM − KDV</code>&#39;dir.</li>
+<li>Genel (belge altı) iskonto, mal fazlası ve yuvarlama içeren belgeler bu denemede yoktu.</li>
+<li>KDV hariç tutar bildiren bir karşı sistemle (ör. pazaryeri siparişi) karşılaştırırken <code>GENELTOPLAM</code>&#39;ı değil bu farkı kullanın.</li>
+</ul>
 <h2 id="risk-reddi"><a class="anchor" href="#risk-reddi" aria-hidden="true">#</a>Risk reddi</h2>
 <p><code>RiskKontrol: true</code> iken carinin riskini aşan sipariş <code>POST ItemSlips</code> sırasında şu hatayla reddedildi (kod 700):</p>
 <pre><code class="hljs language-plaintext">Kayıt Yeni işleminde hata oluştu. Hata detayı: … (Acik)Dikkat ! MÜŞTERİ RİSKLİ Belge tutarı … Risk değeri …
