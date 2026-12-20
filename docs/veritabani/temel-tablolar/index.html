@@ -86,6 +86,16 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <td><code>STOK_KODU</code></td>
 </tr>
 <tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblstgrup/"><code>TBLSTGRUP</code></a></td>
+<td>Stok grup kodlarının tanımı (<code>TBLSTSABIT.GRUP_KODU</code>); aynı kod şube başına ayrı satırda durabilir, ad listesi için kodla gruplanır</td>
+<td><code>GRUP_KOD</code> → <code>GRUP_ISIM</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblstokkod1/"><code>TBLSTOKKOD1</code></a> … <a class="tbl" href="/veritabani/tablolar/tblstokkod5/"><code>TBLSTOKKOD5</code></a></td>
+<td>Stok rapor kodlarının tanımı (<code>TBLSTSABIT.KOD_1</code> … <code>KOD_5</code>); kodların ne anlama geldiğini kurulum belirler. Aynı kod şube başına ayrı satırda durabilir; ad listesi için kodla gruplanır (<code>GROUP BY GRUP_KOD</code>, <code>MAX(GRUP_ISIM)</code>)</td>
+<td><code>GRUP_KOD</code> → <code>GRUP_ISIM</code></td>
+</tr>
+<tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblstokbar/"><code>TBLSTOKBAR</code></a></td>
 <td>Stokun ek barkodları (<a class="tbl" href="/veritabani/tablolar/tblstsabit/"><code>TBLSTSABIT</code></a> üzerinde <code>BARKOD1</code>–<code>3</code> dışında)</td>
 <td></td>
