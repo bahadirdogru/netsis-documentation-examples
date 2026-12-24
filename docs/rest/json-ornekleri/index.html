@@ -80,7 +80,7 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <p><strong>Enum&#39;lar sayı ya da ad olarak.</strong> Örneklerde <code>Tip: 0</code>, <code>TIPI: 2</code> gibi sayılar da, C# istemcisinde <code>ftSFat</code>, <code>ft_Acik</code> gibi adlar da kullanılır. Sayı–ad eşlemesi için <a href="/rest/kimlikler-ve-enumlar/#sayisal-enum-degerleri">Kimlikler ve enum&#39;lar</a>.</p>
 </blockquote>
 <h2 id="fatura-hesaplama"><a class="anchor" href="#fatura-hesaplama" aria-hidden="true">#</a>Fatura hesaplama</h2>
-<p><code>POST api/v2/ItemSlips/Calculate</code>: gövde fatura ile aynıdır, kayıt yapmaz, toplamları döndürür. Satırdaki <code>STra_NF</code> ve <code>STra_KDV</code> 0 döner; net fiyatı <code>STra_BF</code> ve iskontolardan hesaplayın (ilk turda net fiyat <code>YedekKalems</code> içinde görülmüştü). Yanıttaki <code>FATIRS_NO</code> kullanılmamalıdır. Koşul ve risk davranışı: <a href="/rest/siparis-islemleri/#calculate">Sipariş hesaplama ve değiştirme</a>.</p>
+<p><code>POST api/v2/ItemSlips/Calculate</code>: gövde fatura ile aynıdır, kayıt yapmaz, toplamları döndürür. Satırdaki <code>STra_NF</code> 0 döner, <code>STra_KDV</code> stokun KDV oranıdır (KDV&#39;siz stokta 0); net fiyatı <code>STra_BF</code> ve iskontolardan hesaplayın (ilk turda net fiyat <code>YedekKalems</code> içinde görülmüştü). Yanıttaki <code>FATIRS_NO</code> kullanılmamalıdır. Koşul ve risk davranışı: <a href="/rest/siparis-islemleri/#calculate">Sipariş hesaplama ve değiştirme</a>.</p>
 <h2 id="siparisten-fatura"><a class="anchor" href="#siparisten-fatura" aria-hidden="true">#</a>Siparişten fatura</h2>
 <p><code>POST api/v2/ItemSlips/SiparisToIrsFat</code></p>
 <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>

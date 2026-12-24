@@ -186,6 +186,14 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <td>Fatura ek bilgileri: <code>ACIK1..16</code> ek açıklamalar (NetOpenX&#39;te <code>EKACK1..16</code>), teslim bilgileri. Anahtar: <code>FKOD</code>, <code>FATIRSNO</code>, <code>CKOD</code>, <code>SUBE_KODU</code>. Netsis&#39;in bir kısım görünümleri (<code>FATURAOTR</code>, <code>SIPHAROTR</code> …) dört sütunla bağlar; diğerleri oturum şubesine süzülen <code>FATUEK</code> görünümü üzerinden üç sütunla bağlar. Oturum dışı okumada <code>SUBE_KODU</code> eşitliği eklenmelidir; tek şubeli kurulumda sonucu değiştirmez. Alanların ekrandaki adları şirkete göre verilir: satış belgelerinde <code>TBLSFATUPRM.ACIKLAR1..16</code>, alış belgelerinde <code>TBLAFATUPRM.ACIKLAR1..16</code>.</td>
 </tr>
 <tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblkalemdetay/"><code>TBLKALEMDETAY</code></a></td>
+<td>Belge kaleminin ek bilgisi; kalem başına bir satır. <code>TABLOTIPI = 1</code> stok hareketidir ve bağ <code>REFINCKEYNO = TBLSTHAR.INCKEYNO</code> üzerindendir (<code>INCKEYNO</code> tablonun kendi anahtarıdır). <code>I_YEDEK1</code> faturanın <strong>KDV istisna kodudur</strong>: fatura başına seçilir, bütün kalemlere aynı değer yazılır, kodsuz belgede <code>NULL</code>. <code>KALEMISTISNA</code> sütunu gözlenen kurulumda boştu. Dizin: <code>TABLOTIPI, REFINCKEYNO</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblefatozelkod/"><code>TBLEFATOZELKOD</code></a></td>
+<td>E-belge özel kod listesi: <code>TIP</code>, <code>KOD</code>, <code>ACIKLAMA</code>. <code>TIP = 2</code> KDV istisna kodları, <code>TIP = 4</code> tevkifat kodları (gözlenen değerler). Fatura ekranındaki istisna kodu seçimi bu listeden gelir</td>
+</tr>
+<tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblsipamas/"><code>TBLSIPAMAS</code></a></td>
 <td>Sipariş başlıkları (<code>FTIRSIP</code> 6 müşteri, 7 satıcı). <code>TIPI</code>: <code>2</code> yurt içi, <code>6</code> yurt dışı, <code>1</code> kapalı, <code>3</code> onaylanmamış.</td>
 </tr>
@@ -195,6 +203,12 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 </tbody></table></div>
 <p><code>KOD1</code> ve <code>KOD2</code> değerleri <a class="tbl" href="/veritabani/tablolar/tblozelkod1/"><code>TBLOZELKOD1</code></a> ve <a class="tbl" href="/veritabani/tablolar/tblozelkod2/"><code>TBLOZELKOD2</code></a> tablolarındadır (<code>OZELKOD</code>, <code>ACIKLAMA</code>). Ekrandaki etiketleri («Satış Kodu» gibi) ne şirket veritabanında ne de ortak <code>NETSIS</code> veritabanında saklanır. Sipariş başlığı ve kalemindeki koşul alanları: <a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a>. Numara sayacı <a class="tbl" href="/veritabani/tablolar/tblfatuno/"><code>TBLFATUNO</code></a>: <a href="/rest/siparis-islemleri/#numara-sayaci-tblfatuno">Sipariş hesaplama ve değiştirme</a>. Kayıt damgaları: <a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a>.</p>
+<p>Bir faturanın KDV istisna kodunu okumak (REST <code>GET</code> döndürmez, <a href="/rest/canli-denemeler/#kdv-istisna-kodu">ayrıntı</a>):</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">1</span> k.I_YEDEK1
+<span class="hljs-keyword">FROM</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">JOIN</span> TBLKALEMDETAY k <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> k.TABLOTIPI <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> k.REFINCKEYNO <span class="hljs-operator">=</span> h.INCKEYNO
+<span class="hljs-keyword">WHERE</span> h.STHAR_FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> h.FISNO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2026000000001&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>
+  <span class="hljs-keyword">AND</span> k.I_YEDEK1 <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>;</code></pre>
 <p><code>TBLFATUIRS.TIPI</code> değerleri: <code>1</code> kapalı, <code>2</code> açık, <code>3</code> muhtelif, <code>4</code> iade, <code>5</code> zayi iade, <code>6</code> ithalat/ihracat. NetOpenX&#39;teki <code>TFaturaTipi</code> enum&#39;u (<code>ft_Kapali</code>, <code>ft_Acik</code>, <code>ft_Muhtelif</code>, <code>ft_Iade</code>, <code>ft_ZIade</code>, <code>ft_Ihracat</code>…) bu alana yazar.</p>
 <h2 id="e-belge-parametreleri"><a class="anchor" href="#e-belge-parametreleri" aria-hidden="true">#</a>E-belge parametreleri</h2>
 <div class="table-wrap"><table>

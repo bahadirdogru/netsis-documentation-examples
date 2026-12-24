@@ -6,7 +6,7 @@ E-fatura ve e-arşiv faturada kullanılan GİB kodları. Listeler Logo'nun indir
 
 > **Tarihe dikkat.** XML'lerin en yenisi 2021-12-02 tarihlidir. GİB kod listelerini zaman zaman günceller (yeni tevkifat ve istisna kodları eklenir, adlar değişir). Faturada kullanmadan önce GİB'in güncel [e-Fatura kod listelerini](https://ebelge.gib.gov.tr/) kontrol edin.
 
-Netsis'te bu kodlar e-fatura başlık ve kalem alanlarında kullanılır. NetOpenX'te KDV istisna kodu `FatUst.EFatOzelKod` alanına yazılır: [Fatura ve irsaliye](/netopenx/fatura-ve-irsaliye/#fatust-alanlari). Tevkifatlı fatura örneği: [bahadirdogru.com](https://bahadirdogru.com/c-tevkifatl%C4%B1-fatura/).
+Netsis'te bu kodlar e-fatura başlık ve kalem alanlarında kullanılır. NetOpenX'te KDV istisna kodu `FatUst.EFatOzelKod` alanına yazılır: [Fatura ve irsaliye](/netopenx/fatura-ve-irsaliye/#fatust-alanlari). REST'te aynı alan kodu faturanın bütün kalemlerine yazar (`TBLKALEMDETAY.I_YEDEK1`); şirketin kullandığı kodlar `TBLEFATOZELKOD` tablosundadır: [canlı deneme](/rest/canli-denemeler/#kdv-istisna-kodu). Tevkifatlı fatura örneği: [bahadirdogru.com](https://bahadirdogru.com/c-tevkifatl%C4%B1-fatura/).
 
 ## KDV tevkifat kodları
 
