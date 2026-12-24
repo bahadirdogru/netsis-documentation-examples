@@ -468,10 +468,22 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 |-------|--------|
 | `TBLFATUIRS` | Fatura ve irsaliye başlıkları (`FTIRSIP` 1, 2, 3, 4, 8, 9, A, B…). Toplamlar (`BRUTTUTAR`, `KDV`, `GENELTOPLAM`), vade, plasiyer, proje, `GIB_FATIRS_NO`. |
 | `TBLFATUEK` | Fatura ek bilgileri: `ACIK1..16` ek açıklamalar (NetOpenX'te `EKACK1..16`), teslim bilgileri. Anahtar: `FKOD`, `FATIRSNO`, `CKOD`, `SUBE_KODU`. Netsis'in bir kısım görünümleri (`FATURAOTR`, `SIPHAROTR` …) dört sütunla bağlar; diğerleri oturum şubesine süzülen `FATUEK` görünümü üzerinden üç sütunla bağlar. Oturum dışı okumada `SUBE_KODU` eşitliği eklenmelidir; tek şubeli kurulumda sonucu değiştirmez. Alanların ekrandaki adları şirkete göre verilir: satış belgelerinde `TBLSFATUPRM.ACIKLAR1..16`, alış belgelerinde `TBLAFATUPRM.ACIKLAR1..16`. |
+| `TBLKALEMDETAY` | Belge kaleminin ek bilgisi; kalem başına bir satır. `TABLOTIPI = 1` stok hareketidir ve bağ `REFINCKEYNO = TBLSTHAR.INCKEYNO` üzerindendir (`INCKEYNO` tablonun kendi anahtarıdır). `I_YEDEK1` faturanın **KDV istisna kodudur**: fatura başına seçilir, bütün kalemlere aynı değer yazılır, kodsuz belgede `NULL`. `KALEMISTISNA` sütunu gözlenen kurulumda boştu. Dizin: `TABLOTIPI, REFINCKEYNO` |
+| `TBLEFATOZELKOD` | E-belge özel kod listesi: `TIP`, `KOD`, `ACIKLAMA`. `TIP = 2` KDV istisna kodları, `TIP = 4` tevkifat kodları (gözlenen değerler). Fatura ekranındaki istisna kodu seçimi bu listeden gelir |
 | `TBLSIPAMAS` | Sipariş başlıkları (`FTIRSIP` 6 müşteri, 7 satıcı). `TIPI`: `2` yurt içi, `6` yurt dışı, `1` kapalı, `3` onaylanmamış. |
 | `TBLSIPATRA` | Sipariş kalemleri. Yapısı `TBLSTHAR` ile aynıdır (`STHAR_` önekli kolonlar). |
 
 `KOD1` ve `KOD2` değerleri `TBLOZELKOD1` ve `TBLOZELKOD2` tablolarındadır (`OZELKOD`, `ACIKLAMA`). Ekrandaki etiketleri («Satış Kodu» gibi) ne şirket veritabanında ne de ortak `NETSIS` veritabanında saklanır. Sipariş başlığı ve kalemindeki koşul alanları: [Fiyat koşulları](/veritabani/fiyat-kosullari/). Numara sayacı `TBLFATUNO`: [Sipariş hesaplama ve değiştirme](/rest/siparis-islemleri/#numara-sayaci-tblfatuno). Kayıt damgaları: [Kayıt kullanıcısı](/veritabani/kayit-kullanicisi/).
+
+Bir faturanın KDV istisna kodunu okumak (REST `GET` döndürmez, [ayrıntı](/rest/canli-denemeler/#kdv-istisna-kodu)):
+
+```sql
+SELECT TOP 1 k.I_YEDEK1
+FROM TBLSTHAR h WITH (NOLOCK)
+JOIN TBLKALEMDETAY k WITH (NOLOCK) ON k.TABLOTIPI = 1 AND k.REFINCKEYNO = h.INCKEYNO
+WHERE h.STHAR_FTIRSIP = '1' AND h.FISNO = 'ABC2026000000001' AND h.STHAR_ACIKLAMA = '120-01-001'
+  AND k.I_YEDEK1 > 0;
+```
 
 `TBLFATUIRS.TIPI` değerleri: `1` kapalı, `2` açık, `3` muhtelif, `4` iade, `5` zayi iade, `6` ithalat/ihracat. NetOpenX'teki `TFaturaTipi` enum'u (`ft_Kapali`, `ft_Acik`, `ft_Muhtelif`, `ft_Iade`, `ft_ZIade`, `ft_Ihracat`…) bu alana yazar.
 
@@ -3791,7 +3803,7 @@ Tam ve sürümünüze uygun liste: `GET api/v2/definitions/ItemSlips`.
 
 ## Fatura hesaplama
 
-`POST api/v2/ItemSlips/Calculate`: gövde fatura ile aynıdır, kayıt yapmaz, toplamları döndürür. Satırdaki `STra_NF` ve `STra_KDV` 0 döner; net fiyatı `STra_BF` ve iskontolardan hesaplayın (ilk turda net fiyat `YedekKalems` içinde görülmüştü). Yanıttaki `FATIRS_NO` kullanılmamalıdır. Koşul ve risk davranışı: [Sipariş hesaplama ve değiştirme](/rest/siparis-islemleri/#calculate).
+`POST api/v2/ItemSlips/Calculate`: gövde fatura ile aynıdır, kayıt yapmaz, toplamları döndürür. Satırdaki `STra_NF` 0 döner, `STra_KDV` stokun KDV oranıdır (KDV'siz stokta 0); net fiyatı `STra_BF` ve iskontolardan hesaplayın (ilk turda net fiyat `YedekKalems` içinde görülmüştü). Yanıttaki `FATIRS_NO` kullanılmamalıdır. Koşul ve risk davranışı: [Sipariş hesaplama ve değiştirme](/rest/siparis-islemleri/#calculate).
 
 ## Siparişten fatura
 
@@ -4100,7 +4112,7 @@ Denenmedi: `CopyItemSlip`, `GLSlips` yazma, `StatementsHeader`, üretim uçları
 - **Toplam 0 yazılması.** `KosulluHesapla` verilmezse varsayılanı `true`. Fiyatı olmayan stok kartında `STra_BF` sıfırlandı, satır ve başlık 0 yazıldı. `false` ile gövdedeki fiyat kullanıldı. Fiyatlı kartta davranış doğrulanmadı.
 - **Fiyat.** Yalnız `STra_NF` vermek yetmedi; `STra_BF` gerekli. Net fiyat sunucuda brüt ve iskontodan hesaplanıyor.
 - **KDV.** `STra_KDV` verilmezse stok kartındaki oran kullanılıyor; oran 0 olan kartta KDV 0 geldi.
-- **`Calculate` ile kayıt** aynı toplamı verdi. `Calculate` yanıtında satırdaki `STra_NF` ve `STra_KDV` 0 döndü; ilk turda net fiyat `YedekKalems` içinde görülmüştü. Net fiyatı `STra_BF` ve iskontolardan hesaplamak güvenlidir: [Calculate](/rest/siparis-islemleri/#calculate).
+- **`Calculate` ile kayıt** aynı toplamı verdi. `Calculate` yanıtında satırdaki `STra_NF` 0 döndü (`STra_KDV` stokun KDV oranını taşır: KDV'siz stokta 0, %20'lik stokta 20); ilk turda net fiyat `YedekKalems` içinde görülmüştü. Net fiyatı `STra_BF` ve iskontolardan hesaplamak güvenlidir: [Calculate](/rest/siparis-islemleri/#calculate).
 - **`Calculate` yanıtındaki `FATIRS_NO`** kullanılmamalı. Boş serili bir `TBLFATUNO` satırından üretilen, belgeyle ilgisiz bir değer döndü.
 
 ### Sipariş onayı
@@ -4127,6 +4139,19 @@ Stok kartında muhasebe detay kodu yoksa kayıt muhasebeleştirmede düşer: `St
 - `ItemSlip.FatUst.EKACK1` yeni belgeye yazılmadı.
 - Fatura kesilen irsaliyenin `FTIRSIP` değeri `3`'ten `A`'ya döner; fatura silinince `3`'e geri döner.
 - Fatura ve irsaliye silmek stok ve cari hareketlerini geri aldı.
+
+## KDV istisna kodu
+
+Satış faturasının KDV istisna kodu `FatUst.EFatOzelKod` alanıyla yazıldı (tam sayı; kodlar: [E-belge kod listeleri](/logo-araclari/e-belge-kodlari/#kdv-istisna-kodlari)).
+
+- **Yeni fatura.** `POST api/v2/ItemSlips` (`ftSFat`) gövdesindeki kod faturanın **bütün stok kalemlerine** yazılır: `TBLKALEMDETAY.I_YEDEK1`, kalem başına bir satır ([tablo](/veritabani/temel-tablolar/#fatura-irsaliye-siparis)). Netsis ekranında da kod fatura başına seçilir ve kalemlere işlenir.
+- **Boş kod.** Alan gönderilmezse ya da `0` giderse kalem detayı satırı yine açılır, `I_YEDEK1` `NULL` kalır.
+- **İrsaliyeden fatura.** `IrsToFat` gövdesinde `ItemSlip.FatUst.EFatOzelKod` yeni faturanın kalemlerine aynı biçimde yazılır; alan yoksa `NULL`. Kaynak irsaliyenin kalemlerinde kod yoktur. `SiparisToIrsFat` aynı gövdeyi alır; siparişten faturada kodun yazıldığı doğrulanmadı.
+- **`Calculate`** alanı kabul eder, hesabı değiştirmez; yanıtın `FatUst.EFatOzelKod` alanı gönderilen değeri taşır.
+- **Okuma.** `GET api/v2/ItemSlips/{id}` kodu döndürmez: kodlu faturada da `FatUst.EFatOzelKod` 0 gelir. Kodu SQL ile `TBLKALEMDETAY` tablosundan okuyun.
+- **Denetim.** Servis gövdedeki kodun `TBLEFATOZELKOD` listesinde olup olmadığına bakmaz; denetimi entegrasyon yapmalıdır.
+
+Yazılan değerler her denemede tablodan okunarak doğrulandı; deneme belgeleri silindi.
 
 ## Numara
 
@@ -4250,7 +4275,7 @@ Bu sayfa `ItemSlips` ile satış (`FaturaTip` 7, `ftSSip`) ve alış (`FaturaTip
 
 `POST api/v2/ItemSlips/Calculate` belgeyi kaydetmeden fiyatlar.
 
-- **Net fiyat yanıtta 0 gelir.** Satırdaki `STra_NF` ve `STra_KDV` 0 döndü. Net birim fiyatı brüt fiyattan ve kademeli iskontolardan kendiniz hesaplayın: `net = STra_BF × Π (1 − iskonto / 100)`, iskontolar `STra_SatIsk`, `STra_SatIsk2` … `STra_SatIsk6`. (Önceki turda net fiyatın `YedekKalems` içinde geldiği not edilmişti; bu turda `Kalems` içindeki değerler 0 idi. Yanıtınızda hangisinin dolu olduğunu kendi sürümünüzde kontrol edin.)
+- **Net fiyat yanıtta 0 gelir.** Satırdaki `STra_NF` 0 döndü. `STra_KDV` stokun KDV oranını taşır: ilk denemenin stoklarında oran 0 olduğu için 0 görülmüştü, %20'lik stokta 20 döner (başlıkta `KDV` toplamı ve `KDV1O` oranı da dolar). Net birim fiyatı brüt fiyattan ve kademeli iskontolardan kendiniz hesaplayın: `net = STra_BF × Π (1 − iskonto / 100)`, iskontolar `STra_SatIsk`, `STra_SatIsk2` … `STra_SatIsk6`. (Önceki turda net fiyatın `YedekKalems` içinde geldiği not edilmişti; bu turda `Kalems` içindeki değerler 0 idi. Yanıtınızda hangisinin dolu olduğunu kendi sürümünüzde kontrol edin.)
 - **`KosulluHesapla: true`.** Netsis fiyatı ve iskontoları carinin fiyat koşulundan doldurur; satır fiyatsız gönderilse bile `STra_BF`, `STra_SatIsk`, `Stra_KosulK` ve `STra_ODEGUN` (koşulun vade günü) döner. Yazılan `STra_SatIsk` koşuldakiyle **ezilir**; yazılan `STra_SatIsk2` ve `STra_SatIsk3` 0 olarak döner.
 - **`KosulluHesapla: false`.** Yazılan iskontolar olduğu gibi kalır. `Stra_KosulK` ve `FatUst.KOSULKODU` yine de saklanır; `STra_ODEGUN` 0 döner, gerekiyorsa kendiniz verin.
 - **Koşul seçimi.** `FatUst.KOSULKODU` carinin koşulunu o belge için geçersiz kılar. Her satır kendi koşulunu `Stra_KosulK` ile alabilir (`tra` küçük harfle). İkisi de yanıtta geri yansır.
@@ -5977,7 +6002,7 @@ E-fatura ve e-arşiv faturada kullanılan GİB kodları. Listeler Logo'nun indir
 
 > **Tarihe dikkat.** XML'lerin en yenisi 2021-12-02 tarihlidir. GİB kod listelerini zaman zaman günceller (yeni tevkifat ve istisna kodları eklenir, adlar değişir). Faturada kullanmadan önce GİB'in güncel [e-Fatura kod listelerini](https://ebelge.gib.gov.tr/) kontrol edin.
 
-Netsis'te bu kodlar e-fatura başlık ve kalem alanlarında kullanılır. NetOpenX'te KDV istisna kodu `FatUst.EFatOzelKod` alanına yazılır: [Fatura ve irsaliye](/netopenx/fatura-ve-irsaliye/#fatust-alanlari). Tevkifatlı fatura örneği: [bahadirdogru.com](https://bahadirdogru.com/c-tevkifatl%C4%B1-fatura/).
+Netsis'te bu kodlar e-fatura başlık ve kalem alanlarında kullanılır. NetOpenX'te KDV istisna kodu `FatUst.EFatOzelKod` alanına yazılır: [Fatura ve irsaliye](/netopenx/fatura-ve-irsaliye/#fatust-alanlari). REST'te aynı alan kodu faturanın bütün kalemlerine yazar (`TBLKALEMDETAY.I_YEDEK1`); şirketin kullandığı kodlar `TBLEFATOZELKOD` tablosundadır: [canlı deneme](/rest/canli-denemeler/#kdv-istisna-kodu). Tevkifatlı fatura örneği: [bahadirdogru.com](https://bahadirdogru.com/c-tevkifatl%C4%B1-fatura/).
 
 ## KDV tevkifat kodları
 

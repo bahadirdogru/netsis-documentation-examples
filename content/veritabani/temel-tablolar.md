@@ -84,10 +84,22 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 |-------|--------|
 | `TBLFATUIRS` | Fatura ve irsaliye başlıkları (`FTIRSIP` 1, 2, 3, 4, 8, 9, A, B…). Toplamlar (`BRUTTUTAR`, `KDV`, `GENELTOPLAM`), vade, plasiyer, proje, `GIB_FATIRS_NO`. |
 | `TBLFATUEK` | Fatura ek bilgileri: `ACIK1..16` ek açıklamalar (NetOpenX'te `EKACK1..16`), teslim bilgileri. Anahtar: `FKOD`, `FATIRSNO`, `CKOD`, `SUBE_KODU`. Netsis'in bir kısım görünümleri (`FATURAOTR`, `SIPHAROTR` …) dört sütunla bağlar; diğerleri oturum şubesine süzülen `FATUEK` görünümü üzerinden üç sütunla bağlar. Oturum dışı okumada `SUBE_KODU` eşitliği eklenmelidir; tek şubeli kurulumda sonucu değiştirmez. Alanların ekrandaki adları şirkete göre verilir: satış belgelerinde `TBLSFATUPRM.ACIKLAR1..16`, alış belgelerinde `TBLAFATUPRM.ACIKLAR1..16`. |
+| `TBLKALEMDETAY` | Belge kaleminin ek bilgisi; kalem başına bir satır. `TABLOTIPI = 1` stok hareketidir ve bağ `REFINCKEYNO = TBLSTHAR.INCKEYNO` üzerindendir (`INCKEYNO` tablonun kendi anahtarıdır). `I_YEDEK1` faturanın **KDV istisna kodudur**: fatura başına seçilir, bütün kalemlere aynı değer yazılır, kodsuz belgede `NULL`. `KALEMISTISNA` sütunu gözlenen kurulumda boştu. Dizin: `TABLOTIPI, REFINCKEYNO` |
+| `TBLEFATOZELKOD` | E-belge özel kod listesi: `TIP`, `KOD`, `ACIKLAMA`. `TIP = 2` KDV istisna kodları, `TIP = 4` tevkifat kodları (gözlenen değerler). Fatura ekranındaki istisna kodu seçimi bu listeden gelir |
 | `TBLSIPAMAS` | Sipariş başlıkları (`FTIRSIP` 6 müşteri, 7 satıcı). `TIPI`: `2` yurt içi, `6` yurt dışı, `1` kapalı, `3` onaylanmamış. |
 | `TBLSIPATRA` | Sipariş kalemleri. Yapısı `TBLSTHAR` ile aynıdır (`STHAR_` önekli kolonlar). |
 
 `KOD1` ve `KOD2` değerleri `TBLOZELKOD1` ve `TBLOZELKOD2` tablolarındadır (`OZELKOD`, `ACIKLAMA`). Ekrandaki etiketleri («Satış Kodu» gibi) ne şirket veritabanında ne de ortak `NETSIS` veritabanında saklanır. Sipariş başlığı ve kalemindeki koşul alanları: [Fiyat koşulları](/veritabani/fiyat-kosullari/). Numara sayacı `TBLFATUNO`: [Sipariş hesaplama ve değiştirme](/rest/siparis-islemleri/#numara-sayaci-tblfatuno). Kayıt damgaları: [Kayıt kullanıcısı](/veritabani/kayit-kullanicisi/).
+
+Bir faturanın KDV istisna kodunu okumak (REST `GET` döndürmez, [ayrıntı](/rest/canli-denemeler/#kdv-istisna-kodu)):
+
+```sql
+SELECT TOP 1 k.I_YEDEK1
+FROM TBLSTHAR h WITH (NOLOCK)
+JOIN TBLKALEMDETAY k WITH (NOLOCK) ON k.TABLOTIPI = 1 AND k.REFINCKEYNO = h.INCKEYNO
+WHERE h.STHAR_FTIRSIP = '1' AND h.FISNO = 'ABC2026000000001' AND h.STHAR_ACIKLAMA = '120-01-001'
+  AND k.I_YEDEK1 > 0;
+```
 
 `TBLFATUIRS.TIPI` değerleri: `1` kapalı, `2` açık, `3` muhtelif, `4` iade, `5` zayi iade, `6` ithalat/ihracat. NetOpenX'teki `TFaturaTipi` enum'u (`ft_Kapali`, `ft_Acik`, `ft_Muhtelif`, `ft_Iade`, `ft_ZIade`, `ft_Ihracat`…) bu alana yazar.
 

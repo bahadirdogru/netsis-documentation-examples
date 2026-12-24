@@ -50,7 +50,7 @@ Denenmedi: `CopyItemSlip`, `GLSlips` yazma, `StatementsHeader`, üretim uçları
 - **Toplam 0 yazılması.** `KosulluHesapla` verilmezse varsayılanı `true`. Fiyatı olmayan stok kartında `STra_BF` sıfırlandı, satır ve başlık 0 yazıldı. `false` ile gövdedeki fiyat kullanıldı. Fiyatlı kartta davranış doğrulanmadı.
 - **Fiyat.** Yalnız `STra_NF` vermek yetmedi; `STra_BF` gerekli. Net fiyat sunucuda brüt ve iskontodan hesaplanıyor.
 - **KDV.** `STra_KDV` verilmezse stok kartındaki oran kullanılıyor; oran 0 olan kartta KDV 0 geldi.
-- **`Calculate` ile kayıt** aynı toplamı verdi. `Calculate` yanıtında satırdaki `STra_NF` ve `STra_KDV` 0 döndü; ilk turda net fiyat `YedekKalems` içinde görülmüştü. Net fiyatı `STra_BF` ve iskontolardan hesaplamak güvenlidir: [Calculate](/rest/siparis-islemleri/#calculate).
+- **`Calculate` ile kayıt** aynı toplamı verdi. `Calculate` yanıtında satırdaki `STra_NF` 0 döndü (`STra_KDV` stokun KDV oranını taşır: KDV'siz stokta 0, %20'lik stokta 20); ilk turda net fiyat `YedekKalems` içinde görülmüştü. Net fiyatı `STra_BF` ve iskontolardan hesaplamak güvenlidir: [Calculate](/rest/siparis-islemleri/#calculate).
 - **`Calculate` yanıtındaki `FATIRS_NO`** kullanılmamalı. Boş serili bir `TBLFATUNO` satırından üretilen, belgeyle ilgisiz bir değer döndü.
 
 ### Sipariş onayı
@@ -77,6 +77,19 @@ Stok kartında muhasebe detay kodu yoksa kayıt muhasebeleştirmede düşer: `St
 - `ItemSlip.FatUst.EKACK1` yeni belgeye yazılmadı.
 - Fatura kesilen irsaliyenin `FTIRSIP` değeri `3`'ten `A`'ya döner; fatura silinince `3`'e geri döner.
 - Fatura ve irsaliye silmek stok ve cari hareketlerini geri aldı.
+
+## KDV istisna kodu
+
+Satış faturasının KDV istisna kodu `FatUst.EFatOzelKod` alanıyla yazıldı (tam sayı; kodlar: [E-belge kod listeleri](/logo-araclari/e-belge-kodlari/#kdv-istisna-kodlari)).
+
+- **Yeni fatura.** `POST api/v2/ItemSlips` (`ftSFat`) gövdesindeki kod faturanın **bütün stok kalemlerine** yazılır: `TBLKALEMDETAY.I_YEDEK1`, kalem başına bir satır ([tablo](/veritabani/temel-tablolar/#fatura-irsaliye-siparis)). Netsis ekranında da kod fatura başına seçilir ve kalemlere işlenir.
+- **Boş kod.** Alan gönderilmezse ya da `0` giderse kalem detayı satırı yine açılır, `I_YEDEK1` `NULL` kalır.
+- **İrsaliyeden fatura.** `IrsToFat` gövdesinde `ItemSlip.FatUst.EFatOzelKod` yeni faturanın kalemlerine aynı biçimde yazılır; alan yoksa `NULL`. Kaynak irsaliyenin kalemlerinde kod yoktur. `SiparisToIrsFat` aynı gövdeyi alır; siparişten faturada kodun yazıldığı doğrulanmadı.
+- **`Calculate`** alanı kabul eder, hesabı değiştirmez; yanıtın `FatUst.EFatOzelKod` alanı gönderilen değeri taşır.
+- **Okuma.** `GET api/v2/ItemSlips/{id}` kodu döndürmez: kodlu faturada da `FatUst.EFatOzelKod` 0 gelir. Kodu SQL ile `TBLKALEMDETAY` tablosundan okuyun.
+- **Denetim.** Servis gövdedeki kodun `TBLEFATOZELKOD` listesinde olup olmadığına bakmaz; denetimi entegrasyon yapmalıdır.
+
+Yazılan değerler her denemede tablodan okunarak doğrulandı; deneme belgeleri silindi.
 
 ## Numara
 

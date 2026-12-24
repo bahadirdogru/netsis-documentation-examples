@@ -114,7 +114,7 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <li><strong>Toplam 0 yazılması.</strong> <code>KosulluHesapla</code> verilmezse varsayılanı <code>true</code>. Fiyatı olmayan stok kartında <code>STra_BF</code> sıfırlandı, satır ve başlık 0 yazıldı. <code>false</code> ile gövdedeki fiyat kullanıldı. Fiyatlı kartta davranış doğrulanmadı.</li>
 <li><strong>Fiyat.</strong> Yalnız <code>STra_NF</code> vermek yetmedi; <code>STra_BF</code> gerekli. Net fiyat sunucuda brüt ve iskontodan hesaplanıyor.</li>
 <li><strong>KDV.</strong> <code>STra_KDV</code> verilmezse stok kartındaki oran kullanılıyor; oran 0 olan kartta KDV 0 geldi.</li>
-<li><strong><code>Calculate</code> ile kayıt</strong> aynı toplamı verdi. <code>Calculate</code> yanıtında satırdaki <code>STra_NF</code> ve <code>STra_KDV</code> 0 döndü; ilk turda net fiyat <code>YedekKalems</code> içinde görülmüştü. Net fiyatı <code>STra_BF</code> ve iskontolardan hesaplamak güvenlidir: <a href="/rest/siparis-islemleri/#calculate">Calculate</a>.</li>
+<li><strong><code>Calculate</code> ile kayıt</strong> aynı toplamı verdi. <code>Calculate</code> yanıtında satırdaki <code>STra_NF</code> 0 döndü (<code>STra_KDV</code> stokun KDV oranını taşır: KDV&#39;siz stokta 0, %20&#39;lik stokta 20); ilk turda net fiyat <code>YedekKalems</code> içinde görülmüştü. Net fiyatı <code>STra_BF</code> ve iskontolardan hesaplamak güvenlidir: <a href="/rest/siparis-islemleri/#calculate">Calculate</a>.</li>
 <li><strong><code>Calculate</code> yanıtındaki <code>FATIRS_NO</code></strong> kullanılmamalı. Boş serili bir <a class="tbl" href="/veritabani/tablolar/tblfatuno/"><code>TBLFATUNO</code></a> satırından üretilen, belgeyle ilgisiz bir değer döndü.</li>
 </ul>
 <h3 id="siparis-onayi"><a class="anchor" href="#siparis-onayi" aria-hidden="true">#</a>Sipariş onayı</h3>
@@ -136,6 +136,17 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <li>Fatura kesilen irsaliyenin <code>FTIRSIP</code> değeri <code>3</code>&#39;ten <code>A</code>&#39;ya döner; fatura silinince <code>3</code>&#39;e geri döner.</li>
 <li>Fatura ve irsaliye silmek stok ve cari hareketlerini geri aldı.</li>
 </ul>
+<h2 id="kdv-istisna-kodu"><a class="anchor" href="#kdv-istisna-kodu" aria-hidden="true">#</a>KDV istisna kodu</h2>
+<p>Satış faturasının KDV istisna kodu <code>FatUst.EFatOzelKod</code> alanıyla yazıldı (tam sayı; kodlar: <a href="/logo-araclari/e-belge-kodlari/#kdv-istisna-kodlari">E-belge kod listeleri</a>).</p>
+<ul>
+<li><strong>Yeni fatura.</strong> <code>POST api/v2/ItemSlips</code> (<code>ftSFat</code>) gövdesindeki kod faturanın <strong>bütün stok kalemlerine</strong> yazılır: <code>TBLKALEMDETAY.I_YEDEK1</code>, kalem başına bir satır (<a href="/veritabani/temel-tablolar/#fatura-irsaliye-siparis">tablo</a>). Netsis ekranında da kod fatura başına seçilir ve kalemlere işlenir.</li>
+<li><strong>Boş kod.</strong> Alan gönderilmezse ya da <code>0</code> giderse kalem detayı satırı yine açılır, <code>I_YEDEK1</code> <code>NULL</code> kalır.</li>
+<li><strong>İrsaliyeden fatura.</strong> <code>IrsToFat</code> gövdesinde <code>ItemSlip.FatUst.EFatOzelKod</code> yeni faturanın kalemlerine aynı biçimde yazılır; alan yoksa <code>NULL</code>. Kaynak irsaliyenin kalemlerinde kod yoktur. <code>SiparisToIrsFat</code> aynı gövdeyi alır; siparişten faturada kodun yazıldığı doğrulanmadı.</li>
+<li><strong><code>Calculate</code></strong> alanı kabul eder, hesabı değiştirmez; yanıtın <code>FatUst.EFatOzelKod</code> alanı gönderilen değeri taşır.</li>
+<li><strong>Okuma.</strong> <code>GET api/v2/ItemSlips/{id}</code> kodu döndürmez: kodlu faturada da <code>FatUst.EFatOzelKod</code> 0 gelir. Kodu SQL ile <a class="tbl" href="/veritabani/tablolar/tblkalemdetay/"><code>TBLKALEMDETAY</code></a> tablosundan okuyun.</li>
+<li><strong>Denetim.</strong> Servis gövdedeki kodun <a class="tbl" href="/veritabani/tablolar/tblefatozelkod/"><code>TBLEFATOZELKOD</code></a> listesinde olup olmadığına bakmaz; denetimi entegrasyon yapmalıdır.</li>
+</ul>
+<p>Yazılan değerler her denemede tablodan okunarak doğrulandı; deneme belgeleri silindi.</p>
 <h2 id="numara"><a class="anchor" href="#numara" aria-hidden="true">#</a>Numara</h2>
 <ul>
 <li><code>POST</code> yanıtındaki <code>FATIRS_NO</code> esas alınmalı; <code>Seri</code> her belge tipinde uygulanmadı.</li>
