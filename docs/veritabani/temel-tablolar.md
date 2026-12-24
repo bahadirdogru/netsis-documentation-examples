@@ -67,12 +67,12 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 | `STHAR_GCMIK` | Miktar (ana birimde) |
 | `STHAR_NF` / `STHAR_BF` | Net / brüt birim fiyat |
 | `STHAR_FTIRSIP` | Belge tipi (bkz. [FTIRSIP](/genel-bakis/#belge-tipi-alani-ftirsip)) |
-| `STHAR_HTUR` | Hareket türü: `A` devir (belgesiz A satırları yıl açılışı ya da sayım düzeltme kaydı olabilir; tarihine bakın; ambar fişinde «Devir» hareket türü de A yazar), `J` fatura, `H` faturalanmamış irsaliye kalemi, `B` depolar arası, `N` faturalanmış irsaliye kalemi (bir kurulumda miktarı 0 görüldü, miktarı fatura kalemi taşıyordu), `L` iade, `C` üretim, `D` muhtelif, `I` kapalı fatura, `K` muhtelif müşteri faturası, `M` zayi iade … |
+| `STHAR_HTUR` | Hareket türü: `A` devir (belgesiz A satırları yıl açılışı ya da sayım düzeltme kaydı olabilir; tarihine bakın; ambar fişinde «Devir» hareket türü de A yazar), `J` fatura, `H` faturalanmamış irsaliye kalemi, `B` depolar arası, `N` faturalanmış irsaliye kalemi (bir kurulumda miktarı 0 görüldü, miktarı fatura kalemi taşıyordu), `L` iade, `C` üretim, `D` muhtelif, `I` kapalı fatura, `K` muhtelif müşteri faturası, `M` zayi iade, `E` maliyet kalemi (Netsis'in standart görünümleri bu kalemde tutarı miktarla çarpmadan `STHAR_NF`'in kendisi olarak okur; gözlenen veride `E` kalemi yoktu, **doğrulanmadı**) … Bu değerler `TBLSTHAR` içindir; sipariş kaleminde (`TBLSIPATRA`) aynı sütunun anlamı başkadır: `H` açık, `K` kapalı, `E` revize edilmiş kalem |
 | `STHAR_BGTIP` | Kaynak: `F` faturadan, `I` irsaliyeden, `U`/`V` üretim girişi/çıkışı |
 | `STHAR_ACIKLAMA` | **Fatura ve irsaliye kalemlerinde cari kodunu tutar.** Adı yanıltıcıdır. |
 | `FISNO` | Bağlı belge numarası (`TBLFATUIRS.FATIRS_NO`) |
 | `STHAR_SIPNUM` | Bağlı sipariş numarası |
-| `IRSALIYE_NO` | Faturalanmış irsaliyenin numarası |
+| `IRSALIYE_NO` | Fatura kaleminde (`STHAR_FTIRSIP` 1 / 2) faturalanan irsaliyenin numarası; faturalanmış irsaliyenin kendi kaleminde (`STHAR_FTIRSIP` A / B) faturanın numarası. Siparişten doğrudan kesilen faturada boştur. Bkz. [Faturalanmış irsaliyenin kalemleri](#faturalanmis-irsaliyenin-kalemleri) |
 | `DEPO_KODU` | Depo |
 
 ## Fatura, irsaliye, sipariş
@@ -84,7 +84,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 | `TBLKALEMDETAY` | Belge kaleminin ek bilgisi; kalem başına bir satır. `TABLOTIPI = 1` stok hareketidir ve bağ `REFINCKEYNO = TBLSTHAR.INCKEYNO` üzerindendir (`INCKEYNO` tablonun kendi anahtarıdır). `I_YEDEK1` faturanın **KDV istisna kodudur**: fatura başına seçilir, bütün kalemlere aynı değer yazılır, kodsuz belgede `NULL`. `KALEMISTISNA` sütunu gözlenen kurulumda boştu. Dizin: `TABLOTIPI, REFINCKEYNO` |
 | `TBLEFATOZELKOD` | E-belge özel kod listesi: `TIP`, `KOD`, `ACIKLAMA`. `TIP = 2` KDV istisna kodları, `TIP = 4` tevkifat kodları (gözlenen değerler). Fatura ekranındaki istisna kodu seçimi bu listeden gelir |
 | `TBLSIPAMAS` | Sipariş başlıkları (`FTIRSIP` 6 müşteri, 7 satıcı). `TIPI`: `2` yurt içi, `6` yurt dışı, `1` kapalı, `3` onaylanmamış. |
-| `TBLSIPATRA` | Sipariş kalemleri. Yapısı `TBLSTHAR` ile aynıdır (`STHAR_` önekli kolonlar). |
+| `TBLSIPATRA` | Sipariş kalemleri. Yapısı `TBLSTHAR` ile aynıdır (`STHAR_` önekli kolonlar); `STHAR_HTUR` burada kalemin durumudur (`H` açık, `K` kapalı, `E` revize edilmiş). |
 
 `KOD1` ve `KOD2` değerleri `TBLOZELKOD1` ve `TBLOZELKOD2` tablolarındadır (`OZELKOD`, `ACIKLAMA`). Ekrandaki etiketleri («Satış Kodu» gibi) ne şirket veritabanında ne de ortak `NETSIS` veritabanında saklanır. Sipariş başlığı ve kalemindeki koşul alanları: [Fiyat koşulları](/veritabani/fiyat-kosullari/). Numara sayacı `TBLFATUNO`: [Sipariş hesaplama ve değiştirme](/rest/siparis-islemleri/#numara-sayaci-tblfatuno). Kayıt damgaları: [Kayıt kullanıcısı](/veritabani/kayit-kullanicisi/).
 
@@ -97,6 +97,40 @@ JOIN TBLKALEMDETAY k WITH (NOLOCK) ON k.TABLOTIPI = 1 AND k.REFINCKEYNO = h.INCK
 WHERE h.STHAR_FTIRSIP = '1' AND h.FISNO = 'ABC2026000000001' AND h.STHAR_ACIKLAMA = '120-01-001'
   AND k.I_YEDEK1 > 0;
 ```
+
+### Belge toplamları
+
+Sipariş (`TBLSIPAMAS`) ve fatura / irsaliye (`TBLFATUIRS`) başlığı toplamları aynı adlarla tutar:
+
+| Kolon | Anlam |
+|-------|-------|
+| `BRUTTUTAR` | Brüt tutar (iskontolardan önce, KDV hariç) |
+| `SAT_ISKT` | Satır iskontolarının toplamı |
+| `MFAZ_ISKT` | Mal fazlası iskontosu |
+| `GEN_ISK1T` … `GEN_ISK3T` | Genel (belge altı) iskonto tutarları; oranları `GEN_ISK1O` … `GEN_ISK3O` (yüzde) |
+| `FAT_ALTM1`, `FAT_ALTM2` | Belge altı masraflar |
+| `KDV` | KDV toplamı |
+| `YUVARLAMA` | Yuvarlama farkı |
+| `GENELTOPLAM` | Genel toplam |
+| `KDV_DAHILMI` | `E` / `H`: fiyatlar KDV dahil mi |
+
+Ara toplam = `BRUTTUTAR − SAT_ISKT − MFAZ_ISKT − GEN_ISK1T − GEN_ISK2T − GEN_ISK3T`; belge altı masraf varsa eklenir. Genel toplam = ara toplam + `KDV` + `YUVARLAMA`. Bir test kurulumunda iskontolu ve KDV'li belgelerde bu eşitlik tuttu. Genel iskonto kalem satırına yazılmaz: kalemin KDV'sini kalemden hesaplarken kalem netini genel iskontonun payı kadar düşürün (`1 − (GEN_ISK1T + GEN_ISK2T + GEN_ISK3T) / (BRUTTUTAR − SAT_ISKT − MFAZ_ISKT)`), yoksa kalem KDV'lerinin toplamı başlıktaki `KDV`'yi geçer. `KDV_DAHILMI = 'E'` belgede kalem tutarlarının nasıl okunacağı **doğrulanmadı** (gözlenen verideki bütün belgeler `H` idi); belge çıktısında toplamları kalemlerden yeniden hesaplamak yerine başlıktan alın.
+
+### Faturalanmış irsaliyenin kalemleri
+
+İrsaliye faturalanınca başlığı `FTIRSIP` 3 → `A` (satış) ya da 4 → `B` (alış) olur; kendi kalemleri `STHAR_HTUR = 'N'` olur ve bir test kurulumunda hepsinin miktarı (`STHAR_GCMIK`) 0'dı. Miktar ve tutar faturanın kalemlerindedir. Faturalanmış irsaliyeyi kalemleriyle göstermek için faturanın kalemlerini okuyun: `IRSALIYE_NO` irsaliyenin numarasıdır, `STHAR_ACIKLAMA` caridir, `STHAR_FTIRSIP` satış irsaliyesi (`A`) için `1`, alış irsaliyesi (`B`) için `2`'dir.
+
+```sql
+-- Faturalanmış satış irsaliyesinin (FTIRSIP 'A') kalemleri: faturanın satırlarından
+SELECT h.STOK_KODU, h.STHAR_GCMIK, h.STHAR_BF, h.STHAR_NF, h.STHAR_KDV, h.FISNO AS FATURA_NO
+FROM TBLSTHAR h WITH (NOLOCK)
+WHERE h.STHAR_FTIRSIP  = '1'                  -- alış irsaliyesi ('B') için '2'
+  AND h.IRSALIYE_NO    = 'ABC2026000000001'   -- irsaliyenin numarası
+  AND h.STHAR_ACIKLAMA = '120-01-001'         -- cari kodu
+ORDER BY h.SIRA, h.INCKEYNO;
+```
+
+Bir test kurulumunda örneklenen faturalanmış irsaliyelerin hepsinde kalemler bu yolla bulundu. Fatura sonradan değiştirildiyse kalemlerin toplamı irsaliye başlığındaki toplamla birebir tutmayabilir; toplamı irsaliyenin kendi başlığından okuyun. Sorgu satır döndürmezse irsaliyenin kendi kalemlerine (`STHAR_FTIRSIP` A / B, `FISNO` = irsaliye no) dönün. Fatura silinince irsaliye `FTIRSIP` 3 / 4'e geri döner.
 
 `TBLFATUIRS.TIPI` değerleri: `1` kapalı, `2` açık, `3` muhtelif, `4` iade, `5` zayi iade, `6` ithalat/ihracat. NetOpenX'teki `TFaturaTipi` enum'u (`ft_Kapali`, `ft_Acik`, `ft_Muhtelif`, `ft_Iade`, `ft_ZIade`, `ft_Ihracat`…) bu alana yazar.
 
@@ -126,7 +160,7 @@ WHERE h.STHAR_FTIRSIP = '1' AND h.FISNO = 'ABC2026000000001' AND h.STHAR_ACIKLAM
 | `TBLBCEK`, `TBLBSEN` | Borç çekleri / senetleri; cari `SC_VERILENK` |
 | `TBLPROJE` | Proje kodları (`PROJE_KODU`, `PROJE_ACIKLAMA`, `TUR`). `PROJE_KODU` sipariş ve fatura başlıklarında ve satırlarında, çek / senet tablolarında, cari hareketlerde, muhasebe satırlarında, stok hareketlerinde ve üretim tablolarında bulunur; banka teminat tablosunda adı `PROJEKODU`'dur |
 | `TBLMASRAF` | Masraf merkezleri (`MKOD`) |
-| `TBLISLETMELER`, `TBLSUBELER` | İşletme ve şube tanımları |
+| `TBLISLETMELER`, `TBLSUBELER` | İşletme ve şube tanımları. `TBLSUBELER` şube başına bir satırdır (`SUBE_KODU`, `ISLETME_KODU`, `MERKEZMI`) ve şubenin belge başlığı bilgilerini tutar: `UNVAN`, `ADRES`, `ILCE`, `VDAIRE`, `VNO`, `TEL`, `EMAIL`, `WEBADRESI`. Kendi belge çıktınızda firma başlığını belgenin `SUBE_KODU` satırından okuyabilirsiniz |
 
 ## Şirket listesi (ana veritabanı)
 
