@@ -679,12 +679,12 @@ File.WriteAllBytes(<span class="hljs-string">@&quot;C:\Temp\fatura.pdf&quot;</sp
 <tr>
 <td>POST</td>
 <td><code>api/v2/FinishedGoodsReceiptWChanges/ReceiptProduce</code></td>
-<td>Fişi üret ve kaydet (<code>FisUret</code> + <code>Kaydet</code>)</td>
+<td>Fişi üret; <code>KayitlaraGecilsin: false</code> iken yazmadan <code>Kalem</code> satırlarını döndürür</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>api/v2/FinishedGoodsReceiptWChanges/Save</code></td>
-<td>Son üretilen fişi sakla</td>
+<td>Fişi sakla; <code>Kalem</code> içindeki tüketim miktarı değiştirilebilir</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -692,7 +692,7 @@ File.WriteAllBytes(<span class="hljs-string">@&quot;C:\Temp\fatura.pdf&quot;</sp
 <td>İş emrinden getir (<code>IsEmrindenGetir</code>)</td>
 </tr>
 </tbody></table></div>
-<p><code>UretSon_Depo</code> giriş deposu, <code>I_Yedek1</code> çıkış deposu, <code>BAKIYE_DEPO</code> = <code>0</code> verilen depo / <code>1</code> tüm depolar. <a href="/rest/json-ornekleri/#serbest-uretim">Örnek</a>.</p>
+<p><code>UretSon_Depo</code> giriş deposu, <code>I_Yedek1</code> çıkış deposu, <code>BAKIYE_DEPO</code> = <code>0</code> verilen depo / <code>1</code> tüm depolar. <a href="/rest/json-ornekleri/#serbest-uretim">Örnek</a>. Denenmiş akış ve davranışlar: <a href="/rest/uretim-islemleri/">Üretim işlemleri</a>.</p>
 <h3 id="is-emri-recete-mrp"><a class="anchor" href="#is-emri-recete-mrp" aria-hidden="true">#</a>İş emri, reçete, MRP</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -704,6 +704,14 @@ File.WriteAllBytes(<span class="hljs-string">@&quot;C:\Temp\fatura.pdf&quot;</sp
 <tbody><tr>
 <td><code>POST api/v2/ProductionOrder</code></td>
 <td>İş emri kaydı (<code>JIsEmri</code>). <a href="/rest/json-ornekleri/#is-emri">Örnek</a></td>
+</tr>
+<tr>
+<td><code>GET</code> / <code>DELETE api/v2/ProductionOrder/{id}</code></td>
+<td>İş emrini oku, sil (<code>id</code> = iş emri numarası). <code>PUT</code> 9.0.72.5&#39;te uygulanmamış</td>
+</tr>
+<tr>
+<td><code>GET</code> / <code>PUT</code> / <code>DELETE api/v2/BOM/{id}</code>, <code>POST api/v2/BOM</code></td>
+<td>Reçete (<code>id</code> = mamul kodu); <code>POST api/v2/BOM/DeleteBOMItem</code> satır siler</td>
 </tr>
 <tr>
 <td><code>Mrp</code>, <code>PlanningRecord</code>, <code>BOM</code>, <code>ProcessControl</code>, <code>ProductMaterialCost</code>, <code>QualityControls</code>, <code>MaintenanceOrders</code></td>

@@ -39,5 +39,6 @@ Logo'nun örnek kodları çalışma garantisi vermez. Kopyalamadan önce derleyi
 11. `CheckAndPNotesMain` listesinin neden `[null]` döndüğü ve bordronun REST ile nasıl silineceği.
 12. `SafeDeposits` kaydında `Fisno` verilmezse numaranın nasıl üretildiği.
 13. `GET services/SafeDeposits` yanıtı geçersiz JSON (sondaki virgül) ve `helpinfo?apiId=SafeDeposits` `API not found` döner; başka kaynaklarda da olup olmadığı taranmadı.
+14. `POST api/v2/BOM` ile yazılan yeni reçete satırının neden REST ile okunamadığı (`OPKODU` boş metin mi, `BASLANGIC_TARIHI` yazım günü mü) ve ertesi gün okunup okunmadığı ([Üretim işlemleri](/rest/uretim-islemleri/#yeni-recete)).
 
 Bu soruların yanıtını biliyorsanız [GitHub'da](https://github.com/bahadirdogru/netsis-documentation-examples) katkıda bulunun.

@@ -53,6 +53,7 @@
       "/rest/json-ornekleri/",
       "/rest/canli-denemeler/",
       "/rest/siparis-islemleri/",
+      "/rest/uretim-islemleri/",
       "/rest/kimlikler-ve-enumlar/",
       "/rest/transaction-ve-hatalar/",
       "/rest/guvenlik/",

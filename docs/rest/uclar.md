@@ -289,17 +289,19 @@ new DynamicWarehsSlipsManager(oAuth2).PostInternal(dyn);
 | GET | `api/v2/FinishedGoodsReceiptWChanges` | Kayıtlar (sıralama `UretSon_FisNo`, `UretSon_Tarih`) |
 | GET | `api/v2/FinishedGoodsReceiptWChanges/{id}` | Tek fiş (`id` = `UretSon_FisNo`; `FisYukle`) |
 | DELETE | `api/v2/FinishedGoodsReceiptWChanges/{id}` | Sil |
-| POST | `api/v2/FinishedGoodsReceiptWChanges/ReceiptProduce` | Fişi üret ve kaydet (`FisUret` + `Kaydet`) |
-| POST | `api/v2/FinishedGoodsReceiptWChanges/Save` | Son üretilen fişi sakla |
+| POST | `api/v2/FinishedGoodsReceiptWChanges/ReceiptProduce` | Fişi üret; `KayitlaraGecilsin: false` iken yazmadan `Kalem` satırlarını döndürür |
+| POST | `api/v2/FinishedGoodsReceiptWChanges/Save` | Fişi sakla; `Kalem` içindeki tüketim miktarı değiştirilebilir |
 | GET | `api/v2/FinishedGoodsReceiptWChanges/GetFromProductionOrder/{id}` | İş emrinden getir (`IsEmrindenGetir`) |
 
-`UretSon_Depo` giriş deposu, `I_Yedek1` çıkış deposu, `BAKIYE_DEPO` = `0` verilen depo / `1` tüm depolar. [Örnek](/rest/json-ornekleri/#serbest-uretim).
+`UretSon_Depo` giriş deposu, `I_Yedek1` çıkış deposu, `BAKIYE_DEPO` = `0` verilen depo / `1` tüm depolar. [Örnek](/rest/json-ornekleri/#serbest-uretim). Denenmiş akış ve davranışlar: [Üretim işlemleri](/rest/uretim-islemleri/).
 
 ### İş emri, reçete, MRP
 
 | Yol | Açıklama |
 |-----|----------|
 | `POST api/v2/ProductionOrder` | İş emri kaydı (`JIsEmri`). [Örnek](/rest/json-ornekleri/#is-emri) |
+| `GET` / `DELETE api/v2/ProductionOrder/{id}` | İş emrini oku, sil (`id` = iş emri numarası). `PUT` 9.0.72.5'te uygulanmamış |
+| `GET` / `PUT` / `DELETE api/v2/BOM/{id}`, `POST api/v2/BOM` | Reçete (`id` = mamul kodu); `POST api/v2/BOM/DeleteBOMItem` satır siler |
 | `Mrp`, `PlanningRecord`, `BOM`, `ProcessControl`, `ProductMaterialCost`, `QualityControls`, `MaintenanceOrders` | Uç yolları sürüme göre `api/v2/help`'ten alınmalı; yönetici metotları [istemci kütüphanesinde](/rest/istemci-kutuphanesi/) |
 
 ## Sipariş, makbuz ve diğer belgeler

@@ -166,6 +166,10 @@
     "url": "/rest/siparis-islemleri/"
    },
    {
+    "title": "Üretim işlemleri",
+    "url": "/rest/uretim-islemleri/"
+   },
+   {
     "title": "Kimlikler ve enum'lar",
     "url": "/rest/kimlikler-ve-enumlar/"
    },
