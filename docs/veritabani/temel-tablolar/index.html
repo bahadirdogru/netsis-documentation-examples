@@ -142,7 +142,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><code>STHAR_HTUR</code></td>
-<td>Hareket türü: <code>A</code> devir (belgesiz A satırları yıl açılışı ya da sayım düzeltme kaydı olabilir; tarihine bakın; ambar fişinde «Devir» hareket türü de A yazar), <code>J</code> fatura, <code>H</code> faturalanmamış irsaliye kalemi, <code>B</code> depolar arası, <code>N</code> faturalanmış irsaliye kalemi (bir kurulumda miktarı 0 görüldü, miktarı fatura kalemi taşıyordu), <code>L</code> iade, <code>C</code> üretim, <code>D</code> muhtelif, <code>I</code> kapalı fatura, <code>K</code> muhtelif müşteri faturası, <code>M</code> zayi iade …</td>
+<td>Hareket türü: <code>A</code> devir (belgesiz A satırları yıl açılışı ya da sayım düzeltme kaydı olabilir; tarihine bakın; ambar fişinde «Devir» hareket türü de A yazar), <code>J</code> fatura, <code>H</code> faturalanmamış irsaliye kalemi, <code>B</code> depolar arası, <code>N</code> faturalanmış irsaliye kalemi (bir kurulumda miktarı 0 görüldü, miktarı fatura kalemi taşıyordu), <code>L</code> iade, <code>C</code> üretim, <code>D</code> muhtelif, <code>I</code> kapalı fatura, <code>K</code> muhtelif müşteri faturası, <code>M</code> zayi iade, <code>E</code> maliyet kalemi (Netsis&#39;in standart görünümleri bu kalemde tutarı miktarla çarpmadan <code>STHAR_NF</code>&#39;in kendisi olarak okur; gözlenen veride <code>E</code> kalemi yoktu, <strong>doğrulanmadı</strong>) … Bu değerler <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a> içindir; sipariş kaleminde (<a class="tbl" href="/veritabani/tablolar/tblsipatra/"><code>TBLSIPATRA</code></a>) aynı sütunun anlamı başkadır: <code>H</code> açık, <code>K</code> kapalı, <code>E</code> revize edilmiş kalem</td>
 </tr>
 <tr>
 <td><code>STHAR_BGTIP</code></td>
@@ -162,7 +162,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><code>IRSALIYE_NO</code></td>
-<td>Faturalanmış irsaliyenin numarası</td>
+<td>Fatura kaleminde (<code>STHAR_FTIRSIP</code> 1 / 2) faturalanan irsaliyenin numarası; faturalanmış irsaliyenin kendi kaleminde (<code>STHAR_FTIRSIP</code> A / B) faturanın numarası. Siparişten doğrudan kesilen faturada boştur. Bkz. <a href="#faturalanmis-irsaliyenin-kalemleri">Faturalanmış irsaliyenin kalemleri</a></td>
 </tr>
 <tr>
 <td><code>DEPO_KODU</code></td>
@@ -199,7 +199,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblsipatra/"><code>TBLSIPATRA</code></a></td>
-<td>Sipariş kalemleri. Yapısı <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a> ile aynıdır (<code>STHAR_</code> önekli kolonlar).</td>
+<td>Sipariş kalemleri. Yapısı <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a> ile aynıdır (<code>STHAR_</code> önekli kolonlar); <code>STHAR_HTUR</code> burada kalemin durumudur (<code>H</code> açık, <code>K</code> kapalı, <code>E</code> revize edilmiş).</td>
 </tr>
 </tbody></table></div>
 <p><code>KOD1</code> ve <code>KOD2</code> değerleri <a class="tbl" href="/veritabani/tablolar/tblozelkod1/"><code>TBLOZELKOD1</code></a> ve <a class="tbl" href="/veritabani/tablolar/tblozelkod2/"><code>TBLOZELKOD2</code></a> tablolarındadır (<code>OZELKOD</code>, <code>ACIKLAMA</code>). Ekrandaki etiketleri («Satış Kodu» gibi) ne şirket veritabanında ne de ortak <code>NETSIS</code> veritabanında saklanır. Sipariş başlığı ve kalemindeki koşul alanları: <a href="/veritabani/fiyat-kosullari/">Fiyat koşulları</a>. Numara sayacı <a class="tbl" href="/veritabani/tablolar/tblfatuno/"><code>TBLFATUNO</code></a>: <a href="/rest/siparis-islemleri/#numara-sayaci-tblfatuno">Sipariş hesaplama ve değiştirme</a>. Kayıt damgaları: <a href="/veritabani/kayit-kullanicisi/">Kayıt kullanıcısı</a>.</p>
@@ -209,6 +209,63 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <span class="hljs-keyword">JOIN</span> TBLKALEMDETAY k <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> k.TABLOTIPI <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> k.REFINCKEYNO <span class="hljs-operator">=</span> h.INCKEYNO
 <span class="hljs-keyword">WHERE</span> h.STHAR_FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> h.FISNO <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2026000000001&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>
   <span class="hljs-keyword">AND</span> k.I_YEDEK1 <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>;</code></pre>
+<h3 id="belge-toplamlari"><a class="anchor" href="#belge-toplamlari" aria-hidden="true">#</a>Belge toplamları</h3>
+<p>Sipariş (<a class="tbl" href="/veritabani/tablolar/tblsipamas/"><code>TBLSIPAMAS</code></a>) ve fatura / irsaliye (<a class="tbl" href="/veritabani/tablolar/tblfatuirs/"><code>TBLFATUIRS</code></a>) başlığı toplamları aynı adlarla tutar:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kolon</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BRUTTUTAR</code></td>
+<td>Brüt tutar (iskontolardan önce, KDV hariç)</td>
+</tr>
+<tr>
+<td><code>SAT_ISKT</code></td>
+<td>Satır iskontolarının toplamı</td>
+</tr>
+<tr>
+<td><code>MFAZ_ISKT</code></td>
+<td>Mal fazlası iskontosu</td>
+</tr>
+<tr>
+<td><code>GEN_ISK1T</code> … <code>GEN_ISK3T</code></td>
+<td>Genel (belge altı) iskonto tutarları; oranları <code>GEN_ISK1O</code> … <code>GEN_ISK3O</code> (yüzde)</td>
+</tr>
+<tr>
+<td><code>FAT_ALTM1</code>, <code>FAT_ALTM2</code></td>
+<td>Belge altı masraflar</td>
+</tr>
+<tr>
+<td><code>KDV</code></td>
+<td>KDV toplamı</td>
+</tr>
+<tr>
+<td><code>YUVARLAMA</code></td>
+<td>Yuvarlama farkı</td>
+</tr>
+<tr>
+<td><code>GENELTOPLAM</code></td>
+<td>Genel toplam</td>
+</tr>
+<tr>
+<td><code>KDV_DAHILMI</code></td>
+<td><code>E</code> / <code>H</code>: fiyatlar KDV dahil mi</td>
+</tr>
+</tbody></table></div>
+<p>Ara toplam = <code>BRUTTUTAR − SAT_ISKT − MFAZ_ISKT − GEN_ISK1T − GEN_ISK2T − GEN_ISK3T</code>; belge altı masraf varsa eklenir. Genel toplam = ara toplam + <code>KDV</code> + <code>YUVARLAMA</code>. Bir test kurulumunda iskontolu ve KDV&#39;li belgelerde bu eşitlik tuttu. Genel iskonto kalem satırına yazılmaz: kalemin KDV&#39;sini kalemden hesaplarken kalem netini genel iskontonun payı kadar düşürün (<code>1 − (GEN_ISK1T + GEN_ISK2T + GEN_ISK3T) / (BRUTTUTAR − SAT_ISKT − MFAZ_ISKT)</code>), yoksa kalem KDV&#39;lerinin toplamı başlıktaki <code>KDV</code>&#39;yi geçer. <code>KDV_DAHILMI = &#39;E&#39;</code> belgede kalem tutarlarının nasıl okunacağı <strong>doğrulanmadı</strong> (gözlenen verideki bütün belgeler <code>H</code> idi); belge çıktısında toplamları kalemlerden yeniden hesaplamak yerine başlıktan alın.</p>
+<h3 id="faturalanmis-irsaliyenin-kalemleri"><a class="anchor" href="#faturalanmis-irsaliyenin-kalemleri" aria-hidden="true">#</a>Faturalanmış irsaliyenin kalemleri</h3>
+<p>İrsaliye faturalanınca başlığı <code>FTIRSIP</code> 3 → <code>A</code> (satış) ya da 4 → <code>B</code> (alış) olur; kendi kalemleri <code>STHAR_HTUR = &#39;N&#39;</code> olur ve bir test kurulumunda hepsinin miktarı (<code>STHAR_GCMIK</code>) 0&#39;dı. Miktar ve tutar faturanın kalemlerindedir. Faturalanmış irsaliyeyi kalemleriyle göstermek için faturanın kalemlerini okuyun: <code>IRSALIYE_NO</code> irsaliyenin numarasıdır, <code>STHAR_ACIKLAMA</code> caridir, <code>STHAR_FTIRSIP</code> satış irsaliyesi (<code>A</code>) için <code>1</code>, alış irsaliyesi (<code>B</code>) için <code>2</code>&#39;dir.</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Faturalanmış satış irsaliyesinin (FTIRSIP &#x27;A&#x27;) kalemleri: faturanın satırlarından</span>
+<span class="hljs-keyword">SELECT</span> h.STOK_KODU, h.STHAR_GCMIK, h.STHAR_BF, h.STHAR_NF, h.STHAR_KDV, h.FISNO <span class="hljs-keyword">AS</span> FATURA_NO
+<span class="hljs-keyword">FROM</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> h.STHAR_FTIRSIP  <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1&#x27;</span>                  <span class="hljs-comment">-- alış irsaliyesi (&#x27;B&#x27;) için &#x27;2&#x27;</span>
+  <span class="hljs-keyword">AND</span> h.IRSALIYE_NO    <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;ABC2026000000001&#x27;</span>   <span class="hljs-comment">-- irsaliyenin numarası</span>
+  <span class="hljs-keyword">AND</span> h.STHAR_ACIKLAMA <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;120-01-001&#x27;</span>         <span class="hljs-comment">-- cari kodu</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> h.SIRA, h.INCKEYNO;</code></pre>
+<p>Bir test kurulumunda örneklenen faturalanmış irsaliyelerin hepsinde kalemler bu yolla bulundu. Fatura sonradan değiştirildiyse kalemlerin toplamı irsaliye başlığındaki toplamla birebir tutmayabilir; toplamı irsaliyenin kendi başlığından okuyun. Sorgu satır döndürmezse irsaliyenin kendi kalemlerine (<code>STHAR_FTIRSIP</code> A / B, <code>FISNO</code> = irsaliye no) dönün. Fatura silinince irsaliye <code>FTIRSIP</code> 3 / 4&#39;e geri döner.</p>
 <p><code>TBLFATUIRS.TIPI</code> değerleri: <code>1</code> kapalı, <code>2</code> açık, <code>3</code> muhtelif, <code>4</code> iade, <code>5</code> zayi iade, <code>6</code> ithalat/ihracat. NetOpenX&#39;teki <code>TFaturaTipi</code> enum&#39;u (<code>ft_Kapali</code>, <code>ft_Acik</code>, <code>ft_Muhtelif</code>, <code>ft_Iade</code>, <code>ft_ZIade</code>, <code>ft_Ihracat</code>…) bu alana yazar.</p>
 <h2 id="e-belge-parametreleri"><a class="anchor" href="#e-belge-parametreleri" aria-hidden="true">#</a>E-belge parametreleri</h2>
 <div class="table-wrap"><table>
@@ -290,7 +347,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblisletmeler/"><code>TBLISLETMELER</code></a>, <a class="tbl" href="/veritabani/tablolar/tblsubeler/"><code>TBLSUBELER</code></a></td>
-<td>İşletme ve şube tanımları</td>
+<td>İşletme ve şube tanımları. <a class="tbl" href="/veritabani/tablolar/tblsubeler/"><code>TBLSUBELER</code></a> şube başına bir satırdır (<code>SUBE_KODU</code>, <code>ISLETME_KODU</code>, <code>MERKEZMI</code>) ve şubenin belge başlığı bilgilerini tutar: <code>UNVAN</code>, <code>ADRES</code>, <code>ILCE</code>, <code>VDAIRE</code>, <code>VNO</code>, <code>TEL</code>, <code>EMAIL</code>, <code>WEBADRESI</code>. Kendi belge çıktınızda firma başlığını belgenin <code>SUBE_KODU</code> satırından okuyabilirsiniz</td>
 </tr>
 </tbody></table></div>
 <h2 id="sirket-listesi-ana-veritabani"><a class="anchor" href="#sirket-listesi-ana-veritabani" aria-hidden="true">#</a>Şirket listesi (ana veritabanı)</h2>

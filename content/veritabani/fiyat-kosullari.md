@@ -41,7 +41,7 @@ Kayıt damgaları (`KAYITYAPANKUL`, `KAYITTARIHI`, …): [Kayıt kullanıcısı]
 
 ## Kayıtlı iskonto biçimi
 
-`TBLSIPATRA.STHAR_SATISK` (birinci satır iskontosu) yüzde değeri 100000'e bölünmüş olarak saklanır: yüzde 10 iskonto `0.0001`, yüzde 50 `0.0005` yazılır. `STHAR_SATISK2` ve `STRA_SATISK3` düz yüzde olarak saklanır. Okurken kolon başına dönüşümü ayrı yapın.
+`TBLSIPATRA.STHAR_SATISK` (birinci satır iskontosu) yüzde değeri 100000'e bölünmüş olarak saklanır: yüzde 10 iskonto `0.0001`, yüzde 50 `0.0005` yazılır. `STHAR_SATISK2` ve `STRA_SATISK3` düz yüzde olarak saklanır. Okurken kolon başına dönüşümü ayrı yapın. Aynı kural fatura ve irsaliye kaleminde de (`TBLSTHAR`) geçerlidir. `STHAR_SATISK` `0.01`'den büyükse yüzde değil, birim başına iskonto tutarıdır (gözlenen kurulumun ciro raporları böyle okur). Kalemin iskontolardan sonraki net birim fiyatı `STHAR_NF`'tir; kalem tutarı miktar × `STHAR_NF` ile bulunur, iskontoları yeniden uygulamak gerekmez.
 
 ## Vade günü
 
