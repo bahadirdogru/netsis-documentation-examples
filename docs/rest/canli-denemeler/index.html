@@ -219,12 +219,13 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <h2 id="yanit-alanlari"><a class="anchor" href="#yanit-alanlari" aria-hidden="true">#</a>Yanıt alanları</h2>
 <p><code>POST</code>, <code>GET</code> ve <code>Details</code> yanıtındaki <code>EPostaGonderilsin</code>, <code>RiskKontrol</code>, <code>KosulluHesapla</code> bayrakları gönderilen değeri yansıtmıyor, kernel varsayılanını gösteriyor. <code>TIPI</code> ve <code>ISLETME_KODU</code> da tablodan farklı dönebiliyor. Kayıttan sonra doğrulama tablodan yapılmalı.</p>
 <h2 id="servis-kesintisi"><a class="anchor" href="#servis-kesintisi" aria-hidden="true">#</a>Servis kesintisi</h2>
-<p>Denemelerde servis iki kez kesildi:</p>
+<p>Denemelerde servis birkaç kez kesildi:</p>
 <ul>
 <li><code>FaturaTip: 4</code> gövdesi dakikalarca asılı kaldı, aynı sırada <code>ReadAndSave</code> zaman aşımına düştü. Servis <code>HealthCheck</code>&#39;e yanıt vermedi, sonra bağlantı reddetti ve kendiliğinden geri geldi. Bu sırada <code>public/Ping</code> yanıt veriyordu.</li>
 <li>Muhasebeleştirmesi düşen bir faturadan sonra servis kısa süre bağlantı reddetti.</li>
+<li>Reçetesi REST ile okunamayan bir mamule <code>POST api/v2/ProductionOrder</code> gönderildiğinde bağlantı koptu ve servis 45 saniye ile 3 dakika arasında yanıt vermedi; üç denemede üç kez (<a href="/rest/uretim-islemleri/#recetesiz-mamul">Üretim işlemleri</a>).</li>
 </ul>
-<p>Nedeni doğrulanmadı. İlk kesintide birkaç istemci aynı anda çalışıyordu. Sonuçlar:</p>
+<p>İlk iki kesintinin nedeni doğrulanmadı. İlk kesintide birkaç istemci aynı anda çalışıyordu. Sonuçlar:</p>
 <ul>
 <li>Sağlık kontrolünü <code>HealthCheck</code> ile yapın, <code>public/Ping</code> yeterli değil.</li>
 <li>Yazma çağrılarını sıraya alın, aynı anda göndermeyin.</li>

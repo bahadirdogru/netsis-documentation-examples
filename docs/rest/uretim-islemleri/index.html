@@ -1,0 +1,209 @@
+---
+layout: "docs"
+raw: true
+title: "Üretim işlemleri"
+description: "Reçete, iş emri ve üretim sonu uçlarının bir test şirketinde denenmiş davranışı."
+markdown_url: "/rest/uretim-islemleri.md"
+edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/main/content/rest/uretim-islemleri.md"
+---
+<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> <span>/</span> <a href="/rest/">NetOpenX REST</a></nav>
+<article class="prose">
+<h1 id="uretim-islemleri"><a class="anchor" href="#uretim-islemleri" aria-hidden="true">#</a>Üretim işlemleri</h1>
+<p>Reçete (<code>BOM</code>), iş emri (<code>ProductionOrder</code>) ve değişiklikli üretim sonu (<code>FinishedGoodsReceiptWChanges</code>) uçları 9.0.72.5 sürümünde bir test şirketinde denendi. Aşağıdakiler o denemenin sonucudur; «doğrulanmadı» yazanlar açık kalmıştır. Örneklerdeki kodlar uydurmadır.</p>
+<h2 id="ozet"><a class="anchor" href="#ozet" aria-hidden="true">#</a>Özet</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>İş</th>
+<th>Sonuç</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>İş emri yazma ve silme</td>
+<td>Çalışıyor</td>
+</tr>
+<tr>
+<td>İş emri güncelleme (<code>PUT</code>)</td>
+<td>Uygulanmamış: «Metot veya işlem uygulanmadı»</td>
+</tr>
+<tr>
+<td>Üretim sonu, tüketim miktarını değiştirerek</td>
+<td>Çalışıyor (üç çağrı)</td>
+</tr>
+<tr>
+<td>Var olan fişin tüketimini düzeltme, kısmi üretim, fiş silme</td>
+<td>Çalışıyor</td>
+</tr>
+<tr>
+<td>Var olan reçeteyi güncelleme (<code>PUT</code>)</td>
+<td>Çalışıyor</td>
+</tr>
+<tr>
+<td>Yeni reçete açma (<code>POST</code>)</td>
+<td>Satırı yazıyor, hata dönüyor, satır REST ile okunamıyor</td>
+</tr>
+<tr>
+<td>Reçetesi okunamayan mamule iş emri</td>
+<td><strong>Servisi düşürüyor</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="is-emri"><a class="anchor" href="#is-emri" aria-hidden="true">#</a>İş emri</h2>
+<p><code>POST api/v2/ProductionOrder</code> gövdesini var olan bir iş emrinin <code>GET api/v2/ProductionOrder/{no}</code> yanıtından kurmak en güvenli yoldur.</p>
+<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;IsEmriNo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ORNEK0000000001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-01-15 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;TeslimTarihi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-01-31 00:00:00&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;StokKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ORNEK-MAMUL&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Miktar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10.0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;DepoKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;CikisDepoKodu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Aciklama&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Deneme&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;Kapali&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;OnayTipi&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;UskDurumu&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;ReceteSaklansin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+<span class="hljs-punctuation">}</span></code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Sütun (<a class="tbl" href="/veritabani/tablolar/tblisemri/"><code>TBLISEMRI</code></a>)</th>
+<th>Not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>IsEmriNo</code></td>
+<td><code>ISEMRINO</code></td>
+<td>15 hane; denemelerde hep verildi</td>
+</tr>
+<tr>
+<td><code>DepoKodu</code></td>
+<td><code>DEPO_KODU</code></td>
+<td>Mamulün gireceği depo</td>
+</tr>
+<tr>
+<td><code>CikisDepoKodu</code></td>
+<td><code>CIKIS_DEPO_KODU</code></td>
+<td>Hammaddenin çıkacağı depo</td>
+</tr>
+<tr>
+<td><code>UskDurumu</code></td>
+<td><code>USK_STATUS</code></td>
+<td>1 → <code>B</code>, 3 → <code>T</code></td>
+</tr>
+<tr>
+<td><code>Kapali</code></td>
+<td><code>KAPALI</code></td>
+<td><code>E</code> / <code>H</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Kayıt kullanıcısı <code>NETOPENX</code> olur.</li>
+<li><code>ReceteSaklansin: true</code> mamulün reçetesini iş emrine kopyalar: <a class="tbl" href="/veritabani/tablolar/tblisemrirec/"><code>TBLISEMRIREC</code></a> tablosuna reçete satırı başına bir satır düşer (miktar birim başınadır). <code>false</code> iken bu tabloya satır yazılmaz. İş emri silinince kopya da silinir.</li>
+<li>Miktarın tamamı üretildiğinde <code>USK_STATUS</code> <code>T</code> olur, <code>KAPALI</code> <code>H</code> kalır; üretim sonu fişleri silinince <code>USK_STATUS</code> geri dönmez.</li>
+<li><code>PUT api/v2/ProductionOrder/{no}</code> tam ve kısmi gövdede «Metot veya işlem uygulanmadı» döner. Değişiklik için iş emri silinip yeniden yazılır.</li>
+<li><code>DELETE api/v2/ProductionOrder/{no}</code> iş emrini siler; denemede önce üretim sonu fişleri silindi.</li>
+</ul>
+<h3 id="recetesiz-mamul-servisi-dusurur-recetesiz-mamul"><a class="anchor" href="#recetesiz-mamul-servisi-dusurur-recetesiz-mamul" aria-hidden="true">#</a>Reçetesiz mamul servisi düşürür {#recetesiz-mamul}</h3>
+<p>Reçetesi <code>GET api/v2/BOM/{mamul}</code> ile okunamayan bir mamule iş emri gönderildiğinde yanıt gelmeden bağlantı koptu (<code>Connection reset by peer</code>), servis <code>HealthCheck</code>&#39;e 45 saniye ile 3 dakika arasında yanıt vermedi ve iş emri yazılmadı. Üç denemede üç kez görüldü: reçete satırı hiç olmayan mamul, satırı tabloda olup REST ile okunamayan mamul ve numarasız gövde. Reçetesi okunabilen mamulde aynı gövde sorunsuz yazıldı.</p>
+<p>Servis bütün şirketlere ortaktır; kesinti canlı şirketin yazımlarını da durdurur. İş emri göndermeden önce <code>GET api/v2/BOM/{mamul}</code> çağrısının başarılı olduğunu denetleyin.</p>
+<h2 id="uretim-sonu-tuketimi-degistirerek-kayit"><a class="anchor" href="#uretim-sonu-tuketimi-degistirerek-kayit" aria-hidden="true">#</a>Üretim sonu: tüketimi değiştirerek kayıt</h2>
+<p>Reçeteden hesaplanan hammadde tüketimi gerçekleşenle uyuşmadığında (fire payı, fazla gelen ürün) tüketim miktarı kayıttan önce değiştirilebilir. Netsis ekranında fişteki hareket satırına çift tıklanıp kullanılan miktarın değiştirilmesinin REST karşılığı üç çağrıdır:</p>
+<ol>
+<li><code>GET api/v2/FinishedGoodsReceiptWChanges/GetFromProductionOrder/{iş emri no}</code> fişin başlığını döndürür: önerilen <code>UretSon_FisNo</code>, <code>UretSon_Depo</code>, kalan <code>UretSon_Miktar</code>, <code>BelgeTipi</code> 1. Kısmi bir fişten sonra <code>UretSon_Miktar</code> kalan miktardır.</li>
+<li>Başlıkta <code>UretSon_FisNo</code>, <code>UretSon_Miktar</code>, <code>I_Yedek1</code> (çıkış deposu) verilir, <code>KayitlaraGecilsin: false</code> ve <code>ReceteGetir: true</code> ile <code>POST …/ReceiptProduce</code> çağrılır. Hiçbir şey yazılmaz; yanıt <code>Kalem</code> listesini taşır.</li>
+<li><code>Kalem</code> içindeki tüketim satırının <code>Miktar</code> değeri değiştirilir, <code>KayitlaraGecilsin: true</code> yapılır ve gövde <code>POST …/Save</code> ile gönderilir.</li>
+</ol>
+<p><code>Kalem</code> satırları:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alan</th>
+<th>Değer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GC</code></td>
+<td>Sayıdır: <code>1</code> çıkış (tüketim), <code>0</code> giriş (mamul)</td>
+</tr>
+<tr>
+<td><code>DepoKodu</code></td>
+<td>Tüketimde başlıktaki <code>I_Yedek1</code>, mamulde <code>UretSon_Depo</code></td>
+</tr>
+<tr>
+<td><code>Miktar</code></td>
+<td>Tüketimde reçete miktarı × üretim miktarı; değiştirilebilir</td>
+</tr>
+<tr>
+<td><code>IncKeyNo</code></td>
+<td>Kayıttan önce <code>0</code>; kayıtlı fişte hareketin kimliği</td>
+</tr>
+</tbody></table></div>
+<p>Kayıttan sonra tabloda:</p>
+<ul>
+<li><a class="tbl" href="/veritabani/tablolar/tblstokurs/"><code>TBLSTOKURS</code></a>: bir satır, <code>BELGE_TIPI</code> <code>D</code>, <code>URETSON_SIPNO</code> iş emri numarası.</li>
+<li><a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a>: mamul girişi <code>STHAR_GCKOD</code> <code>G</code>, <code>STHAR_BGTIP</code> <code>U</code>; tüketim <code>C</code>, <code>V</code>. İkisinde <code>STHAR_HTUR</code> <code>C</code> ve <code>STHAR_SIPNUM</code> iş emri numarasıdır. Tüketim hareketinin miktarı gönderilen değerdir, reçetenin hesapladığı değil.</li>
+</ul>
+<p>Ek davranışlar:</p>
+<ul>
+<li><strong>Var olan fişi düzeltme:</strong> <code>GET …/{fiş no}</code> kalemleri <code>IncKeyNo</code> ile döndürür. Miktar değiştirilip aynı fiş numarasıyla <code>Save</code> gönderilince hareket güncellenir, ikinci satır açılmaz.</li>
+<li><strong>Kısmi üretim:</strong> aynı iş emrine ayrı numarayla ikinci fiş yazılır; her fişin tüketimi ayrı verilir.</li>
+<li><strong>Silme:</strong> <code>DELETE …/{fiş no}</code> <a class="tbl" href="/veritabani/tablolar/tblstokurs/"><code>TBLSTOKURS</code></a> satırını ve hareketlerini siler.</li>
+</ul>
+<h2 id="recete"><a class="anchor" href="#recete" aria-hidden="true">#</a>Reçete</h2>
+<ul>
+<li><code>GET api/v2/BOM/{mamul}</code> başlığı (<code>PrmMamulKodu</code>, <code>PrmOtoUret</code>, <code>PrmOprBil</code>, <code>ReceteToplami</code>, <code>OlcuBirimi</code>) ve <code>BOMItemList</code> satırlarını döndürür. <code>GET api/v2/BOM</code> listesi yalnız <code>PrmMamulKodu</code>, <code>OlcuBirimi</code>, <code>ReceteToplami</code> taşır.</li>
+<li><code>PUT api/v2/BOM/{mamul}</code> var olan reçetede <code>Miktar</code> değerini günceller (<code>TBLSTOKURM.MIKTAR</code>); <code>INCKEYNO</code> aynı kalır.</li>
+<li><code>GET</code> yanıtı <code>SimTezMiktari</code> alanını <code>0</code> döndürür, <code>PUT</code> ise bu alanı <code>OPMIK</code> sütununa yazar. Ekranın yazdığı satırlarda <code>OPMIK</code> 1&#39;dir; <code>GET</code> yanıtını olduğu gibi geri göndermek sütunu sıfırlar. <code>PUT</code> gövdesinde <code>SimTezMiktari: 1</code> gönderin.</li>
+<li><code>PUT</code> ayrıca <code>C_YEDEK1</code> sütununa <code>E</code> ve düzeltme kullanıcısına <code>NETOPENX</code> yazar.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gövde alanı</th>
+<th>Sütun (<a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Miktar</code></td>
+<td><code>MIKTAR</code></td>
+</tr>
+<tr>
+<td><code>Stok_Maliyet</code></td>
+<td><code>STOK_MALIYET</code> (ekran <code>S</code> yazar)</td>
+</tr>
+<tr>
+<td><code>OpNo</code></td>
+<td><code>OPNO</code></td>
+</tr>
+<tr>
+<td><code>Opr_Bil</code></td>
+<td><code>OPR_BIL</code> (<code>B</code> bileşen, <code>O</code> operasyon)</td>
+</tr>
+<tr>
+<td><code>SimTezMiktari</code></td>
+<td><code>OPMIK</code></td>
+</tr>
+<tr>
+<td><code>Planlama_Orani</code></td>
+<td><code>PLANLAMA_ORANI</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="yeni-recete-post-yeni-recete"><a class="anchor" href="#yeni-recete-post-yeni-recete" aria-hidden="true">#</a>Yeni reçete (<code>POST</code>) {#yeni-recete}</h3>
+<p><code>POST api/v2/BOM</code> reçetesi olmayan bir mamulde satırı <a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a>&#39;a yazdı ama şu hatayla döndü:</p>
+<pre><code class="hljs language-plaintext">Hata Kodu : 401 Detay : Reçete kaydı bulunamadı! Lütfen kısıtlarınızı kontrol edin</code></pre>
+<p>Aynı gün <code>GET</code>, <code>PUT</code>, <code>DELETE</code> ve <code>POST api/v2/BOM/DeleteBOMItem</code> bu mamul için aynı hatayı verdi; satır REST ile silinemedi ve mamule iş emri yazmak <a href="#recetesiz-mamul">servisi düşürdü</a>.</p>
+<p>Sonucu değiştirmeyenler: mamul ve hammadde kartındaki <code>Eski_Recete</code>, <code>FIKTIF_MAM</code>, <code>YAPILANDIR</code>, <code>SBOMVARMI</code>, <code>OnayTipi</code>, <code>PLANLANACAK</code>, <code>Kilit</code>, grup ve kod alanları; ekranla açılmış gerçek bir kart kullanmak; başlıklı ve başlıksız gövde.</p>
+<p>Ekranın yazdığı satırla kalan farklar: <code>OPKODU</code> boş metin (ekranda <code>NULL</code>; gövdede <code>OpKodu</code> verilmese de servis boş metin yazar) ve <code>BASLANGIC_TARIHI</code> yazım günü. Hangisinin okumayı engellediği <strong>doğrulanmadı</strong>.</p>
+<p>Diğer hatalar:</p>
+<ul>
+<li>Reçetesi olan mamule ikinci <code>POST</code> üzerine yazmaz, SQL ekleme hatası döner.</li>
+<li>Hammadde kartında ikinci ve üçüncü ölçü birimi tanımsızken tam başlıklı gövde «Ölçü birimi TBLSTSABIT tablosunda tanımsız» hatasıyla reddedilir ve satır yazılmaz.</li>
+</ul>
+<h2 id="deneme-icin-oneriler"><a class="anchor" href="#deneme-icin-oneriler" aria-hidden="true">#</a>Deneme için öneriler</h2>
+<ul>
+<li>Her yazma çağrısından sonra <code>HealthCheck</code>&#39;e bakın; servis düştüyse geri gelmesini bekleyin.</li>
+<li>Deneme kayıtlarına tanınır bir önek verin; iş emrini silmeden önce üretim sonu fişlerini silin.</li>
+<li>Üretim denemelerini mesai dışında yapın: iş emri ucu servisi düşürebilir.</li>
+</ul>
+</article>

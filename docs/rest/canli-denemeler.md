@@ -168,12 +168,13 @@ Kasa, cari hareket, kart güncelleme ve çek girişi bir uygulamanın yazma katm
 
 ## Servis kesintisi
 
-Denemelerde servis iki kez kesildi:
+Denemelerde servis birkaç kez kesildi:
 
 - `FaturaTip: 4` gövdesi dakikalarca asılı kaldı, aynı sırada `ReadAndSave` zaman aşımına düştü. Servis `HealthCheck`'e yanıt vermedi, sonra bağlantı reddetti ve kendiliğinden geri geldi. Bu sırada `public/Ping` yanıt veriyordu.
 - Muhasebeleştirmesi düşen bir faturadan sonra servis kısa süre bağlantı reddetti.
+- Reçetesi REST ile okunamayan bir mamule `POST api/v2/ProductionOrder` gönderildiğinde bağlantı koptu ve servis 45 saniye ile 3 dakika arasında yanıt vermedi; üç denemede üç kez ([Üretim işlemleri](/rest/uretim-islemleri/#recetesiz-mamul)).
 
-Nedeni doğrulanmadı. İlk kesintide birkaç istemci aynı anda çalışıyordu. Sonuçlar:
+İlk iki kesintinin nedeni doğrulanmadı. İlk kesintide birkaç istemci aynı anda çalışıyordu. Sonuçlar:
 
 - Sağlık kontrolünü `HealthCheck` ile yapın, `public/Ping` yeterli değil.
 - Yazma çağrılarını sıraya alın, aynı anda göndermeyin.
