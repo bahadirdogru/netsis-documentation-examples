@@ -66,7 +66,7 @@ Stok kartında muhasebe detay kodu yoksa kayıt muhasebeleştirmede düşer: `St
 **Alış faturası.** `Seri` ile numara üretimi `Bu yöntem sadece satış faturası belgelerinde çalıştırılmalıdır` hatası verdi. Elle numara verince kayıt ilerledi:
 
 - Kalemde `MuhasebeKodu` gerekti (`TBLSTMUHDETAY.ALIS_HESABI`), yoksa: `Stok kodu için muhasebe kodu veya referans kodu tanımlanmamış`.
-- Hizmet kartıyla girilen satırda `MUH_KODU` ilgili mamulün stok kodunu da taşıyabilir ([Hizmet kartları](/veritabani/temel-tablolar/#hizmet-kartlari)); bu değerin REST `MuhasebeKodu` ile yazılması denenmedi.
+- Hizmet kartıyla girilen satırda `MUH_KODU` ilgili mamulün stok kodunu da taşıyabilir ([Hizmet kartları](/veritabani/temel-tablolar/#hizmet-kartlari)). Alış siparişinde (`ftASip`) kalemin `MuhasebeKodu` alanına mamul stok kodu, `Ekalanneden` `1` ve `Ekalan` açıklama gönderildiğinde `TBLSIPATRA.MUH_KODU`, `EKALAN_NEDEN` ve `EKALAN` aynen yazıldı; siparişin faturaya dönüşümünde değerin taşınması denenmedi.
 - `GIB_FATIRS_NO` gerekti, yoksa: `Resmi Evrak Numarası Girilmelidir!`.
 
 ## Belge dönüşümleri
