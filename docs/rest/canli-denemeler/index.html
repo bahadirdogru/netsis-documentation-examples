@@ -125,6 +125,7 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <p><strong>Alış faturası.</strong> <code>Seri</code> ile numara üretimi <code>Bu yöntem sadece satış faturası belgelerinde çalıştırılmalıdır</code> hatası verdi. Elle numara verince kayıt ilerledi:</p>
 <ul>
 <li>Kalemde <code>MuhasebeKodu</code> gerekti (<code>TBLSTMUHDETAY.ALIS_HESABI</code>), yoksa: <code>Stok kodu için muhasebe kodu veya referans kodu tanımlanmamış</code>.</li>
+<li>Hizmet kartıyla girilen satırda <code>MUH_KODU</code> ilgili mamulün stok kodunu da taşıyabilir (<a href="/veritabani/temel-tablolar/#hizmet-kartlari">Hizmet kartları</a>); bu değerin REST <code>MuhasebeKodu</code> ile yazılması denenmedi.</li>
 <li><code>GIB_FATIRS_NO</code> gerekti, yoksa: <code>Resmi Evrak Numarası Girilmelidir!</code>.</li>
 </ul>
 <h2 id="belge-donusumleri"><a class="anchor" href="#belge-donusumleri" aria-hidden="true">#</a>Belge dönüşümleri</h2>

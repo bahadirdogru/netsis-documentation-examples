@@ -124,6 +124,9 @@ Bu mamul için `GET`, `PUT`, `DELETE` ve `POST api/v2/BOM/DeleteBOMItem` aynı h
 - `POST api/v2/Company/RecipeStockLinkCreate` satır eklemez; yalnız var olan satırlarda `MAMULMU` bayrağını reçeteye göre düzeltir (reçetesi kalmamış mamulde `E` → `H`).
 - `FlexibleConfiguration` uçları yapılandırma kodu üretir; bu amaçla denenmedi. `ItemCodeList` boş gönderilirse bütün kartlar seçilir.
 - REST'te bu satırı açan bir uç bulunamadı.
+- Tablonun içeriği ve satırın ne zaman oluştuğu: [TBLESNSTMAS](/veritabani/temel-tablolar/#tblesnstmas).
+
+**Satırı elle ekleme denemesi.** Test şirketinde, REST ile açılmış ve reçetesi okunamayan bir karta `TBLESNSTMAS` satırı SQL ile eklendi (`STOKKODU`, `MAMULMU` `H`, `BILESENMI` `H`, `ESKIBILESENMI` `H`, `OTOREC` `H`, `XFORMUL_TOPLAMI` 1, `XURET_OLCU_BR` 1). Ardından reçete `GET` ile okundu, `RecipeStockLinkCreate` `MAMULMU`'yu `E` yaptı; `PUT`, «reçete saklansın» ile iş emri, tüketimi değiştirilmiş üretim sonu ve hepsinin silinmesi çalıştı, servis kesilmedi. Hammadde kartında satır olması gerekmedi. Bu, Netsis'in desteklediği bir yol değildir: SQL ile yazma Netsis'in kendi kurallarını atlar; önce test şirketinde deneyin.
 
 Satır varken `GET api/v2/BOM/{mamul}` reçete satırı olmasa da başarıyla (boş listeyle) döner. İş emri göndermeden önce hem `TBLESNSTMAS` satırını hem en az bir reçete satırını denetleyin.
 

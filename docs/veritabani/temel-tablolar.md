@@ -74,6 +74,59 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 | `STHAR_SIPNUM` | Bağlı sipariş numarası |
 | `IRSALIYE_NO` | Fatura kaleminde (`STHAR_FTIRSIP` 1 / 2) faturalanan irsaliyenin numarası; faturalanmış irsaliyenin kendi kaleminde (`STHAR_FTIRSIP` A / B) faturanın numarası. Siparişten doğrudan kesilen faturada boştur. Bkz. [Faturalanmış irsaliyenin kalemleri](#faturalanmis-irsaliyenin-kalemleri) |
 | `DEPO_KODU` | Depo |
+| `MUH_KODU` | Kalemin muhasebe kodu. Hizmet (fason) kartıyla girilen alış faturası satırında hesap kodu yerine **ilgili mamulün stok kodunu** taşıyabilir; bir kurulumda bütün fason satırları böyleydi ([Hizmet kartları](#hizmet-kartlari)) |
+| `EKALAN`, `EKALAN_NEDEN` | `EKALAN_NEDEN = 1` iken `EKALAN` kalemin açıklamasıdır (hizmet satırında kart adı yerine basılır) |
+| `S_YEDEK1` | Kalemin muhasebe referans kodu (REST `ReferansKodu`) |
+
+### Hizmet kartları {#hizmet-kartlari}
+
+Hizmet ve fason gider kartları ayrı bir tabloda değil, `TBLSTSABIT` içinde sıradan stok kartı olarak durur; ölçü birimi ve grup kodu boş olabilir. Karta özel olan, muhasebe bağıdır:
+
+| Tablo / kolon | İçerik |
+|---------------|--------|
+| `TBLSTSABIT.MUH_DETAYKODU` | Kartın muhasebe detay kodu |
+| `TBLSTMUHDETAY` | Detay kodunun hesapları: `MUH_DETAYKOD`, `ALIS_HESABI`, `SATIS_HESABI`, `SATISTAN_IADE`, `ALISTAN_IADE`, `SATIS_DIGER_1` … (şube ve işletme başına) |
+
+Örnek düzen: her fason gider türü için ayrı bir kart ve ayrı bir detay kodu açılır; detay kodunun `ALIS_HESABI` ilgili gider hesabıdır (örneğin 730 altında «baskı giderleri», «selefon gideri»). Kitap gibi mamul kartları ise tek bir detay kodunu paylaşır (alış 152, satış 600).
+
+Alış faturasında hizmet satırı mamule şöyle bağlanır (bir kurulumda görüldü, canlı veride doğrulandı):
+
+- Satırın stok kodu hizmet kartıdır, miktar üretilen adet, birim fiyat birim başı hizmet bedelidir.
+- `MUH_KODU` ilgili mamulün stok kodunu taşır; bu değerle satır `TBLSTSABIT`'e ve o mamulün üretim sonu kayıtlarına (`TBLSTOKURS.URETSON_MAMUL`) bağlanabilir.
+- `EKALAN` satır açıklamasıdır (`EKALAN_NEDEN = 1`), `DEPO_KODU` hizmeti veren fasoncunun deposudur.
+- Bu faturalar siparişsiz girilmişti; satırda sipariş ya da iş emri numarası yoktu.
+
+`TBLHIZMETMALIYET…` ve `TBLMASRAF…` tabloları aynı kurulumda boştu; hizmet maliyeti dağıtım modülü kullanılmadan da bu bağ kurulabiliyor.
+
+## Üretim tabloları
+
+| Tablo | İçerik | Anahtar |
+|-------|--------|---------|
+| `TBLSTOKURM` | Reçete (ürün ağacı) satırları: `MAMUL_KODU`, `HAM_KODU`, `MIKTAR`, `OPR_BIL` (`B` bileşen, `O` operasyon), `OPNO`, `OPMIK`, `OPKODU`, `STOK_MALIYET` | `INCKEYNO` |
+| `TBLESNSTMAS` | Stokun üretimdeki rolü, stok kodu başına bir satır ([aşağıda](#tblesnstmas)) | `STOKKODU` (+ `YAPKOD`) |
+| `TBLISEMRI` | Üretim iş emri: `ISEMRINO`, `STOK_KODU`, `MIKTAR`, `DEPO_KODU`, `CIKIS_DEPO_KODU`, `KAPALI`, `USK_STATUS` | `ISEMRINO` |
+| `TBLISEMRIREC` | İş emrine kopyalanmış reçete («reçete saklansın» ile yazılan iş emrinde) | `ISEMRINO` |
+| `TBLSTOKURS` | Üretim sonu kaydı: `URETSON_FISNO`, `URETSON_MAMUL`, `URETSON_MIKTAR`, `URETSON_DEPO`, `URETSON_SIPNO` (iş emri), `BELGE_TIPI` | `INCKEYNO` |
+| `TBLOPERATIONS_KATALOG` | Operasyon tanımları (`OPKODU`); reçetede `OPR_BIL = 'O'` satırının kodu | `OPKODU` |
+
+Üretim sonu hareketleri `TBLSTHAR`'da `STHAR_HTUR = 'C'` ile durur: mamul girişi `STHAR_GCKOD` `G`, `STHAR_BGTIP` `U`; hammadde tüketimi `C`, `V`; ikisinde `STHAR_SIPNUM` iş emri numarasıdır.
+
+### TBLESNSTMAS {#tblesnstmas}
+
+| Kolon | Anlam |
+|-------|-------|
+| `STOKKODU`, `YAPKOD` | Stok kodu ve (kullanılıyorsa) yapılandırma kodu |
+| `MAMULMU` | `E`: stokun kendi reçetesi var |
+| `BILESENMI` | `E`: stok başka bir reçetede bileşen |
+| `ESKIBILESENMI`, `OTOREC` | Eski bileşen, otomatik reçete; tipik değer `H` |
+| `XFORMUL_TOPLAMI`, `XURET_OLCU_BR` | Reçete toplamı ve üretim ölçü birimi; tipik değer 1 |
+| `ONAYTIPI`, `ONAYNUM`, `FIREORANI` | Onay ve fire oranı |
+| `KAYITYAPANKUL`, `KAYITTARIHI` | Kayıt damgası (eski satırlarda boş) |
+
+- Satır stok kartı açılırken oluşmaz; **stok ilk kez bir reçeteye girdiğinde** (mamul ya da bileşen olarak) Netsis'in reçete ekranı tarafından açılır. Bir kurulumda damgalı satırların hepsinde satırın tarihi stokun ilk reçete satırıyla aynı gündü ve reçetede geçmeyip satırı olan yeni kart yoktu.
+- Tabloya yazan tetikleyici ya da saklı yordam yoktur; satırı uygulama yazar.
+- Bayraklar reçetelerle örtüşür; reçetesi silinen mamulde satır kalır, `MAMULMU` `H` olur.
+- REST reçete ucu bu satırı açmaz; sonuçları için [Üretim işlemleri](/rest/uretim-islemleri/#yeni-recete).
 
 ## Fatura, irsaliye, sipariş
 

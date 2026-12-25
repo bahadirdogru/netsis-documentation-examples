@@ -168,7 +168,130 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <td><code>DEPO_KODU</code></td>
 <td>Depo</td>
 </tr>
+<tr>
+<td><code>MUH_KODU</code></td>
+<td>Kalemin muhasebe kodu. Hizmet (fason) kartıyla girilen alış faturası satırında hesap kodu yerine <strong>ilgili mamulün stok kodunu</strong> taşıyabilir; bir kurulumda bütün fason satırları böyleydi (<a href="#hizmet-kartlari">Hizmet kartları</a>)</td>
+</tr>
+<tr>
+<td><code>EKALAN</code>, <code>EKALAN_NEDEN</code></td>
+<td><code>EKALAN_NEDEN = 1</code> iken <code>EKALAN</code> kalemin açıklamasıdır (hizmet satırında kart adı yerine basılır)</td>
+</tr>
+<tr>
+<td><code>S_YEDEK1</code></td>
+<td>Kalemin muhasebe referans kodu (REST <code>ReferansKodu</code>)</td>
+</tr>
 </tbody></table></div>
+<h3 id="hizmet-kartlari-hizmet-kartlari"><a class="anchor" href="#hizmet-kartlari-hizmet-kartlari" aria-hidden="true">#</a>Hizmet kartları {#hizmet-kartlari}</h3>
+<p>Hizmet ve fason gider kartları ayrı bir tabloda değil, <a class="tbl" href="/veritabani/tablolar/tblstsabit/"><code>TBLSTSABIT</code></a> içinde sıradan stok kartı olarak durur; ölçü birimi ve grup kodu boş olabilir. Karta özel olan, muhasebe bağıdır:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tablo / kolon</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TBLSTSABIT.MUH_DETAYKODU</code></td>
+<td>Kartın muhasebe detay kodu</td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblstmuhdetay/"><code>TBLSTMUHDETAY</code></a></td>
+<td>Detay kodunun hesapları: <code>MUH_DETAYKOD</code>, <code>ALIS_HESABI</code>, <code>SATIS_HESABI</code>, <code>SATISTAN_IADE</code>, <code>ALISTAN_IADE</code>, <code>SATIS_DIGER_1</code> … (şube ve işletme başına)</td>
+</tr>
+</tbody></table></div>
+<p>Örnek düzen: her fason gider türü için ayrı bir kart ve ayrı bir detay kodu açılır; detay kodunun <code>ALIS_HESABI</code> ilgili gider hesabıdır (örneğin 730 altında «baskı giderleri», «selefon gideri»). Kitap gibi mamul kartları ise tek bir detay kodunu paylaşır (alış 152, satış 600).</p>
+<p>Alış faturasında hizmet satırı mamule şöyle bağlanır (bir kurulumda görüldü, canlı veride doğrulandı):</p>
+<ul>
+<li>Satırın stok kodu hizmet kartıdır, miktar üretilen adet, birim fiyat birim başı hizmet bedelidir.</li>
+<li><code>MUH_KODU</code> ilgili mamulün stok kodunu taşır; bu değerle satır <a class="tbl" href="/veritabani/tablolar/tblstsabit/"><code>TBLSTSABIT</code></a>&#39;e ve o mamulün üretim sonu kayıtlarına (<code>TBLSTOKURS.URETSON_MAMUL</code>) bağlanabilir.</li>
+<li><code>EKALAN</code> satır açıklamasıdır (<code>EKALAN_NEDEN = 1</code>), <code>DEPO_KODU</code> hizmeti veren fasoncunun deposudur.</li>
+<li>Bu faturalar siparişsiz girilmişti; satırda sipariş ya da iş emri numarası yoktu.</li>
+</ul>
+<p><code>TBLHIZMETMALIYET…</code> ve <code>TBLMASRAF…</code> tabloları aynı kurulumda boştu; hizmet maliyeti dağıtım modülü kullanılmadan da bu bağ kurulabiliyor.</p>
+<h2 id="uretim-tablolari"><a class="anchor" href="#uretim-tablolari" aria-hidden="true">#</a>Üretim tabloları</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tablo</th>
+<th>İçerik</th>
+<th>Anahtar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a></td>
+<td>Reçete (ürün ağacı) satırları: <code>MAMUL_KODU</code>, <code>HAM_KODU</code>, <code>MIKTAR</code>, <code>OPR_BIL</code> (<code>B</code> bileşen, <code>O</code> operasyon), <code>OPNO</code>, <code>OPMIK</code>, <code>OPKODU</code>, <code>STOK_MALIYET</code></td>
+<td><code>INCKEYNO</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblesnstmas/"><code>TBLESNSTMAS</code></a></td>
+<td>Stokun üretimdeki rolü, stok kodu başına bir satır (<a href="#tblesnstmas">aşağıda</a>)</td>
+<td><code>STOKKODU</code> (+ <code>YAPKOD</code>)</td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblisemri/"><code>TBLISEMRI</code></a></td>
+<td>Üretim iş emri: <code>ISEMRINO</code>, <code>STOK_KODU</code>, <code>MIKTAR</code>, <code>DEPO_KODU</code>, <code>CIKIS_DEPO_KODU</code>, <code>KAPALI</code>, <code>USK_STATUS</code></td>
+<td><code>ISEMRINO</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblisemrirec/"><code>TBLISEMRIREC</code></a></td>
+<td>İş emrine kopyalanmış reçete («reçete saklansın» ile yazılan iş emrinde)</td>
+<td><code>ISEMRINO</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tblstokurs/"><code>TBLSTOKURS</code></a></td>
+<td>Üretim sonu kaydı: <code>URETSON_FISNO</code>, <code>URETSON_MAMUL</code>, <code>URETSON_MIKTAR</code>, <code>URETSON_DEPO</code>, <code>URETSON_SIPNO</code> (iş emri), <code>BELGE_TIPI</code></td>
+<td><code>INCKEYNO</code></td>
+</tr>
+<tr>
+<td><a class="tbl" href="/veritabani/tablolar/tbloperations-katalog/"><code>TBLOPERATIONS_KATALOG</code></a></td>
+<td>Operasyon tanımları (<code>OPKODU</code>); reçetede <code>OPR_BIL = &#39;O&#39;</code> satırının kodu</td>
+<td><code>OPKODU</code></td>
+</tr>
+</tbody></table></div>
+<p>Üretim sonu hareketleri <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a>&#39;da <code>STHAR_HTUR = &#39;C&#39;</code> ile durur: mamul girişi <code>STHAR_GCKOD</code> <code>G</code>, <code>STHAR_BGTIP</code> <code>U</code>; hammadde tüketimi <code>C</code>, <code>V</code>; ikisinde <code>STHAR_SIPNUM</code> iş emri numarasıdır.</p>
+<h3 id="tblesnstmas-tblesnstmas"><a class="anchor" href="#tblesnstmas-tblesnstmas" aria-hidden="true">#</a>TBLESNSTMAS {#tblesnstmas}</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kolon</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STOKKODU</code>, <code>YAPKOD</code></td>
+<td>Stok kodu ve (kullanılıyorsa) yapılandırma kodu</td>
+</tr>
+<tr>
+<td><code>MAMULMU</code></td>
+<td><code>E</code>: stokun kendi reçetesi var</td>
+</tr>
+<tr>
+<td><code>BILESENMI</code></td>
+<td><code>E</code>: stok başka bir reçetede bileşen</td>
+</tr>
+<tr>
+<td><code>ESKIBILESENMI</code>, <code>OTOREC</code></td>
+<td>Eski bileşen, otomatik reçete; tipik değer <code>H</code></td>
+</tr>
+<tr>
+<td><code>XFORMUL_TOPLAMI</code>, <code>XURET_OLCU_BR</code></td>
+<td>Reçete toplamı ve üretim ölçü birimi; tipik değer 1</td>
+</tr>
+<tr>
+<td><code>ONAYTIPI</code>, <code>ONAYNUM</code>, <code>FIREORANI</code></td>
+<td>Onay ve fire oranı</td>
+</tr>
+<tr>
+<td><code>KAYITYAPANKUL</code>, <code>KAYITTARIHI</code></td>
+<td>Kayıt damgası (eski satırlarda boş)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Satır stok kartı açılırken oluşmaz; <strong>stok ilk kez bir reçeteye girdiğinde</strong> (mamul ya da bileşen olarak) Netsis&#39;in reçete ekranı tarafından açılır. Bir kurulumda damgalı satırların hepsinde satırın tarihi stokun ilk reçete satırıyla aynı gündü ve reçetede geçmeyip satırı olan yeni kart yoktu.</li>
+<li>Tabloya yazan tetikleyici ya da saklı yordam yoktur; satırı uygulama yazar.</li>
+<li>Bayraklar reçetelerle örtüşür; reçetesi silinen mamulde satır kalır, <code>MAMULMU</code> <code>H</code> olur.</li>
+<li>REST reçete ucu bu satırı açmaz; sonuçları için <a href="/rest/uretim-islemleri/#yeni-recete">Üretim işlemleri</a>.</li>
+</ul>
 <h2 id="fatura-irsaliye-siparis"><a class="anchor" href="#fatura-irsaliye-siparis" aria-hidden="true">#</a>Fatura, irsaliye, sipariş</h2>
 <div class="table-wrap"><table>
 <thead>
