@@ -40,7 +40,11 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 </tr>
 <tr>
 <td>Yeni reçete açma (<code>POST</code>)</td>
-<td>Satırı yazıyor, hata dönüyor, satır REST ile okunamıyor</td>
+<td>Mamulün <a class="tbl" href="/veritabani/tablolar/tblesnstmas/"><code>TBLESNSTMAS</code></a> satırı varsa çalışıyor; yoksa okunamayan satır bırakıyor</td>
+</tr>
+<tr>
+<td>Reçetede hammadde kodunu değiştirme (<code>PUT</code>)</td>
+<td>Çalışıyor</td>
 </tr>
 <tr>
 <td>Reçetesi okunamayan mamule iş emri</td>
@@ -190,14 +194,29 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 </tr>
 </tbody></table></div>
 <h3 id="yeni-recete-post-yeni-recete"><a class="anchor" href="#yeni-recete-post-yeni-recete" aria-hidden="true">#</a>Yeni reçete (<code>POST</code>) {#yeni-recete}</h3>
-<p><code>POST api/v2/BOM</code> reçetesi olmayan bir mamulde satırı <a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a>&#39;a yazdı ama şu hatayla döndü:</p>
+<p><code>POST api/v2/BOM</code> mamul kodunun <a class="tbl" href="/veritabani/tablolar/tblesnstmas/"><code>TBLESNSTMAS</code></a> tablosunda bir satırı olmasını ister.</p>
+<p><strong>Satır varsa:</strong> çağrı başarıyla döner, reçete satırı <a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a>&#39;a yazılır ve <code>TBLESNSTMAS.MAMULMU</code> <code>E</code> olur. <code>GET</code>, <code>PUT</code> ve <code>DELETE</code> çalışır; <code>DELETE</code> reçeteyi siler ve <code>MAMULMU</code>&#39;yu <code>H</code>&#39;ye döndürür.</p>
+<p><strong>Satır yoksa:</strong> reçete satırı yine <a class="tbl" href="/veritabani/tablolar/tblstokurm/"><code>TBLSTOKURM</code></a>&#39;a yazılır ama çağrı şu hatayla döner:</p>
 <pre><code class="hljs language-plaintext">Hata Kodu : 401 Detay : Reçete kaydı bulunamadı! Lütfen kısıtlarınızı kontrol edin</code></pre>
-<p>Aynı gün <code>GET</code>, <code>PUT</code>, <code>DELETE</code> ve <code>POST api/v2/BOM/DeleteBOMItem</code> bu mamul için aynı hatayı verdi; satır REST ile silinemedi ve mamule iş emri yazmak <a href="#recetesiz-mamul">servisi düşürdü</a>.</p>
-<p>Sonucu değiştirmeyenler: mamul ve hammadde kartındaki <code>Eski_Recete</code>, <code>FIKTIF_MAM</code>, <code>YAPILANDIR</code>, <code>SBOMVARMI</code>, <code>OnayTipi</code>, <code>PLANLANACAK</code>, <code>Kilit</code>, grup ve kod alanları; ekranla açılmış gerçek bir kart kullanmak; başlıklı ve başlıksız gövde.</p>
-<p>Ekranın yazdığı satırla kalan farklar: <code>OPKODU</code> boş metin (ekranda <code>NULL</code>; gövdede <code>OpKodu</code> verilmese de servis boş metin yazar) ve <code>BASLANGIC_TARIHI</code> yazım günü. Hangisinin okumayı engellediği <strong>doğrulanmadı</strong>.</p>
-<p>Diğer hatalar:</p>
+<p>Bu mamul için <code>GET</code>, <code>PUT</code>, <code>DELETE</code> ve <code>POST api/v2/BOM/DeleteBOMItem</code> aynı hatayı verir, reçete <code>GET api/v2/BOM</code> listesinde görünmez, satır REST ile silinemez ve mamule iş emri yazmak <a href="#recetesiz-mamul">servisi düşürür</a>.</p>
+<p><a class="tbl" href="/veritabani/tablolar/tblesnstmas/"><code>TBLESNSTMAS</code></a> satırı hakkında:</p>
 <ul>
-<li>Reçetesi olan mamule ikinci <code>POST</code> üzerine yazmaz, SQL ekleme hatası döner.</li>
+<li>Satırı Netsis&#39;in ürün ağacı (reçete) ekranı açar. Stok kartı ekranı ve <code>POST api/v2/Items</code> açmaz; REST ile açılan bir kart bu yüzden doğrudan reçete alamaz.</li>
+<li>Bir kurulumda son bir yılda açılıp reçetesi olan kartların hepsinde satır vardı; satırı olmayan kartların çoğu hiçbir reçetede geçmiyordu.</li>
+<li>Tipik satır: <code>MAMULMU</code> <code>H</code> (reçete yazılınca <code>E</code>), <code>BILESENMI</code> <code>H</code>, <code>ESKIBILESENMI</code> <code>H</code>, <code>OTOREC</code> <code>H</code>, <code>XFORMUL_TOPLAMI</code> 1, <code>XURET_OLCU_BR</code> 1, <code>YAPKOD</code> boş.</li>
+<li><code>POST api/v2/Company/RecipeStockLinkCreate</code> satır eklemez; yalnız var olan satırlarda <code>MAMULMU</code> bayrağını reçeteye göre düzeltir (reçetesi kalmamış mamulde <code>E</code> → <code>H</code>).</li>
+<li><code>FlexibleConfiguration</code> uçları yapılandırma kodu üretir; bu amaçla denenmedi. <code>ItemCodeList</code> boş gönderilirse bütün kartlar seçilir.</li>
+<li>REST&#39;te bu satırı açan bir uç bulunamadı.</li>
+</ul>
+<p>Satır varken <code>GET api/v2/BOM/{mamul}</code> reçete satırı olmasa da başarıyla (boş listeyle) döner. İş emri göndermeden önce hem <a class="tbl" href="/veritabani/tablolar/tblesnstmas/"><code>TBLESNSTMAS</code></a> satırını hem en az bir reçete satırını denetleyin.</p>
+<p>Elenen adaylar (sonucu değiştirmedi): reçete satırındaki <code>OPKODU</code> (servis boş metin yazar, ekran <code>NULL</code>), <code>BASLANGIC_TARIHI</code> (ertesi gün de okunmadı), mamul ve hammadde kartındaki <code>Eski_Recete</code>, <code>FIKTIF_MAM</code>, <code>YAPILANDIR</code>, <code>SBOMVARMI</code>, <code>OnayTipi</code>, <code>PLANLANACAK</code>, <code>Kilit</code>, grup ve kod alanları.</p>
+<h3 id="receteyi-yenileme"><a class="anchor" href="#receteyi-yenileme" aria-hidden="true">#</a>Reçeteyi yenileme</h3>
+<ul>
+<li><code>PUT</code> var olan satırda <code>Ham_Kodu</code> ve <code>Miktar</code> değerini birlikte değiştirir; <code>INCKEYNO</code> aynı kalır.</li>
+<li><code>PUT</code> gövdesine eklenen yeni kalem yok sayılır. Satır eklemek için okunabilen reçeteye farklı hammaddeyle <code>POST</code> gönderilir; yeni satır ayrı <code>INCKEYNO</code> alır.</li>
+<li>Aynı mamul ve hammaddeyle ikinci <code>POST</code> üzerine yazmaz, SQL ekleme hatası döner.</li>
+<li><code>OpKodu</code> <a class="tbl" href="/veritabani/tablolar/tbloperations-katalog/"><code>TBLOPERATIONS_KATALOG</code></a> tablosunda yoksa «Geçersiz operasyon kodu» hatası gelir ve satır yazılmaz.</li>
+<li><code>POST api/v2/BOM/DeleteBOMItem</code>, <code>GET</code> yanıtındaki kalem gövdesiyle «Reçete kaydı bulunamadı» döndü; tek satır silmenin doğru gövdesi <strong>doğrulanmadı</strong>.</li>
 <li>Hammadde kartında ikinci ve üçüncü ölçü birimi tanımsızken tam başlıklı gövde «Ölçü birimi TBLSTSABIT tablosunda tanımsız» hatasıyla reddedilir ve satır yazılmaz.</li>
 </ul>
 <h2 id="deneme-icin-oneriler"><a class="anchor" href="#deneme-icin-oneriler" aria-hidden="true">#</a>Deneme için öneriler</h2>
