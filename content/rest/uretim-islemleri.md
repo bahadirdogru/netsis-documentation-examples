@@ -16,7 +16,8 @@ Reçete (`BOM`), iş emri (`ProductionOrder`) ve değişiklikli üretim sonu (`F
 | Üretim sonu, tüketim miktarını değiştirerek | Çalışıyor (üç çağrı) |
 | Var olan fişin tüketimini düzeltme, kısmi üretim, fiş silme | Çalışıyor |
 | Var olan reçeteyi güncelleme (`PUT`) | Çalışıyor |
-| Yeni reçete açma (`POST`) | Satırı yazıyor, hata dönüyor, satır REST ile okunamıyor |
+| Yeni reçete açma (`POST`) | Mamulün `TBLESNSTMAS` satırı varsa çalışıyor; yoksa okunamayan satır bırakıyor |
+| Reçetede hammadde kodunu değiştirme (`PUT`) | Çalışıyor |
 | Reçetesi okunamayan mamule iş emri | **Servisi düşürüyor** |
 
 ## İş emri
@@ -106,21 +107,38 @@ Ek davranışlar:
 
 ### Yeni reçete (`POST`) {#yeni-recete}
 
-`POST api/v2/BOM` reçetesi olmayan bir mamulde satırı `TBLSTOKURM`'a yazdı ama şu hatayla döndü:
+`POST api/v2/BOM` mamul kodunun `TBLESNSTMAS` tablosunda bir satırı olmasını ister.
+
+**Satır varsa:** çağrı başarıyla döner, reçete satırı `TBLSTOKURM`'a yazılır ve `TBLESNSTMAS.MAMULMU` `E` olur. `GET`, `PUT` ve `DELETE` çalışır; `DELETE` reçeteyi siler ve `MAMULMU`'yu `H`'ye döndürür.
+
+**Satır yoksa:** reçete satırı yine `TBLSTOKURM`'a yazılır ama çağrı şu hatayla döner:
 
 ```
 Hata Kodu : 401 Detay : Reçete kaydı bulunamadı! Lütfen kısıtlarınızı kontrol edin
 ```
 
-Aynı gün `GET`, `PUT`, `DELETE` ve `POST api/v2/BOM/DeleteBOMItem` bu mamul için aynı hatayı verdi; satır REST ile silinemedi ve mamule iş emri yazmak [servisi düşürdü](#recetesiz-mamul).
+Bu mamul için `GET`, `PUT`, `DELETE` ve `POST api/v2/BOM/DeleteBOMItem` aynı hatayı verir, reçete `GET api/v2/BOM` listesinde görünmez, satır REST ile silinemez ve mamule iş emri yazmak [servisi düşürür](#recetesiz-mamul).
 
-Sonucu değiştirmeyenler: mamul ve hammadde kartındaki `Eski_Recete`, `FIKTIF_MAM`, `YAPILANDIR`, `SBOMVARMI`, `OnayTipi`, `PLANLANACAK`, `Kilit`, grup ve kod alanları; ekranla açılmış gerçek bir kart kullanmak; başlıklı ve başlıksız gövde.
+`TBLESNSTMAS` satırı hakkında:
 
-Ekranın yazdığı satırla kalan farklar: `OPKODU` boş metin (ekranda `NULL`; gövdede `OpKodu` verilmese de servis boş metin yazar) ve `BASLANGIC_TARIHI` yazım günü. Hangisinin okumayı engellediği **doğrulanmadı**.
+- Satırı Netsis'in ürün ağacı (reçete) ekranı açar. Stok kartı ekranı ve `POST api/v2/Items` açmaz; REST ile açılan bir kart bu yüzden doğrudan reçete alamaz.
+- Bir kurulumda son bir yılda açılıp reçetesi olan kartların hepsinde satır vardı; satırı olmayan kartların çoğu hiçbir reçetede geçmiyordu.
+- Tipik satır: `MAMULMU` `H` (reçete yazılınca `E`), `BILESENMI` `H`, `ESKIBILESENMI` `H`, `OTOREC` `H`, `XFORMUL_TOPLAMI` 1, `XURET_OLCU_BR` 1, `YAPKOD` boş.
+- `POST api/v2/Company/RecipeStockLinkCreate` satır eklemez; yalnız var olan satırlarda `MAMULMU` bayrağını reçeteye göre düzeltir (reçetesi kalmamış mamulde `E` → `H`).
+- `FlexibleConfiguration` uçları yapılandırma kodu üretir; bu amaçla denenmedi. `ItemCodeList` boş gönderilirse bütün kartlar seçilir.
+- REST'te bu satırı açan bir uç bulunamadı.
 
-Diğer hatalar:
+Satır varken `GET api/v2/BOM/{mamul}` reçete satırı olmasa da başarıyla (boş listeyle) döner. İş emri göndermeden önce hem `TBLESNSTMAS` satırını hem en az bir reçete satırını denetleyin.
 
-- Reçetesi olan mamule ikinci `POST` üzerine yazmaz, SQL ekleme hatası döner.
+Elenen adaylar (sonucu değiştirmedi): reçete satırındaki `OPKODU` (servis boş metin yazar, ekran `NULL`), `BASLANGIC_TARIHI` (ertesi gün de okunmadı), mamul ve hammadde kartındaki `Eski_Recete`, `FIKTIF_MAM`, `YAPILANDIR`, `SBOMVARMI`, `OnayTipi`, `PLANLANACAK`, `Kilit`, grup ve kod alanları.
+
+### Reçeteyi yenileme
+
+- `PUT` var olan satırda `Ham_Kodu` ve `Miktar` değerini birlikte değiştirir; `INCKEYNO` aynı kalır.
+- `PUT` gövdesine eklenen yeni kalem yok sayılır. Satır eklemek için okunabilen reçeteye farklı hammaddeyle `POST` gönderilir; yeni satır ayrı `INCKEYNO` alır.
+- Aynı mamul ve hammaddeyle ikinci `POST` üzerine yazmaz, SQL ekleme hatası döner.
+- `OpKodu` `TBLOPERATIONS_KATALOG` tablosunda yoksa «Geçersiz operasyon kodu» hatası gelir ve satır yazılmaz.
+- `POST api/v2/BOM/DeleteBOMItem`, `GET` yanıtındaki kalem gövdesiyle «Reçete kaydı bulunamadı» döndü; tek satır silmenin doğru gövdesi **doğrulanmadı**.
 - Hammadde kartında ikinci ve üçüncü ölçü birimi tanımsızken tam başlıklı gövde «Ölçü birimi TBLSTSABIT tablosunda tanımsız» hatasıyla reddedilir ve satır yazılmaz.
 
 ## Deneme için öneriler
