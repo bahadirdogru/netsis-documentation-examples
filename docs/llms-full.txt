@@ -4588,6 +4588,16 @@ Ek davranışlar:
 - **Kısmi üretim:** aynı iş emrine ayrı numarayla ikinci fiş yazılır; her fişin tüketimi ayrı verilir.
 - **Silme:** `DELETE …/{fiş no}` `TBLSTOKURS` satırını ve hareketlerini siler.
 
+### Operasyon satırlı reçete (hammaddesiz üretim) {#operasyon-satirli-recete}
+
+Reçetesinde bileşen olmayan, yalnız operasyon satırı (`OPR_BIL = 'O'`) bulunan mamulde akış aynıdır, sonuç farklıdır (test şirketinde denendi; fason dijital baskı gibi bütün harcamanın fasoncuya ait olduğu işlerde bu kalıp kullanılır):
+
+- `GET api/v2/BOM/{mamul}` operasyon satırını `Opr_Bil` `O`, `Miktar` 1 olarak döndürür.
+- `POST api/v2/ProductionOrder` (`ReceteSaklansin` açık) iş emrini ve iş emri reçetesini yazar.
+- `GetFromProductionOrder` çıkış deposunu (`I_Yedek1`) boş döndürür; göndermek gerekmez.
+- `ReceiptProduce` (`ReceteGetir` açık) yalnız **bir kalem** verir: mamul girişi (`GC` 0). `Save` sonrası `TBLSTHAR`'da tek hareket oluşur (giriş, `STHAR_BGTIP` `U`, `STHAR_HTUR` `C`); tüketim hareketi yoktur.
+- Kısmi teslimden sonra iş emri açık kalır; fiş ve iş emri `DELETE` ile silinir.
+
 ## Reçete
 
 - `GET api/v2/BOM/{mamul}` başlığı (`PrmMamulKodu`, `PrmOtoUret`, `PrmOprBil`, `ReceteToplami`, `OlcuBirimi`) ve `BOMItemList` satırlarını döndürür. `GET api/v2/BOM` listesi yalnız `PrmMamulKodu`, `OlcuBirimi`, `ReceteToplami` taşır.
