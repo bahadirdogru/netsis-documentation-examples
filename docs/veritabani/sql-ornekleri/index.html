@@ -115,6 +115,84 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLSTSABIT s <span class="hljs-keyword">WITH</span> (NOLOCK) <span class="hljs-keyword">ON</span> s.STOK_KODU <span class="hljs-operator">=</span> t.STOK_KODU
 <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> t.CIKIS_90 <span class="hljs-keyword">DESC</span>;</code></pre>
 <p><code>STHAR_HTUR</code> değerleri kurulumdan kuruluma değişebilir; kendi verinizde dağılımına bakın: <code>SELECT STHAR_HTUR, STHAR_GCKOD, COUNT(*) FROM TBLSTHAR GROUP BY STHAR_HTUR, STHAR_GCKOD</code>.</p>
+<h3 id="hammadde-kartlari"><a class="anchor" href="#hammadde-kartlari" aria-hidden="true">#</a>Hammadde kartları</h3>
+<p>Bir ya da birkaç grup kodundaki kartlar, ölçüleri ve toplam bakiyesiyle. Kolonların anlamı: <a href="/veritabani/temel-tablolar/#hammadde-kartinin-ozellikleri">Hammadde kartının özellikleri</a>.</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> s.STOK_KODU, s.STOK_ADI, s.OLCU_BR1, s.OLCU_BR2, s.PAY_1, s.PAYDA_1, s.KDV_ORANI,
+       <span class="hljs-built_in">NULLIF</span>(s.EN, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> EN, <span class="hljs-built_in">NULLIF</span>(s.BOY, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> BOY, <span class="hljs-built_in">NULLIF</span>(s.BIRIM_AGIRLIK, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> BIRIM_AGIRLIK,
+       s.KOD_1, s.KOD_2,
+       ISNULL((<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">SUM</span>(ISNULL(p.TOP_GIRIS_MIK, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(p.TOP_CIKIS_MIK, <span class="hljs-number">0</span>))
+               <span class="hljs-keyword">FROM</span> TBLSTOKPH p <span class="hljs-keyword">WITH</span> (NOLOCK)
+               <span class="hljs-keyword">WHERE</span> p.STOK_KODU <span class="hljs-operator">=</span> s.STOK_KODU <span class="hljs-keyword">AND</span> p.DEPO_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>), <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> BAKIYE
+<span class="hljs-keyword">FROM</span> TBLSTSABIT s <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">WHERE</span> s.GRUP_KODU <span class="hljs-keyword">IN</span> (<span class="hljs-variable">@Grup1</span>, <span class="hljs-variable">@Grup2</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> s.STOK_KODU;</code></pre>
+<p><code>NULLIF(…, 0)</code> girilmemiş ölçüyü boş verir (Netsis girilmemiş ölçüde 0 tutar). <code>PAYDA_1</code> 0 ya da boşsa çevrim oranını hesaplamayın.</p>
+<h3 id="tarihli-son-alis-fiyati"><a class="anchor" href="#tarihli-son-alis-fiyati" aria-hidden="true">#</a>Tarihli son alış fiyatı</h3>
+<p>Bir stokun belli bir günde ya da öncesindeki son alış faturası satırının fiyatı. Alış faturası satırını üç değer birlikte seçer:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Koşul</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>STHAR_FTIRSIP = &#39;2&#39;</code></td>
+<td>Alış faturası</td>
+</tr>
+<tr>
+<td><code>STHAR_HTUR = &#39;J&#39;</code></td>
+<td>Fatura kalemi; iade türleri (<code>L</code>, <code>M</code>) dışarıda kalır</td>
+</tr>
+<tr>
+<td><code>STHAR_GCKOD = &#39;G&#39;</code></td>
+<td>Giriş</td>
+</tr>
+</tbody></table></div>
+<p>Miktarı ve net fiyatı sıfırdan büyük satırların en yenisi alınır; aynı günün satırlarında sıra <code>INCKEYNO</code> ile belirlenir. <code>STHAR_NF</code> satır iskontoları düşülmüş, KDV hariç birim fiyattır. Belge altı genel iskonto kaleme yazılmadığı için başlıktan (<a class="tbl" href="/veritabani/tablolar/tblfatuirs/"><code>TBLFATUIRS</code></a>) okunur ve satıra payı kadar düşülür (<a href="/veritabani/temel-tablolar/#belge-toplamlari">Belge toplamları</a>).</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- @Gun: &#x27;yyyymmdd&#x27; (ör. &#x27;20260315&#x27;); SQL Server 2008 R2 ile uyumludur</span>
+<span class="hljs-keyword">SELECT</span> k.STOK_KODU, k.OLCU_BR1, a.STHAR_TARIH, a.FISNO, a.CARI_KODU, a.STHAR_NF,
+       <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> a.TABAN <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> a.GENEL_ISK <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+            <span class="hljs-keyword">THEN</span> a.STHAR_NF <span class="hljs-operator">*</span> (<span class="hljs-number">1</span> <span class="hljs-operator">-</span> a.GENEL_ISK <span class="hljs-operator">/</span> a.TABAN)
+            <span class="hljs-keyword">ELSE</span> a.STHAR_NF <span class="hljs-keyword">END</span> <span class="hljs-keyword">AS</span> NET_FIYAT
+<span class="hljs-keyword">FROM</span> TBLSTSABIT k <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">CROSS</span> APPLY (
+    <span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">1</span> h.STHAR_TARIH, h.FISNO, h.STHAR_NF, h.STHAR_ACIKLAMA <span class="hljs-keyword">AS</span> CARI_KODU,
+           ISNULL(f.GEN_ISK1T, <span class="hljs-number">0</span>) <span class="hljs-operator">+</span> ISNULL(f.GEN_ISK2T, <span class="hljs-number">0</span>) <span class="hljs-operator">+</span> ISNULL(f.GEN_ISK3T, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> GENEL_ISK,
+           ISNULL(f.BRUTTUTAR, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(f.SAT_ISKT, <span class="hljs-number">0</span>) <span class="hljs-operator">-</span> ISNULL(f.MFAZ_ISKT, <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> TABAN
+    <span class="hljs-keyword">FROM</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+    <span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> TBLFATUIRS f <span class="hljs-keyword">WITH</span> (NOLOCK)
+      <span class="hljs-keyword">ON</span> f.SUBE_KODU <span class="hljs-operator">=</span> h.SUBE_KODU <span class="hljs-keyword">AND</span> f.FTIRSIP <span class="hljs-operator">=</span> h.STHAR_FTIRSIP
+     <span class="hljs-keyword">AND</span> f.FATIRS_NO <span class="hljs-operator">=</span> h.FISNO <span class="hljs-keyword">AND</span> f.CARI_KODU <span class="hljs-operator">=</span> h.STHAR_ACIKLAMA
+    <span class="hljs-keyword">WHERE</span> h.STOK_KODU <span class="hljs-operator">=</span> k.STOK_KODU
+      <span class="hljs-keyword">AND</span> h.STHAR_FTIRSIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;2&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_HTUR <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;J&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;G&#x27;</span>
+      <span class="hljs-keyword">AND</span> h.STHAR_TARIH <span class="hljs-operator">&lt;=</span> <span class="hljs-variable">@Gun</span>
+      <span class="hljs-keyword">AND</span> ISNULL(h.STHAR_GCMIK, <span class="hljs-number">0</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> ISNULL(h.STHAR_NF, <span class="hljs-number">0</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> h.STHAR_TARIH <span class="hljs-keyword">DESC</span>, h.INCKEYNO <span class="hljs-keyword">DESC</span>
+) a
+<span class="hljs-keyword">WHERE</span> k.STOK_KODU <span class="hljs-keyword">IN</span> (<span class="hljs-variable">@Stok1</span>, <span class="hljs-variable">@Stok2</span>);</code></pre>
+<ul>
+<li><code>CROSS APPLY</code> alışı olmayan kartı sonuçtan düşürür; onları da görmek için <code>OUTER APPLY</code> kullanın.</li>
+<li>Genel iskonto payı yukarıda <a href="/veritabani/temel-tablolar/#belge-toplamlari">Belge toplamları</a> formülüyle alındı. Bir kurulumda gözlenen okuma yalnız <code>GEN_ISK1T / BRUTTUTAR</code> oranını kullanıyordu; belgede satır iskontosu, mal fazlası iskontosu ve ikinci, üçüncü genel iskonto yokken iki hesap aynı sonucu verir. İskontolu belgede hangisinin kalem netini tam verdiğini kendi verinizde bir faturayla sınayın.</li>
+<li>Fiyat kartın birinci birimi (<code>OLCU_BR1</code>) başınadır. Sonucu belli bir birimde (örneğin TL/kg) kullanacaksanız <code>OLCU_BR1</code> değeri o birim olmayan kartı ayırın ve fiyatını ayrıca sorun.</li>
+<li>Tedarikçi satırın <code>STHAR_ACIKLAMA</code> değeridir (fatura kaleminde cari kodu). Cari kodu ve adı kişiye göre kısıtlıysa fiyatı gösterip tedarikçiyi gizlemek için kodu <code>CASE WHEN &lt;izin koşulu&gt; THEN h.STHAR_ACIKLAMA END</code> ile seçin.</li>
+<li>Dövizli alış faturasında <code>STHAR_NF</code>&#39;in hangi para biriminde durduğu ve döviz fiyatının hangi kolondan okunacağı <strong>doğrulanmadı</strong>; gözlenen okuma fiyatı yerel para birimi olarak kullanıyordu.</li>
+<li>Yıl devri yapılan kurulumda yıl başında alış henüz olmayabilir: sorguyu <a href="/veritabani/temel-tablolar/#yil-zinciri">yıl zincirinde</a> en yeniden eskiye tekrarlayın, kartın fiyatını bulunduğu ilk yıldan alın.</li>
+</ul>
+<h3 id="son-tuketim-fiyati-yedek"><a class="anchor" href="#son-tuketim-fiyati-yedek" aria-hidden="true">#</a>Son tüketim fiyatı (yedek)</h3>
+<p>Hiçbir yılda alış faturası satırı olmayan kart için üretim tüketim hareketinin fiyatı okunabilir:</p>
+<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> k.STOK_KODU, k.OLCU_BR1, a.STHAR_TARIH, a.FISNO, a.STHAR_NF
+<span class="hljs-keyword">FROM</span> TBLSTSABIT k <span class="hljs-keyword">WITH</span> (NOLOCK)
+<span class="hljs-keyword">CROSS</span> APPLY (
+    <span class="hljs-keyword">SELECT</span> TOP <span class="hljs-number">1</span> h.STHAR_TARIH, h.FISNO, h.STHAR_NF
+    <span class="hljs-keyword">FROM</span> TBLSTHAR h <span class="hljs-keyword">WITH</span> (NOLOCK)
+    <span class="hljs-keyword">WHERE</span> h.STOK_KODU <span class="hljs-operator">=</span> k.STOK_KODU
+      <span class="hljs-keyword">AND</span> h.STHAR_HTUR <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_BGTIP <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;V&#x27;</span> <span class="hljs-keyword">AND</span> h.STHAR_GCKOD <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;C&#x27;</span>
+      <span class="hljs-keyword">AND</span> h.STHAR_TARIH <span class="hljs-operator">&lt;=</span> <span class="hljs-variable">@Gun</span> <span class="hljs-keyword">AND</span> ISNULL(h.STHAR_NF, <span class="hljs-number">0</span>) <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> h.STHAR_TARIH <span class="hljs-keyword">DESC</span>, h.INCKEYNO <span class="hljs-keyword">DESC</span>
+) a
+<span class="hljs-keyword">WHERE</span> k.STOK_KODU <span class="hljs-keyword">IN</span> (<span class="hljs-variable">@Stok1</span>, <span class="hljs-variable">@Stok2</span>);</code></pre>
+<p>Bu değer alış fiyatı değildir: üretim sonu kaydının hammaddeye biçtiği birim değerdir ve gerçek alış fiyatından uzak olabilir. Güvenilirliği düşük bir yedek sayın: kaynağını («son tüketim») fiyatın yanında gösterin, alana kendiliğinden yazmayın, kişi onaylayınca kullanın. Bu hareketlerde cari yoktur.</p>
 <h3 id="depo-listesi"><a class="anchor" href="#depo-listesi" aria-hidden="true">#</a>Depo listesi</h3>
 <pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> DEPO_KODU, dbo.TRK(DEPO_ISMI) <span class="hljs-keyword">AS</span> DEPO_ISMI
 <span class="hljs-keyword">FROM</span> TBLSTOKDP <span class="hljs-keyword">WHERE</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;</code></pre>
@@ -285,7 +363,10 @@ edit_url: "https://github.com/bahadirdogru/netsis-documentation-examples/edit/ma
 <span class="hljs-keyword">FROM</span> TBLMASRAF <span class="hljs-keyword">WHERE</span> ISLETME_KODU <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> SUBE_KODU <span class="hljs-operator">=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">AND</span> MKOD <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>;
 
 <span class="hljs-comment">-- Sunucudaki şirketler</span>
-<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> SIRKET, SIRKETYILI <span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30;</code></pre>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> SIRKET, SIRKETYILI <span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30;
+
+<span class="hljs-comment">-- Bir veritabanının önceki yılı (yıl zinciri: /veritabani/temel-tablolar/#yil-zinciri)</span>
+<span class="hljs-keyword">SELECT</span> SIRKET, SIRKETYILI <span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30 <span class="hljs-keyword">WHERE</span> DEVSIRKET <span class="hljs-operator">=</span> <span class="hljs-variable">@Veritabani</span>;</code></pre>
 <h2 id="dikkatli-guncellemeler"><a class="anchor" href="#dikkatli-guncellemeler" aria-hidden="true">#</a>Dikkatli güncellemeler</h2>
 <p>Netsis&#39;in kendisinin de yalnızca tek alan değiştirdiği bilinen birkaç işlem SQL ile yapılabilir. Yine de <strong>test şirketinde deneyin</strong>, işlemi bir transaction içinde yapın ve etkilenen satır sayısını kontrol edin.</p>
 <pre><code class="hljs language-sql"><span class="hljs-comment">-- Onaysız (TIPI=3) müşteri siparişini onayla (TIPI=2)</span>

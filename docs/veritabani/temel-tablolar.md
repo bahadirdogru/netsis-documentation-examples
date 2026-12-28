@@ -56,7 +56,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 | `TBLSTOKKOD1` … `TBLSTOKKOD5` | Stok rapor kodlarının tanımı (`TBLSTSABIT.KOD_1` … `KOD_5`); kodların ne anlama geldiğini kurulum belirler. Aynı kod şube başına ayrı satırda durabilir; ad listesi için kodla gruplanır (`GROUP BY GRUP_KOD`, `MAX(GRUP_ISIM)`) | `GRUP_KOD` → `GRUP_ISIM` |
 | `TBLSTOKBAR` | Stokun ek barkodları (`TBLSTSABIT` üzerinde `BARKOD1`–`3` dışında) |
 | `TBLSTHAR` | Tüm stok hareketleri: fatura ve irsaliye kalemleri, depo transferleri, ambar fişleri, üretim | `INCKEYNO` |
-| `TBLSTOKDP` | Depo tanımları | `DEPO_KODU` |
+| `TBLSTOKDP` | Depo tanımları: `DEPO_KODU`, `DEPO_ISMI`, `SUBE_KODU`. Tabloda `CARI_KODU` kolonu da vardır: şema açıklamasına göre bir carinin (müşteri, fasoncu) deposunu lokal depo olarak izlemek içindir; dolu kullanımı **doğrulanmadı** | `DEPO_KODU` |
 | `TBLSTOKPH` | Stok bakiye özeti (depo ve yapılandırma kodu bazında; `DEPO_KODU = 0` satırı bütün depoların toplamıdır) | `STOK_KODU` |
 
 Önemli `TBLSTHAR` kolonları:
@@ -65,7 +65,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 |-------|-------|
 | `STHAR_GCKOD` | `G` giriş, `C` çıkış |
 | `STHAR_GCMIK` | Miktar (ana birimde) |
-| `STHAR_NF` / `STHAR_BF` | Net / brüt birim fiyat |
+| `STHAR_NF` / `STHAR_BF` | Net / brüt birim fiyat. Net fiyat satır iskontoları düşülmüş, KDV hariç değerdir ve kartın birinci ölçü birimi (`TBLSTSABIT.OLCU_BR1`) başınadır; belge altı genel iskonto içinde değildir ([Belge toplamları](#belge-toplamlari)) |
 | `STHAR_FTIRSIP` | Belge tipi (bkz. [FTIRSIP](/genel-bakis/#belge-tipi-alani-ftirsip)) |
 | `STHAR_HTUR` | Hareket türü: `A` devir (belgesiz A satırları yıl açılışı ya da sayım düzeltme kaydı olabilir; tarihine bakın; ambar fişinde «Devir» hareket türü de A yazar), `J` fatura, `H` faturalanmamış irsaliye kalemi, `B` depolar arası, `N` faturalanmış irsaliye kalemi (bir kurulumda miktarı 0 görüldü, miktarı fatura kalemi taşıyordu), `L` iade, `C` üretim, `D` muhtelif, `I` kapalı fatura, `K` muhtelif müşteri faturası, `M` zayi iade, `E` maliyet kalemi (Netsis'in standart görünümleri bu kalemde tutarı miktarla çarpmadan `STHAR_NF`'in kendisi olarak okur; gözlenen veride `E` kalemi yoktu, **doğrulanmadı**) … Bu değerler `TBLSTHAR` içindir; sipariş kaleminde (`TBLSIPATRA`) aynı sütunun anlamı başkadır: `H` açık, `K` kapalı, `E` revize edilmiş kalem |
 | `STHAR_BGTIP` | Kaynak: `F` faturadan, `I` irsaliyeden, `U`/`V` üretim girişi/çıkışı |
@@ -98,6 +98,25 @@ Alış faturasında hizmet satırı mamule şöyle bağlanır (bir kurulumda gö
 
 `TBLHIZMETMALIYET…` ve `TBLMASRAF…` tabloları aynı kurulumda boştu; hizmet maliyeti dağıtım modülü kullanılmadan da bu bağ kurulabiliyor.
 
+### Hammadde kartının özellikleri
+
+Hammadde (örneğin kağıt) kartı da `TBLSTSABIT` içinde sıradan bir stok kartıdır; malzemenin ölçüleri ve sınıfı kartın standart kolonlarından okunur. Bir kurulumda kağıt kartları şöyle okundu:
+
+| Kolon | İçerik |
+|-------|--------|
+| `GRUP_KODU` | Hammadde kartlarını ayıran grup kodu (`TBLSTGRUP`); hangi grupların hammadde olduğu kurulumun kararıdır |
+| `EN`, `BOY` | Malzemenin eni ve boyu. Rulo (bobin) kartında `BOY` boştur |
+| `BIRIM_AGIRLIK` | Sayısal serbest alan; birimini kurulum belirler. Aynı kurulumda mamul kartlarında kilogram cinsinden birim ağırlık, kağıt kartlarında gramaj (g/m²) tutuluyordu. Okumadan önce kart grubuna göre birimi doğrulayın |
+| `KOD_1` … `KOD_5` | Rapor kodları (`TBLSTOKKOD1` … `TBLSTOKKOD5`); anlamını kurulum verir. Örnek düzen: `KOD_1` malzemenin biçimi (tabaka / bobin), `KOD_2` cinsi |
+| `OLCU_BR1`, `OLCU_BR2` | Birinci ve ikinci ölçü birimi. Stok hareketinin miktarı ve fiyatı birinci birim üzerindendir |
+| `PAY_1`, `PAYDA_1` | İki birim arasındaki çevrim oranı (`PAY_1 / PAYDA_1`). Oranın yönü (hangi birimin hangisine çevrildiği) **doğrulanmadı**; bilinen bir kartla sınayın. Payda 0 ya da boşsa oran yok sayılır |
+| `KDV_ORANI` | KDV oranı, yüzde olarak (10 → %10) |
+
+- Girilmemiş ölçü `NULL` değil **0** olarak durur; 0 değerini «girilmemiş» sayın.
+- Rapor kodları şirketin kendi kod değerleridir: kodu kendi sınıflandırmanıza çevirirken yalnız birebir tanıdığınız değeri eşleyin, tanınmayanı öneri olarak gösterin.
+- Toplam bakiye `TBLSTOKPH`'ın `DEPO_KODU = 0` satırındadır.
+- Birim fiyatı ağırlık üzerinden (TL/kg) okuyacaksanız kartın `OLCU_BR1` değerine bakın: birimi adet ya da boş olan kartın hareket fiyatı kilogram fiyatı değildir. Sorgu: [Hammadde kartları](/veritabani/sql-ornekleri/#hammadde-kartlari), [Tarihli son alış fiyatı](/veritabani/sql-ornekleri/#tarihli-son-alis-fiyati).
+
 ## Üretim tabloları
 
 | Tablo | İçerik | Anahtar |
@@ -106,10 +125,24 @@ Alış faturasında hizmet satırı mamule şöyle bağlanır (bir kurulumda gö
 | `TBLESNSTMAS` | Stokun üretimdeki rolü, stok kodu başına bir satır ([aşağıda](#tblesnstmas)) | `STOKKODU` (+ `YAPKOD`) |
 | `TBLISEMRI` | Üretim iş emri: `ISEMRINO`, `STOK_KODU`, `MIKTAR`, `DEPO_KODU`, `CIKIS_DEPO_KODU`, `KAPALI`, `USK_STATUS` | `ISEMRINO` |
 | `TBLISEMRIREC` | İş emrine kopyalanmış reçete («reçete saklansın» ile yazılan iş emrinde) | `ISEMRINO` |
-| `TBLSTOKURS` | Üretim sonu kaydı: `URETSON_FISNO`, `URETSON_MAMUL`, `URETSON_MIKTAR`, `URETSON_DEPO`, `URETSON_SIPNO` (iş emri), `BELGE_TIPI` | `INCKEYNO` |
+| `TBLSTOKURS` | Üretim sonu kaydı: `URETSON_FISNO`, `URETSON_MAMUL`, `URETSON_MIKTAR`, `URETSON_DEPO`, `URETSON_SIPNO` (iş emri), `BELGE_TIPI` ([değerleri](#uretim-sonu-kaydinin-turu-belge-tipi)) | `INCKEYNO` |
 | `TBLOPERATIONS_KATALOG` | Operasyon tanımları (`OPKODU`); reçetede `OPR_BIL = 'O'` satırının kodu | `OPKODU` |
 
 Üretim sonu hareketleri `TBLSTHAR`'da `STHAR_HTUR = 'C'` ile durur: mamul girişi `STHAR_GCKOD` `G`, `STHAR_BGTIP` `U`; hammadde tüketimi `C`, `V`; ikisinde `STHAR_SIPNUM` iş emri numarasıdır.
+
+### Üretim sonu kaydının türü (BELGE_TIPI)
+
+`TBLSTOKURS.BELGE_TIPI` değerleri (bir kurulumda gözlendi):
+
+| Değer | Anlam |
+|-------|-------|
+| `B` | Olağan üretim sonu kaydı |
+| `G` | Takım bozma. Satırların açıklaması «TAKIM BOZMA» idi; stok hareketleri depo çıkış / giriş fişi (`STHAR_FTIRSIP` 8 / 9) olarak yazılmıştı |
+| `D` | NetOpenX REST ile yazılan üretim sonu kaydı ([Üretim işlemleri](/rest/uretim-islemleri/)) |
+
+Aynı kurulumun üretim listesi görünümü `G` ve `H` değerlerini dışarıda bırakıyordu; `H` değerinin anlamı **doğrulanmadı**. Bir iş emrinin üretilen miktarını toplarken `BELGE_TIPI` dağılımına kendi verinizde bakın (`SELECT BELGE_TIPI, COUNT(*) FROM TBLSTOKURS GROUP BY BELGE_TIPI`): yalnız `B` süzen bir sorgu REST ile yazılan `D` kayıtlarını saymaz.
+
+Tüketim hareketinin (`STHAR_HTUR = 'C'`, `STHAR_BGTIP = 'V'`, `STHAR_GCKOD = 'C'`) `STHAR_NF` değeri üretim sonu kaydının hammaddeye biçtiği birim değerdir, alış fiyatı değildir. Alış fiyatı ararken önce alış faturası satırına bakın; tüketim fiyatını yalnız yedek ve öneri olarak kullanın ([Son tüketim fiyatı](/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek)).
 
 ### TBLESNSTMAS {#tblesnstmas}
 
@@ -223,3 +256,29 @@ Bir test kurulumunda örneklenen faturalanmış irsaliyelerin hepsinde kalemler 
 SELECT DISTINCT SIRKET, SIRKETYILI
 FROM NETSIS.dbo.SIRKETLER30;
 ```
+
+### Yıl zinciri
+
+Yıl devri yapılan kurulumda her mali yıl ayrı bir veritabanıdır; `SIRKETLER30` bu veritabanlarını birbirine bağlar (bir kurulumda gözlendi):
+
+| Kolon | İçerik |
+|-------|--------|
+| `SIRKET` | Veritabanının adı |
+| `SIRKETYILI` | Veritabanının tuttuğu yıl; eski ve yardımcı veritabanlarında boş olabilir |
+| `DEVSIRKET` | Bu veritabanının **devredildiği**, yani sonraki yılın veritabanı |
+| `DEVYIL` | Devredilen yıl |
+| `SADECEOKU` | Salt okunur işareti |
+
+Bir veritabanının önceki yılı, `DEVSIRKET` değeri o veritabanı olan satırdır. Örnek (uydurma adlar): `ACME2024` → `ACME2025` → `ACME2026` zincirinde `ACME2024` satırının `DEVSIRKET` değeri `ACME2025`'tir.
+
+```sql
+-- Bir veritabanının önceki yılı ve okuma girişinin onu açıp açamadığı
+SELECT SIRKET, SIRKETYILI, HAS_DBACCESS(SIRKET) AS ERISIM
+FROM NETSIS.dbo.SIRKETLER30
+WHERE DEVSIRKET = @Veritabani;
+```
+
+- Tarihe göre «son» kaydı arayan okumalar (son alış fiyatı, son hareket) yıl başında içinde bulunulan veritabanında satır bulamayabilir; aynı sorgu zincirde en yeniden eskiye tekrarlanır ve satırın bulunduğu ilk yıl alınır.
+- Okuma girişinin açamadığı yıl (`HAS_DBACCESS` 0) atlanır. Zincirin kaç yıl geriye izleneceğini uygulama sınırlar.
+- Devir sırasında açılan devir hareketlerinin (`STHAR_HTUR = 'A'`) önceki yılın alış fiyatını taşıyıp taşımadığı **doğrulanmadı**; son alış fiyatı için devir satırına değil önceki yılın alış faturası satırına bakın.
+- Yıl devri yapmayan (bütün yılları tek veritabanında tutan) kurulumda bu tablonun nasıl dolduğu **doğrulanmadı**.
