@@ -159,6 +159,86 @@ ORDER BY t.CIKIS_90 DESC;
 
 `STHAR_HTUR` değerleri kurulumdan kuruluma değişebilir; kendi verinizde dağılımına bakın: `SELECT STHAR_HTUR, STHAR_GCKOD, COUNT(*) FROM TBLSTHAR GROUP BY STHAR_HTUR, STHAR_GCKOD`.
 
+### Hammadde kartları
+
+Bir ya da birkaç grup kodundaki kartlar, ölçüleri ve toplam bakiyesiyle. Kolonların anlamı: [Hammadde kartının özellikleri](/veritabani/temel-tablolar/#hammadde-kartinin-ozellikleri).
+
+```sql
+SELECT s.STOK_KODU, s.STOK_ADI, s.OLCU_BR1, s.OLCU_BR2, s.PAY_1, s.PAYDA_1, s.KDV_ORANI,
+       NULLIF(s.EN, 0) AS EN, NULLIF(s.BOY, 0) AS BOY, NULLIF(s.BIRIM_AGIRLIK, 0) AS BIRIM_AGIRLIK,
+       s.KOD_1, s.KOD_2,
+       ISNULL((SELECT SUM(ISNULL(p.TOP_GIRIS_MIK, 0) - ISNULL(p.TOP_CIKIS_MIK, 0))
+               FROM TBLSTOKPH p WITH (NOLOCK)
+               WHERE p.STOK_KODU = s.STOK_KODU AND p.DEPO_KODU = 0), 0) AS BAKIYE
+FROM TBLSTSABIT s WITH (NOLOCK)
+WHERE s.GRUP_KODU IN (@Grup1, @Grup2)
+ORDER BY s.STOK_KODU;
+```
+
+`NULLIF(…, 0)` girilmemiş ölçüyü boş verir (girilmemiş ölçü 0 ya da `NULL` olabilir; ikisi de boş sayılır). `PAYDA_1` 0 ya da boşsa çevrim oranını hesaplamayın.
+
+### Tarihli son alış fiyatı
+
+Bir stokun belli bir günde ya da öncesindeki son alış faturası satırının fiyatı. Alış faturası satırını üç değer birlikte seçer:
+
+| Koşul | Anlamı |
+|-------|--------|
+| `STHAR_FTIRSIP = '2'` | Alış faturası |
+| `STHAR_HTUR = 'J'` | Fatura kalemi; iade türleri (`L`, `M`) dışarıda kalır |
+| `STHAR_GCKOD = 'G'` | Giriş |
+
+Miktarı ve net fiyatı sıfırdan büyük satırların en yenisi alınır; aynı günün satırlarında sıra `INCKEYNO` ile belirlenir. `STHAR_NF` satır iskontoları düşülmüş, KDV hariç birim fiyattır. Belge altı genel iskonto kaleme yazılmadığı için başlıktan (`TBLFATUIRS`) okunur ve satıra payı kadar düşülür: `STHAR_NF × (1 − GEN_ISK1T / BRUTTUTAR)` ([Belge toplamları](/veritabani/temel-tablolar/#belge-toplamlari)). Sorgu bir kurulumda bu biçimiyle kullanılıyordu.
+
+```sql
+-- @Gun: 'yyyymmdd' (ör. '20260315'); SQL Server 2008 R2 ile uyumludur
+SELECT k.STOK_KODU, k.OLCU_BR1, a.STHAR_TARIH, a.FISNO, a.CARI_KODU, a.STHAR_NF,
+       CASE WHEN a.BRUTTUTAR > 0 AND a.GEN_ISK1T > 0
+            THEN a.STHAR_NF * (1 - a.GEN_ISK1T / a.BRUTTUTAR)
+            ELSE a.STHAR_NF END AS NET_FIYAT
+FROM TBLSTSABIT k WITH (NOLOCK)
+CROSS APPLY (
+    SELECT TOP 1 h.STHAR_TARIH, h.FISNO, h.STHAR_NF, h.STHAR_ACIKLAMA AS CARI_KODU,
+           f.BRUTTUTAR, f.GEN_ISK1T
+    FROM TBLSTHAR h WITH (NOLOCK)
+    LEFT JOIN TBLFATUIRS f WITH (NOLOCK)
+      ON f.SUBE_KODU = h.SUBE_KODU AND f.FTIRSIP = h.STHAR_FTIRSIP
+     AND f.FATIRS_NO = h.FISNO AND f.CARI_KODU = h.STHAR_ACIKLAMA
+    WHERE h.STOK_KODU = k.STOK_KODU
+      AND h.STHAR_FTIRSIP = '2' AND h.STHAR_HTUR = 'J' AND h.STHAR_GCKOD = 'G'
+      AND h.STHAR_TARIH <= @Gun
+      AND ISNULL(h.STHAR_GCMIK, 0) > 0 AND ISNULL(h.STHAR_NF, 0) > 0
+    ORDER BY h.STHAR_TARIH DESC, h.INCKEYNO DESC
+) a
+WHERE k.STOK_KODU IN (@Stok1, @Stok2);
+```
+
+- `CROSS APPLY` alışı olmayan kartı sonuçtan düşürür; onları da görmek için `OUTER APPLY` kullanın.
+- Sorgu yalnız birinci genel iskontoyu (`GEN_ISK1T`) brüt tutara oranlar. İkinci ve üçüncü genel iskontoyu da katan, tabanı satır ve mal fazlası iskontosundan arındıran seçenek `(GEN_ISK1T + GEN_ISK2T + GEN_ISK3T) / (BRUTTUTAR − SAT_ISKT − MFAZ_ISKT)` oranıdır; bu biçim **doğrulanmadı** (hiçbir veride çalıştırılmadı). Belgede satır iskontosu, mal fazlası iskontosu ve ikinci, üçüncü genel iskonto yokken iki oran aynıdır; bunlardan biri varsa hangisinin kalem netini tam verdiğini kendi verinizde bir faturayla sınayın.
+- Fiyat kartın birinci birimi (`OLCU_BR1`) başınadır. Sonucu belli bir birimde (örneğin TL/kg) kullanacaksanız `OLCU_BR1` değeri o birim olmayan kartı ayırın ve fiyatını ayrıca sorun.
+- Tedarikçi satırın `STHAR_ACIKLAMA` değeridir (fatura kaleminde cari kodu). Cari kodu ve adı kişiye göre kısıtlıysa fiyatı gösterip tedarikçiyi gizlemek için kodu `CASE WHEN <izin koşulu> THEN h.STHAR_ACIKLAMA END` ile seçin.
+- Dövizli alış faturasında `STHAR_NF`'in hangi para biriminde durduğu ve döviz fiyatının hangi kolondan okunacağı **doğrulanmadı**; gözlenen okuma fiyatı yerel para birimi olarak kullanıyordu.
+- Yıl devri yapılan kurulumda yıl başında alış henüz olmayabilir: sorguyu [yıl zincirinde](/veritabani/temel-tablolar/#yil-zinciri) en yeniden eskiye tekrarlayın, kartın fiyatını bulunduğu ilk yıldan alın.
+
+### Son tüketim fiyatı (yedek)
+
+Hiçbir yılda alış faturası satırı olmayan kart için üretim tüketim hareketinin fiyatı okunabilir:
+
+```sql
+SELECT k.STOK_KODU, k.OLCU_BR1, a.STHAR_TARIH, a.FISNO, a.STHAR_NF
+FROM TBLSTSABIT k WITH (NOLOCK)
+CROSS APPLY (
+    SELECT TOP 1 h.STHAR_TARIH, h.FISNO, h.STHAR_NF
+    FROM TBLSTHAR h WITH (NOLOCK)
+    WHERE h.STOK_KODU = k.STOK_KODU
+      AND h.STHAR_HTUR = 'C' AND h.STHAR_BGTIP = 'V' AND h.STHAR_GCKOD = 'C'
+      AND h.STHAR_TARIH <= @Gun AND ISNULL(h.STHAR_NF, 0) > 0
+    ORDER BY h.STHAR_TARIH DESC, h.INCKEYNO DESC
+) a
+WHERE k.STOK_KODU IN (@Stok1, @Stok2);
+```
+
+Bu değer alış fiyatı değildir: üretim sonu kaydının hammaddeye biçtiği birim değerdir ve gerçek alış fiyatından uzak olabilir. Güvenilirliği düşük bir yedek sayın: kaynağını («son tüketim») fiyatın yanında gösterin, alana kendiliğinden yazmayın, kişi onaylayınca kullanın. Bu sorgu cari okumaz; üretim tüketim hareketinde cari alanının dolu olup olmadığı **doğrulanmadı**.
+
 ### Depo listesi
 
 ```sql
@@ -388,6 +468,8 @@ FROM TBLMASRAF WHERE ISLETME_KODU = 1 AND SUBE_KODU = 0 AND MKOD IS NOT NULL;
 -- Sunucudaki şirketler
 SELECT DISTINCT SIRKET, SIRKETYILI FROM NETSIS.dbo.SIRKETLER30;
 ```
+
+Bir veritabanının önceki yılını bulan sorgu: [Yıl zinciri](/veritabani/temel-tablolar/#yil-zinciri).
 
 ## Dikkatli güncellemeler
 

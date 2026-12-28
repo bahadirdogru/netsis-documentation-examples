@@ -107,7 +107,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblstokdp/"><code>TBLSTOKDP</code></a></td>
-<td>Depo tanımları</td>
+<td>Depo tanımları: <code>DEPO_KODU</code>, <code>DEPO_ISMI</code>, <code>SUBE_KODU</code></td>
 <td><code>DEPO_KODU</code></td>
 </tr>
 <tr>
@@ -134,7 +134,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><code>STHAR_NF</code> / <code>STHAR_BF</code></td>
-<td>Net / brüt birim fiyat</td>
+<td>Net / brüt birim fiyat. Net fiyat satır iskontoları düşülmüş, KDV hariç değerdir ve kartın birinci ölçü birimi (<code>TBLSTSABIT.OLCU_BR1</code>) başınadır; belge altı genel iskonto içinde değildir (<a href="#belge-toplamlari">Belge toplamları</a>)</td>
 </tr>
 <tr>
 <td><code>STHAR_FTIRSIP</code></td>
@@ -208,6 +208,49 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <li>Bu faturalar siparişsiz girilmişti; satırda sipariş ya da iş emri numarası yoktu.</li>
 </ul>
 <p><code>TBLHIZMETMALIYET…</code> ve <code>TBLMASRAF…</code> tabloları aynı kurulumda boştu; hizmet maliyeti dağıtım modülü kullanılmadan da bu bağ kurulabiliyor.</p>
+<h3 id="hammadde-kartinin-ozellikleri"><a class="anchor" href="#hammadde-kartinin-ozellikleri" aria-hidden="true">#</a>Hammadde kartının özellikleri</h3>
+<p>Hammadde (örneğin kağıt) kartı da <a class="tbl" href="/veritabani/tablolar/tblstsabit/"><code>TBLSTSABIT</code></a> içinde sıradan bir stok kartıdır; malzemenin ölçüleri ve sınıfı kartın standart kolonlarından okunur. Bir kurulumda kağıt kartları şöyle okundu:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kolon</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GRUP_KODU</code></td>
+<td>Hammadde kartlarını ayıran grup kodu (<a class="tbl" href="/veritabani/tablolar/tblstgrup/"><code>TBLSTGRUP</code></a>); hangi grupların hammadde olduğu kurulumun kararıdır</td>
+</tr>
+<tr>
+<td><code>EN</code>, <code>BOY</code></td>
+<td>Malzemenin eni ve boyu. Rulo (bobin) kartında <code>BOY</code> girilmemiştir (0)</td>
+</tr>
+<tr>
+<td><code>BIRIM_AGIRLIK</code></td>
+<td>Birim ağırlık alanı. Bir kurulumda mamul kartlarında kilogram, kağıt kartlarında ise gramaj (g/m²) için kullanıldığı görüldü; okumadan önce kart grubuna göre birimi doğrulayın</td>
+</tr>
+<tr>
+<td><code>KOD_1</code> … <code>KOD_5</code></td>
+<td>Rapor kodları (<a class="tbl" href="/veritabani/tablolar/tblstokkod1/"><code>TBLSTOKKOD1</code></a> … <a class="tbl" href="/veritabani/tablolar/tblstokkod5/"><code>TBLSTOKKOD5</code></a>); anlamını kurulum verir. Örnek düzen: <code>KOD_1</code> malzemenin biçimi (tabaka / bobin), <code>KOD_2</code> cinsi</td>
+</tr>
+<tr>
+<td><code>OLCU_BR1</code>, <code>OLCU_BR2</code></td>
+<td>Birinci ve ikinci ölçü birimi. Stok hareketinin miktarı ve fiyatı birinci birim üzerindendir</td>
+</tr>
+<tr>
+<td><code>PAY_1</code>, <code>PAYDA_1</code></td>
+<td>İki birim arasındaki çevrim oranı (<code>PAY_1 / PAYDA_1</code>). Oranın yönü (hangi birimin hangisine çevrildiği) <strong>doğrulanmadı</strong>; bilinen bir kartla sınayın. Payda 0 ya da boşsa oran yok sayılır</td>
+</tr>
+<tr>
+<td><code>KDV_ORANI</code></td>
+<td>KDV oranı, yüzde olarak (10 → %10)</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Girilmemiş ölçü çoğunlukla 0 olarak durur (<code>NULL</code> da olabilir); 0 ve <code>NULL</code> değerini «girilmemiş» sayın.</li>
+<li>Rapor kodları şirketin kendi kod değerleridir: kodu kendi sınıflandırmanıza çevirirken yalnız birebir tanıdığınız değeri eşleyin, tanınmayanı öneri olarak gösterin.</li>
+<li>Birim fiyatı ağırlık üzerinden (TL/kg) okuyacaksanız kartın <code>OLCU_BR1</code> değerine bakın: birimi adet ya da boş olan kartın hareket fiyatı kilogram fiyatı değildir. Sorgu: <a href="/veritabani/sql-ornekleri/#hammadde-kartlari">Hammadde kartları</a>, <a href="/veritabani/sql-ornekleri/#tarihli-son-alis-fiyati">Tarihli son alış fiyatı</a>.</li>
+</ul>
 <h2 id="uretim-tablolari"><a class="anchor" href="#uretim-tablolari" aria-hidden="true">#</a>Üretim tabloları</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -239,7 +282,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblstokurs/"><code>TBLSTOKURS</code></a></td>
-<td>Üretim sonu kaydı: <code>URETSON_FISNO</code>, <code>URETSON_MAMUL</code>, <code>URETSON_MIKTAR</code>, <code>URETSON_DEPO</code>, <code>URETSON_SIPNO</code> (iş emri), <code>BELGE_TIPI</code></td>
+<td>Üretim sonu kaydı: <code>URETSON_FISNO</code>, <code>URETSON_MAMUL</code>, <code>URETSON_MIKTAR</code>, <code>URETSON_DEPO</code>, <code>URETSON_SIPNO</code> (iş emri), <code>BELGE_TIPI</code> (<a href="#uretim-sonu-kaydinin-turu-belge-tipi">değerleri</a>)</td>
 <td><code>INCKEYNO</code></td>
 </tr>
 <tr>
@@ -249,6 +292,30 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 </tbody></table></div>
 <p>Üretim sonu hareketleri <a class="tbl" href="/veritabani/tablolar/tblsthar/"><code>TBLSTHAR</code></a>&#39;da <code>STHAR_HTUR = &#39;C&#39;</code> ile durur: mamul girişi <code>STHAR_GCKOD</code> <code>G</code>, <code>STHAR_BGTIP</code> <code>U</code>; hammadde tüketimi <code>C</code>, <code>V</code>; ikisinde <code>STHAR_SIPNUM</code> iş emri numarasıdır.</p>
+<h3 id="uretim-sonu-kaydinin-turu-belge-tipi"><a class="anchor" href="#uretim-sonu-kaydinin-turu-belge-tipi" aria-hidden="true">#</a>Üretim sonu kaydının türü (BELGE_TIPI)</h3>
+<p><code>TBLSTOKURS.BELGE_TIPI</code> değerleri (bir kurulumda gözlendi):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Değer</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>B</code></td>
+<td>Olağan üretim sonu kaydı</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>Takım bozma. Satırların açıklaması «TAKIM BOZMA» idi; stok hareketleri depo çıkış / giriş fişi (<code>STHAR_FTIRSIP</code> 8 / 9) olarak yazılmıştı</td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td>NetOpenX REST ile yazılan üretim sonu kaydı (<a href="/rest/uretim-islemleri/">Üretim işlemleri</a>)</td>
+</tr>
+</tbody></table></div>
+<p>Aynı kurulumun üretim listesi görünümü <code>G</code> ve <code>H</code> değerlerini dışarıda bırakıyordu; <code>H</code> değerinin anlamı <strong>doğrulanmadı</strong>. Bir iş emrinin üretilen miktarını toplarken <code>BELGE_TIPI</code> dağılımına kendi verinizde bakın (<code>SELECT BELGE_TIPI, COUNT(*) FROM TBLSTOKURS GROUP BY BELGE_TIPI</code>): yalnız <code>B</code> süzen bir sorgu REST ile yazılan <code>D</code> kayıtlarını saymaz.</p>
+<p>Tüketim hareketinin (<code>STHAR_HTUR = &#39;C&#39;</code>, <code>STHAR_BGTIP = &#39;V&#39;</code>, <code>STHAR_GCKOD = &#39;C&#39;</code>) <code>STHAR_NF</code> değerinin nasıl okunacağı: <a href="/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek">Son tüketim fiyatı (yedek)</a>.</p>
 <h3 id="tblesnstmas-tblesnstmas"><a class="anchor" href="#tblesnstmas-tblesnstmas" aria-hidden="true">#</a>TBLESNSTMAS {#tblesnstmas}</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -477,4 +544,45 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 <p>Şirket veritabanlarının listesi <code>NETSIS</code> adlı ana veritabanındadır:</p>
 <pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> SIRKET, SIRKETYILI
 <span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30;</code></pre>
+<h3 id="yil-zinciri"><a class="anchor" href="#yil-zinciri" aria-hidden="true">#</a>Yıl zinciri</h3>
+<p>Yıl devri yapılan kurulumda her mali yıl ayrı bir veritabanıdır; <code>SIRKETLER30</code> bu veritabanlarını birbirine bağlar (bir kurulumda gözlendi):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kolon</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SIRKET</code></td>
+<td>Veritabanının adı</td>
+</tr>
+<tr>
+<td><code>SIRKETYILI</code></td>
+<td>Veritabanının tuttuğu yıl; eski ve yardımcı veritabanlarında boş olabilir</td>
+</tr>
+<tr>
+<td><code>DEVSIRKET</code></td>
+<td>Bu veritabanının <strong>devredildiği</strong>, yani sonraki yılın veritabanı</td>
+</tr>
+<tr>
+<td><code>DEVYIL</code></td>
+<td>Devredilen yıl</td>
+</tr>
+<tr>
+<td><code>SADECEOKU</code></td>
+<td>Salt okunur işareti</td>
+</tr>
+</tbody></table></div>
+<p>Bir veritabanının önceki yılı, <code>DEVSIRKET</code> değeri o veritabanı olan satırdır. Örnek (uydurma adlar): <code>ACME2024</code> → <code>ACME2025</code> → <code>ACME2026</code> zincirinde <code>ACME2024</code> satırının <code>DEVSIRKET</code> değeri <code>ACME2025</code>&#39;tir.</p>
+<pre><code class="hljs language-sql"><span class="hljs-comment">-- Bir veritabanının önceki yılı ve okuma girişinin onu açıp açamadığı</span>
+<span class="hljs-keyword">SELECT</span> SIRKET, SIRKETYILI, HAS_DBACCESS(SIRKET) <span class="hljs-keyword">AS</span> ERISIM
+<span class="hljs-keyword">FROM</span> NETSIS.dbo.SIRKETLER30
+<span class="hljs-keyword">WHERE</span> DEVSIRKET <span class="hljs-operator">=</span> <span class="hljs-variable">@Veritabani</span>;</code></pre>
+<ul>
+<li>Tarihe göre «son» kaydı arayan okumalar (son alış fiyatı, son hareket) yıl başında içinde bulunulan veritabanında satır bulamayabilir; aynı sorgu zincirde en yeniden eskiye tekrarlanır ve satırın bulunduğu ilk yıl alınır.</li>
+<li>Okuma girişinin açamadığı yıl (<code>HAS_DBACCESS</code> 0) atlanır. Zincirin kaç yıl geriye izleneceğini uygulama sınırlar.</li>
+<li>Devir sırasında açılan devir hareketlerinin (<code>STHAR_HTUR = &#39;A&#39;</code>) önceki yılın alış fiyatını taşıyıp taşımadığı <strong>doğrulanmadı</strong>; son alış fiyatı için devir satırına değil önceki yılın alış faturası satırına bakın.</li>
+<li>Yıl devri yapmayan (bütün yılları tek veritabanında tutan) kurulumda bu tablonun nasıl dolduğu <strong>doğrulanmadı</strong>.</li>
+</ul>
 </article>
