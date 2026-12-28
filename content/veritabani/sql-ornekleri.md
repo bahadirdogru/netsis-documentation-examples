@@ -175,7 +175,7 @@ WHERE s.GRUP_KODU IN (@Grup1, @Grup2)
 ORDER BY s.STOK_KODU;
 ```
 
-`NULLIF(…, 0)` girilmemiş ölçüyü boş verir (Netsis girilmemiş ölçüde 0 tutar). `PAYDA_1` 0 ya da boşsa çevrim oranını hesaplamayın.
+`NULLIF(…, 0)` girilmemiş ölçüyü boş verir (girilmemiş ölçü 0 ya da `NULL` olabilir; ikisi de boş sayılır). `PAYDA_1` 0 ya da boşsa çevrim oranını hesaplamayın.
 
 ### Tarihli son alış fiyatı
 
@@ -187,19 +187,18 @@ Bir stokun belli bir günde ya da öncesindeki son alış faturası satırının
 | `STHAR_HTUR = 'J'` | Fatura kalemi; iade türleri (`L`, `M`) dışarıda kalır |
 | `STHAR_GCKOD = 'G'` | Giriş |
 
-Miktarı ve net fiyatı sıfırdan büyük satırların en yenisi alınır; aynı günün satırlarında sıra `INCKEYNO` ile belirlenir. `STHAR_NF` satır iskontoları düşülmüş, KDV hariç birim fiyattır. Belge altı genel iskonto kaleme yazılmadığı için başlıktan (`TBLFATUIRS`) okunur ve satıra payı kadar düşülür ([Belge toplamları](/veritabani/temel-tablolar/#belge-toplamlari)).
+Miktarı ve net fiyatı sıfırdan büyük satırların en yenisi alınır; aynı günün satırlarında sıra `INCKEYNO` ile belirlenir. `STHAR_NF` satır iskontoları düşülmüş, KDV hariç birim fiyattır. Belge altı genel iskonto kaleme yazılmadığı için başlıktan (`TBLFATUIRS`) okunur ve satıra payı kadar düşülür: `STHAR_NF × (1 − GEN_ISK1T / BRUTTUTAR)` ([Belge toplamları](/veritabani/temel-tablolar/#belge-toplamlari)). Sorgu bir kurulumda bu biçimiyle kullanılıyordu.
 
 ```sql
 -- @Gun: 'yyyymmdd' (ör. '20260315'); SQL Server 2008 R2 ile uyumludur
 SELECT k.STOK_KODU, k.OLCU_BR1, a.STHAR_TARIH, a.FISNO, a.CARI_KODU, a.STHAR_NF,
-       CASE WHEN a.TABAN > 0 AND a.GENEL_ISK > 0
-            THEN a.STHAR_NF * (1 - a.GENEL_ISK / a.TABAN)
+       CASE WHEN a.BRUTTUTAR > 0 AND a.GEN_ISK1T > 0
+            THEN a.STHAR_NF * (1 - a.GEN_ISK1T / a.BRUTTUTAR)
             ELSE a.STHAR_NF END AS NET_FIYAT
 FROM TBLSTSABIT k WITH (NOLOCK)
 CROSS APPLY (
     SELECT TOP 1 h.STHAR_TARIH, h.FISNO, h.STHAR_NF, h.STHAR_ACIKLAMA AS CARI_KODU,
-           ISNULL(f.GEN_ISK1T, 0) + ISNULL(f.GEN_ISK2T, 0) + ISNULL(f.GEN_ISK3T, 0) AS GENEL_ISK,
-           ISNULL(f.BRUTTUTAR, 0) - ISNULL(f.SAT_ISKT, 0) - ISNULL(f.MFAZ_ISKT, 0) AS TABAN
+           f.BRUTTUTAR, f.GEN_ISK1T
     FROM TBLSTHAR h WITH (NOLOCK)
     LEFT JOIN TBLFATUIRS f WITH (NOLOCK)
       ON f.SUBE_KODU = h.SUBE_KODU AND f.FTIRSIP = h.STHAR_FTIRSIP
@@ -214,7 +213,7 @@ WHERE k.STOK_KODU IN (@Stok1, @Stok2);
 ```
 
 - `CROSS APPLY` alışı olmayan kartı sonuçtan düşürür; onları da görmek için `OUTER APPLY` kullanın.
-- Genel iskonto payı yukarıda [Belge toplamları](/veritabani/temel-tablolar/#belge-toplamlari) formülüyle alındı. Bir kurulumda gözlenen okuma yalnız `GEN_ISK1T / BRUTTUTAR` oranını kullanıyordu; belgede satır iskontosu, mal fazlası iskontosu ve ikinci, üçüncü genel iskonto yokken iki hesap aynı sonucu verir. İskontolu belgede hangisinin kalem netini tam verdiğini kendi verinizde bir faturayla sınayın.
+- Sorgu yalnız birinci genel iskontoyu (`GEN_ISK1T`) brüt tutara oranlar. İkinci ve üçüncü genel iskontoyu da katan, tabanı satır ve mal fazlası iskontosundan arındıran seçenek `(GEN_ISK1T + GEN_ISK2T + GEN_ISK3T) / (BRUTTUTAR − SAT_ISKT − MFAZ_ISKT)` oranıdır; bu biçim **doğrulanmadı** (hiçbir veride çalıştırılmadı). Belgede satır iskontosu, mal fazlası iskontosu ve ikinci, üçüncü genel iskonto yokken iki oran aynıdır; bunlardan biri varsa hangisinin kalem netini tam verdiğini kendi verinizde bir faturayla sınayın.
 - Fiyat kartın birinci birimi (`OLCU_BR1`) başınadır. Sonucu belli bir birimde (örneğin TL/kg) kullanacaksanız `OLCU_BR1` değeri o birim olmayan kartı ayırın ve fiyatını ayrıca sorun.
 - Tedarikçi satırın `STHAR_ACIKLAMA` değeridir (fatura kaleminde cari kodu). Cari kodu ve adı kişiye göre kısıtlıysa fiyatı gösterip tedarikçiyi gizlemek için kodu `CASE WHEN <izin koşulu> THEN h.STHAR_ACIKLAMA END` ile seçin.
 - Dövizli alış faturasında `STHAR_NF`'in hangi para biriminde durduğu ve döviz fiyatının hangi kolondan okunacağı **doğrulanmadı**; gözlenen okuma fiyatı yerel para birimi olarak kullanıyordu.
@@ -238,7 +237,7 @@ CROSS APPLY (
 WHERE k.STOK_KODU IN (@Stok1, @Stok2);
 ```
 
-Bu değer alış fiyatı değildir: üretim sonu kaydının hammaddeye biçtiği birim değerdir ve gerçek alış fiyatından uzak olabilir. Güvenilirliği düşük bir yedek sayın: kaynağını («son tüketim») fiyatın yanında gösterin, alana kendiliğinden yazmayın, kişi onaylayınca kullanın. Bu hareketlerde cari yoktur.
+Bu değer alış fiyatı değildir: üretim sonu kaydının hammaddeye biçtiği birim değerdir ve gerçek alış fiyatından uzak olabilir. Güvenilirliği düşük bir yedek sayın: kaynağını («son tüketim») fiyatın yanında gösterin, alana kendiliğinden yazmayın, kişi onaylayınca kullanın. Bu sorgu cari okumaz; üretim tüketim hareketinde cari alanının dolu olup olmadığı **doğrulanmadı**.
 
 ### Depo listesi
 
@@ -468,10 +467,9 @@ FROM TBLMASRAF WHERE ISLETME_KODU = 1 AND SUBE_KODU = 0 AND MKOD IS NOT NULL;
 
 -- Sunucudaki şirketler
 SELECT DISTINCT SIRKET, SIRKETYILI FROM NETSIS.dbo.SIRKETLER30;
-
--- Bir veritabanının önceki yılı (yıl zinciri: /veritabani/temel-tablolar/#yil-zinciri)
-SELECT SIRKET, SIRKETYILI FROM NETSIS.dbo.SIRKETLER30 WHERE DEVSIRKET = @Veritabani;
 ```
+
+Bir veritabanının önceki yılını bulan sorgu: [Yıl zinciri](/veritabani/temel-tablolar/#yil-zinciri).
 
 ## Dikkatli güncellemeler
 

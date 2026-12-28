@@ -56,7 +56,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH'a 
 | `TBLSTOKKOD1` … `TBLSTOKKOD5` | Stok rapor kodlarının tanımı (`TBLSTSABIT.KOD_1` … `KOD_5`); kodların ne anlama geldiğini kurulum belirler. Aynı kod şube başına ayrı satırda durabilir; ad listesi için kodla gruplanır (`GROUP BY GRUP_KOD`, `MAX(GRUP_ISIM)`) | `GRUP_KOD` → `GRUP_ISIM` |
 | `TBLSTOKBAR` | Stokun ek barkodları (`TBLSTSABIT` üzerinde `BARKOD1`–`3` dışında) |
 | `TBLSTHAR` | Tüm stok hareketleri: fatura ve irsaliye kalemleri, depo transferleri, ambar fişleri, üretim | `INCKEYNO` |
-| `TBLSTOKDP` | Depo tanımları: `DEPO_KODU`, `DEPO_ISMI`, `SUBE_KODU`. Tabloda `CARI_KODU` kolonu da vardır: şema açıklamasına göre bir carinin (müşteri, fasoncu) deposunu lokal depo olarak izlemek içindir; dolu kullanımı **doğrulanmadı** | `DEPO_KODU` |
+| `TBLSTOKDP` | Depo tanımları: `DEPO_KODU`, `DEPO_ISMI`, `SUBE_KODU` | `DEPO_KODU` |
 | `TBLSTOKPH` | Stok bakiye özeti (depo ve yapılandırma kodu bazında; `DEPO_KODU = 0` satırı bütün depoların toplamıdır) | `STOK_KODU` |
 
 Önemli `TBLSTHAR` kolonları:
@@ -105,16 +105,15 @@ Hammadde (örneğin kağıt) kartı da `TBLSTSABIT` içinde sıradan bir stok ka
 | Kolon | İçerik |
 |-------|--------|
 | `GRUP_KODU` | Hammadde kartlarını ayıran grup kodu (`TBLSTGRUP`); hangi grupların hammadde olduğu kurulumun kararıdır |
-| `EN`, `BOY` | Malzemenin eni ve boyu. Rulo (bobin) kartında `BOY` boştur |
-| `BIRIM_AGIRLIK` | Sayısal serbest alan; birimini kurulum belirler. Aynı kurulumda mamul kartlarında kilogram cinsinden birim ağırlık, kağıt kartlarında gramaj (g/m²) tutuluyordu. Okumadan önce kart grubuna göre birimi doğrulayın |
+| `EN`, `BOY` | Malzemenin eni ve boyu. Rulo (bobin) kartında `BOY` girilmemiştir (0) |
+| `BIRIM_AGIRLIK` | Birim ağırlık alanı. Bir kurulumda mamul kartlarında kilogram, kağıt kartlarında ise gramaj (g/m²) için kullanıldığı görüldü; okumadan önce kart grubuna göre birimi doğrulayın |
 | `KOD_1` … `KOD_5` | Rapor kodları (`TBLSTOKKOD1` … `TBLSTOKKOD5`); anlamını kurulum verir. Örnek düzen: `KOD_1` malzemenin biçimi (tabaka / bobin), `KOD_2` cinsi |
 | `OLCU_BR1`, `OLCU_BR2` | Birinci ve ikinci ölçü birimi. Stok hareketinin miktarı ve fiyatı birinci birim üzerindendir |
 | `PAY_1`, `PAYDA_1` | İki birim arasındaki çevrim oranı (`PAY_1 / PAYDA_1`). Oranın yönü (hangi birimin hangisine çevrildiği) **doğrulanmadı**; bilinen bir kartla sınayın. Payda 0 ya da boşsa oran yok sayılır |
 | `KDV_ORANI` | KDV oranı, yüzde olarak (10 → %10) |
 
-- Girilmemiş ölçü `NULL` değil **0** olarak durur; 0 değerini «girilmemiş» sayın.
+- Girilmemiş ölçü çoğunlukla 0 olarak durur (`NULL` da olabilir); 0 ve `NULL` değerini «girilmemiş» sayın.
 - Rapor kodları şirketin kendi kod değerleridir: kodu kendi sınıflandırmanıza çevirirken yalnız birebir tanıdığınız değeri eşleyin, tanınmayanı öneri olarak gösterin.
-- Toplam bakiye `TBLSTOKPH`'ın `DEPO_KODU = 0` satırındadır.
 - Birim fiyatı ağırlık üzerinden (TL/kg) okuyacaksanız kartın `OLCU_BR1` değerine bakın: birimi adet ya da boş olan kartın hareket fiyatı kilogram fiyatı değildir. Sorgu: [Hammadde kartları](/veritabani/sql-ornekleri/#hammadde-kartlari), [Tarihli son alış fiyatı](/veritabani/sql-ornekleri/#tarihli-son-alis-fiyati).
 
 ## Üretim tabloları
@@ -142,7 +141,7 @@ Hammadde (örneğin kağıt) kartı da `TBLSTSABIT` içinde sıradan bir stok ka
 
 Aynı kurulumun üretim listesi görünümü `G` ve `H` değerlerini dışarıda bırakıyordu; `H` değerinin anlamı **doğrulanmadı**. Bir iş emrinin üretilen miktarını toplarken `BELGE_TIPI` dağılımına kendi verinizde bakın (`SELECT BELGE_TIPI, COUNT(*) FROM TBLSTOKURS GROUP BY BELGE_TIPI`): yalnız `B` süzen bir sorgu REST ile yazılan `D` kayıtlarını saymaz.
 
-Tüketim hareketinin (`STHAR_HTUR = 'C'`, `STHAR_BGTIP = 'V'`, `STHAR_GCKOD = 'C'`) `STHAR_NF` değeri üretim sonu kaydının hammaddeye biçtiği birim değerdir, alış fiyatı değildir. Alış fiyatı ararken önce alış faturası satırına bakın; tüketim fiyatını yalnız yedek ve öneri olarak kullanın ([Son tüketim fiyatı](/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek)).
+Tüketim hareketinin (`STHAR_HTUR = 'C'`, `STHAR_BGTIP = 'V'`, `STHAR_GCKOD = 'C'`) `STHAR_NF` değerinin nasıl okunacağı: [Son tüketim fiyatı (yedek)](/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek).
 
 ### TBLESNSTMAS {#tblesnstmas}
 

@@ -107,7 +107,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><a class="tbl" href="/veritabani/tablolar/tblstokdp/"><code>TBLSTOKDP</code></a></td>
-<td>Depo tanımları: <code>DEPO_KODU</code>, <code>DEPO_ISMI</code>, <code>SUBE_KODU</code>. Tabloda <code>CARI_KODU</code> kolonu da vardır: şema açıklamasına göre bir carinin (müşteri, fasoncu) deposunu lokal depo olarak izlemek içindir; dolu kullanımı <strong>doğrulanmadı</strong></td>
+<td>Depo tanımları: <code>DEPO_KODU</code>, <code>DEPO_ISMI</code>, <code>SUBE_KODU</code></td>
 <td><code>DEPO_KODU</code></td>
 </tr>
 <tr>
@@ -223,11 +223,11 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 <tr>
 <td><code>EN</code>, <code>BOY</code></td>
-<td>Malzemenin eni ve boyu. Rulo (bobin) kartında <code>BOY</code> boştur</td>
+<td>Malzemenin eni ve boyu. Rulo (bobin) kartında <code>BOY</code> girilmemiştir (0)</td>
 </tr>
 <tr>
 <td><code>BIRIM_AGIRLIK</code></td>
-<td>Sayısal serbest alan; birimini kurulum belirler. Aynı kurulumda mamul kartlarında kilogram cinsinden birim ağırlık, kağıt kartlarında gramaj (g/m²) tutuluyordu. Okumadan önce kart grubuna göre birimi doğrulayın</td>
+<td>Birim ağırlık alanı. Bir kurulumda mamul kartlarında kilogram, kağıt kartlarında ise gramaj (g/m²) için kullanıldığı görüldü; okumadan önce kart grubuna göre birimi doğrulayın</td>
 </tr>
 <tr>
 <td><code>KOD_1</code> … <code>KOD_5</code></td>
@@ -247,9 +247,8 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 </tbody></table></div>
 <ul>
-<li>Girilmemiş ölçü <code>NULL</code> değil <strong>0</strong> olarak durur; 0 değerini «girilmemiş» sayın.</li>
+<li>Girilmemiş ölçü çoğunlukla 0 olarak durur (<code>NULL</code> da olabilir); 0 ve <code>NULL</code> değerini «girilmemiş» sayın.</li>
 <li>Rapor kodları şirketin kendi kod değerleridir: kodu kendi sınıflandırmanıza çevirirken yalnız birebir tanıdığınız değeri eşleyin, tanınmayanı öneri olarak gösterin.</li>
-<li>Toplam bakiye <a class="tbl" href="/veritabani/tablolar/tblstokph/"><code>TBLSTOKPH</code></a>&#39;ın <code>DEPO_KODU = 0</code> satırındadır.</li>
 <li>Birim fiyatı ağırlık üzerinden (TL/kg) okuyacaksanız kartın <code>OLCU_BR1</code> değerine bakın: birimi adet ya da boş olan kartın hareket fiyatı kilogram fiyatı değildir. Sorgu: <a href="/veritabani/sql-ornekleri/#hammadde-kartlari">Hammadde kartları</a>, <a href="/veritabani/sql-ornekleri/#tarihli-son-alis-fiyati">Tarihli son alış fiyatı</a>.</li>
 </ul>
 <h2 id="uretim-tablolari"><a class="anchor" href="#uretim-tablolari" aria-hidden="true">#</a>Üretim tabloları</h2>
@@ -316,7 +315,7 @@ TBLKASA (kasa hareketleri)    KOD → cari kodu ya da muhasebe kodu (CARI_MUH&#x
 </tr>
 </tbody></table></div>
 <p>Aynı kurulumun üretim listesi görünümü <code>G</code> ve <code>H</code> değerlerini dışarıda bırakıyordu; <code>H</code> değerinin anlamı <strong>doğrulanmadı</strong>. Bir iş emrinin üretilen miktarını toplarken <code>BELGE_TIPI</code> dağılımına kendi verinizde bakın (<code>SELECT BELGE_TIPI, COUNT(*) FROM TBLSTOKURS GROUP BY BELGE_TIPI</code>): yalnız <code>B</code> süzen bir sorgu REST ile yazılan <code>D</code> kayıtlarını saymaz.</p>
-<p>Tüketim hareketinin (<code>STHAR_HTUR = &#39;C&#39;</code>, <code>STHAR_BGTIP = &#39;V&#39;</code>, <code>STHAR_GCKOD = &#39;C&#39;</code>) <code>STHAR_NF</code> değeri üretim sonu kaydının hammaddeye biçtiği birim değerdir, alış fiyatı değildir. Alış fiyatı ararken önce alış faturası satırına bakın; tüketim fiyatını yalnız yedek ve öneri olarak kullanın (<a href="/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek">Son tüketim fiyatı</a>).</p>
+<p>Tüketim hareketinin (<code>STHAR_HTUR = &#39;C&#39;</code>, <code>STHAR_BGTIP = &#39;V&#39;</code>, <code>STHAR_GCKOD = &#39;C&#39;</code>) <code>STHAR_NF</code> değerinin nasıl okunacağı: <a href="/veritabani/sql-ornekleri/#son-tuketim-fiyati-yedek">Son tüketim fiyatı (yedek)</a>.</p>
 <h3 id="tblesnstmas-tblesnstmas"><a class="anchor" href="#tblesnstmas-tblesnstmas" aria-hidden="true">#</a>TBLESNSTMAS {#tblesnstmas}</h3>
 <div class="table-wrap"><table>
 <thead>
